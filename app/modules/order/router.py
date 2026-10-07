@@ -1,10 +1,11 @@
+from typing import List
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from app.database import get_db
-from app.models import User, Order, UserRole
-from app.schemas import CheckoutRequest
-from app.modules.auth.dependencies import require_role
-from app.modules.order.service import process_checkout
+from app.models import User, Order, UserRole, OrderStatusHistory
+from app.schemas import CheckoutRequest, CancelOrderRequest, OrderStatusHistoryResponse
+from app.modules.auth.dependencies import require_role, get_current_user
+from app.modules.order.service import process_checkout, cancel_order_and_refund
 
 router = APIRouter(prefix="/api/orders", tags=["Module 5: Cart & Multi-Vendor Split"])
 
@@ -34,6 +35,8 @@ def get_order_details(
     if not order:
         raise HTTPException(status_code=404, detail="Order not found")
         
+    history = db.query(OrderStatusHistory).filter(OrderStatusHistory.order_id == order.id).order_by(OrderStatusHistory.created_at.asc()).all()
+
     return {
         "id": order.id,
         "buyer_id": order.buyer_id,
@@ -54,5 +57,39 @@ def get_order_details(
                 "quantity": it.quantity,
                 "unit_price": it.unit_price
             } for it in order.items
+        ],
+        "status_history": [
+            {
+                "id": h.id,
+                "order_id": h.order_id,
+                "old_status": h.old_status,
+                "new_status": h.new_status,
+                "notes": h.notes,
+                "created_at": h.created_at.isoformat()
+            } for h in history
         ]
     }
+
+@router.post("/{order_id}/cancel")
+def cancel_order(
+    order_id: int,
+    req: CancelOrderRequest,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """
+    Module 5 & 6: Cancel order before shipper pickup and automatically trigger escrow refund.
+    """
+    return cancel_order_and_refund(db, order_id, current_user, req.reason)
+
+@router.get("/{order_id}/history", response_model=List[OrderStatusHistoryResponse])
+def get_order_history(
+    order_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """
+    Module 5: Returns the complete state machine lifecycle audit trail for an order.
+    """
+    history = db.query(OrderStatusHistory).filter(OrderStatusHistory.order_id == order_id).order_by(OrderStatusHistory.created_at.asc()).all()
+    return history

@@ -2,7 +2,7 @@ from typing import List
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from app.database import get_db
-from app.models import User, Order, Package, Shop, UserRole
+from app.models import User, Order, Package, Shop, UserRole, OrderStatusHistory
 from app.schemas import QRVerificationRequest, OrderResponse
 from app.modules.auth.dependencies import require_role
 from app.modules.buyer.service import process_buyer_verification
@@ -15,14 +15,15 @@ def get_buyer_orders(
     db: Session = Depends(get_db)
 ):
     """
-    Returns list of orders placed by the current buyer with live tracking details.
+    Returns list of orders placed by the current buyer with live tracking details and status history timeline.
     """
     orders = db.query(Order).filter(Order.buyer_id == current_user.id).order_by(Order.created_at.desc()).all()
     results = []
     for ord in orders:
         shop = db.query(Shop).filter(Shop.id == ord.shop_id).first()
         pkg = db.query(Package).filter(Package.order_id == ord.id).first()
-        
+        history_list = db.query(OrderStatusHistory).filter(OrderStatusHistory.order_id == ord.id).order_by(OrderStatusHistory.created_at.asc()).all()
+
         results.append({
             "id": ord.id,
             "shop_id": ord.shop_id,
@@ -47,11 +48,21 @@ def get_buyer_orders(
             "package": {
                 "id": pkg.id,
                 "status": pkg.status,
+                "failed_reason": pkg.failed_reason,
                 "qr_code_data": pkg.qr_code_data,
                 "qr_image_base64": pkg.qr_image_base64,
                 "created_at": pkg.created_at.isoformat(),
                 "verified_at": pkg.verified_at.isoformat() if pkg.verified_at else None
-            } if pkg else None
+            } if pkg else None,
+            "status_history": [
+                {
+                    "id": h.id,
+                    "old_status": h.old_status,
+                    "new_status": h.new_status,
+                    "notes": h.notes,
+                    "created_at": h.created_at.isoformat()
+                } for h in history_list
+            ]
         })
     return results
 

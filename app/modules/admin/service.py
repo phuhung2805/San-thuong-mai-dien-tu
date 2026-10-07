@@ -1,7 +1,11 @@
 from sqlalchemy.orm import Session
 from sqlalchemy import func
-from app.models import Order, OrderStatus, Package, PackageStatus, EscrowWallet, EscrowStatus, User, UserRole, Dispute, DisputeStatus, AuditLog
+from app.models import (
+    Order, OrderStatus, Package, PackageStatus, EscrowWallet, EscrowStatus,
+    User, UserRole, Dispute, DisputeStatus, AuditLog
+)
 from app.schemas import AdminDashboardStats
+from app.modules.dispute.service import calculate_user_fraud_score
 
 def get_admin_dashboard_metrics(db: Session) -> AdminDashboardStats:
     # 1. Total GMV: sum of final_amount of valid orders (excluding cancelled)
@@ -12,29 +16,62 @@ def get_admin_dashboard_metrics(db: Session) -> AdminDashboardStats:
         EscrowWallet.status == EscrowStatus.RELEASED
     ).scalar() or 0.0
 
-    # 3. Active counts
+    # 3. Net Payout released to sellers
+    net_payout = db.query(func.sum(EscrowWallet.net_payout)).filter(
+        EscrowWallet.status == EscrowStatus.RELEASED
+    ).scalar() or 0.0
+
+    # 4. Active counts
     active_sellers = db.query(User).filter(User.role == UserRole.SHOP).count()
     active_shippers = db.query(User).filter(User.role == UserRole.SHIPPER).count()
     total_orders = db.query(Order).count()
     total_packages = db.query(Package).count()
 
-    # 4. Safe Delivery Rate (%)
+    # 5. Safe Delivery Rate (%)
     delivered_count = db.query(Package).filter(Package.status == PackageStatus.DELIVERED).count()
     verified_count = db.query(Package).filter(Package.verified_at != None).count()
     safe_rate = 100.0 if delivered_count == 0 else round((verified_count / delivered_count) * 100.0, 1)
 
-    # 5. Fraud and Dispute indicators
+    # 6. Fraud and Dispute indicators
     dispute_count = db.query(Dispute).count()
     flagged_fraud_count = db.query(User).filter(User.fraud_score >= 20).count()
+
+    # 7. Order Status Distribution for Chart.js
+    statuses = [
+        OrderStatus.PENDING,
+        OrderStatus.PAID_ESCROW,
+        OrderStatus.PACKED,
+        OrderStatus.IN_TRANSIT,
+        OrderStatus.DELIVERED_VERIFIED,
+        OrderStatus.DELIVERY_FAILED,
+        OrderStatus.CANCELLED,
+        OrderStatus.DISPUTED
+    ]
+    status_distribution = {}
+    for st in statuses:
+        status_distribution[st] = db.query(Order).filter(Order.status == st).count()
 
     return AdminDashboardStats(
         total_gmv=round(gmv, 2),
         total_commission=round(commission, 2),
+        net_seller_payout=round(net_payout, 2),
         active_sellers=active_sellers,
         active_shippers=active_shippers,
         total_orders=total_orders,
         total_packages=total_packages,
         safe_delivery_rate=safe_rate,
         dispute_count=dispute_count,
-        flagged_fraud_count=flagged_fraud_count
+        flagged_fraud_count=flagged_fraud_count,
+        status_distribution=status_distribution
     )
+
+def recalculate_all_fraud_scores(db: Session):
+    users = db.query(User).all()
+    updated = 0
+    flagged = 0
+    for u in users:
+        score = calculate_user_fraud_score(db, u.id)
+        updated += 1
+        if score >= 20:
+            flagged += 1
+    return {"recalculated_count": updated, "flagged_count": flagged}

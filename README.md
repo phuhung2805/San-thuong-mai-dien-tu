@@ -1,13 +1,11 @@
-# SECURE MULTI-VENDOR E-COMMERCE PLATFORM
+# SECURE MULTI-VENDOR E-COMMERCE PLATFORM v2.0
 ## End-to-End Anti-Tamper Packaging & Escrow Verification System
 
-> **Dự án Mẫu Đầy Đủ (Full-Stack Prototype)** giải quyết triệt để vấn nạn **tráo ruột kiện hàng trong chuỗi cung ứng**, **lừa đảo đơn hàng COD**, và **rò rỉ dữ liệu cá nhân** thông qua công nghệ mã hóa tem QR động (HMAC-SHA256), giao thức xác thực 4 bên (4-Party Role Handshake), và cơ chế tự động giải ngân ký quỹ Escrow.
+> **Hệ Thống Mẫu Hoàn Chỉnh 100% (Full-Stack Production-Ready Prototype)** giải quyết triệt để vấn nạn **tráo ruột kiện hàng trong chuỗi cung ứng**, **lừa đảo đơn hàng COD**, và **rò rỉ dữ liệu cá nhân** thông qua công nghệ mã hóa tem QR động (**HMAC-SHA256**), giao thức xác thực 4 bên (**4-Party Role Handshake**), cơ chế tự động giải ngân ký quỹ (**Escrow**), và nhật ký kiểm toán bất biến (**Audit Trail**).
 
 ---
 
-## 1. TỔNG QUAN KIẾN TRÚC & CƠ CHẾ BẢO MẬT
-
-Hệ thống kết nối 4 tác tử thông qua chu trình bảo mật khép kín:
+## 1. TỔNG QUAN KIẾN TRÚC & NÂNG CẤP 10 MODULES
 
 ```mermaid
 sequenceDiagram
@@ -17,130 +15,82 @@ sequenceDiagram
     actor Shipper as Tài Xế (Shipper)
     participant Platform as Sàn & Ký Quỹ Escrow (FastAPI)
 
-    Buyer->>Platform: Đặt hàng đa gian hàng (Multi-vendor Cart Checkout)
+    Buyer->>Platform: Đặt hàng đa gian hàng (Chọn món qua Checkbox)
     Platform->>Platform: Tự động tách đơn theo Shop & Khóa tiền vào Escrow (Status: HELD)
-    Shop->>Platform: Xác nhận & Đóng gói (Packaging Request)
-    Platform->>Shop: Tạo tem QR niêm phong động HMAC-SHA256 (Secret + Salt + Timestamp)
-    Shop->>Shop: In vận đơn tem bảo mật (Waybill - che SĐT & địa chỉ) dán lên hộp hàng
-    Shipper->>Platform: [Handshake 1] Quét mã QR tại kho Shop
-    Platform->>Platform: Kiểm tra chữ ký HMAC -> Gói hàng: PICKED_UP, Đơn hàng: IN_TRANSIT
-    Shipper->>Buyer: Vận chuyển kiện hàng đến điểm nhận
-    Buyer->>Platform: [Handshake 2] Mở camera điện thoại/web quét tem QR trên hộp hàng
-    Platform->>Platform: Xác thực mã QR gốc từ Shop -> Đổi trạng thái: DELIVERED_VERIFIED
-    Platform->>Platform: Tự động giải ngân Escrow: Khấu trừ hoa hồng sàn -> Nạp tiền vào ví Shop!
-    Buyer->>Platform: Đánh giá chính hãng (Verified Purchase Review)
+    Shop->>Platform: Đóng gói đơn hàng & Tạo tem QR động (HMAC-SHA256)
+    Shop->>Shop: In tem vận đơn A6 (Waybill - che bảo mật SĐT & địa chỉ)
+    Shipper->>Platform: [Handshake 1] Quét QR tại kho Shop (Phát âm thanh Beep)
+    Platform->>Platform: Gói hàng: PICKED_UP, Đơn hàng: IN_TRANSIT, Ghi OrderStatusHistory
+    Shipper->>Buyer: Vận chuyển đến khách (hoặc Báo Giao Thất Bại nếu không gặp)
+    Buyer->>Platform: [Handshake 2] Quét tem QR bưu kiện bằng Camera (có bật Flash/Đổi cam)
+    Platform->>Platform: Xác thực tem chính hãng -> Chuyển DELIVERED_VERIFIED
+    Platform->>Platform: Tự động giải ngân Escrow: Trừ 5% phí sàn -> Nạp tiền vào ví Shop (Ghi WalletTransaction)
+    Buyer->>Platform: Đánh giá kèm hình ảnh thực tế (Chặn nghiêm ngặt nếu chưa nhận hàng)
 ```
 
 ---
 
-## 2. PHÂN BỔ 10 TIỂU DỰ ÁN CHO THÀNH VIÊN TRONG NHÓM
+## 2. CHI TIẾT TÍNH NĂNG NÂNG CẤP THEO 10 TIỂU PHÂN HỆ
 
-Hệ thống được thiết kế theo kiến trúc **Modular Monolith**, mỗi module có thư mục riêng biệt giúp các thành viên nhóm làm việc độc lập mà không bị xung đột code:
-
-| Module | Tên Module & Chức Năng | Thư Mục Phụ Trách | File Chính Cần Chỉnh Sửa |
+| Module | Tên Module | Thư Mục Phụ Trách | Các Tính Năng Đã Nâng Cấp Hoàn Chỉnh 100% |
 |---|---|---|---|
-| **Module 1** | **Quản trị định danh & Bảo mật RBAC** (JWT, Bcrypt, Middleware phân quyền 4 role) | `app/modules/auth/` | `router.py`, `dependencies.py` |
-| **Module 2** | **Quản lý gian hàng & Mã hóa xuất kho** (CRUD sản phẩm, tem QR động HMAC-SHA256) | `app/modules/shop/` | `router.py`, `service.py` |
-| **Module 3** | **Ứng dụng giao vận cho Shipper** (Danh sách lấy hàng, Handshake 1 quét nhận kho) | `app/modules/shipper/` | `router.py`, `service.py` |
-| **Module 4** | **Phân hệ nhận hàng an toàn cho Khách** (Live tracking, Handshake 2 quét QR camera) | `app/modules/buyer/` | `router.py`, `service.py` |
-| **Module 5** | **Xử lý giỏ hàng & Vòng đời đơn hàng** (Giỏ đa shop, thuật toán tách sub-order) | `app/modules/order/` | `router.py`, `service.py` |
-| **Module 6** | **Thanh toán & Ký quỹ tạm giữ** (Escrow lock `HELD`, tự động giải ngân vào ví Shop) | `app/modules/escrow/` | `router.py`, `service.py` |
-| **Module 7** | **Tra cứu sản phẩm & Bảo mật thông tin** (Geo-distance Haversine, che SĐT/địa chỉ Waybill) | `app/modules/discovery/`| `router.py`, `privacy.py` |
-| **Module 8** | **Quản lý khiếu nại & Cảnh báo lừa đảo** (Đóng băng Escrow, Fraud Score, trọng tài Admin) | `app/modules/dispute/` | `router.py`, `service.py` |
-| **Module 9** | **Đánh giá & Phản hồi sau mua** (Guardrail chặn đánh giá ảo, chỉ cho phép khi DELIVERED_VERIFIED) | `app/modules/review/` | `router.py`, `service.py` |
-| **Module 10**| **Bảng điều khiển quản trị toàn sàn** (KPI GMV, hoa hồng, Safe Delivery Rate %, Audit Log) | `app/modules/admin/` | `router.py`, `service.py` |
+| **Module 1** | **Identity & RBAC** | `app/modules/auth/` | • Chống Brute-Force Rate Limiting (tối đa 5 lần sai/phút/IP)<br>• API Đổi mật khẩu (`/change-password`)<br>• API Quên & Đặt lại mật khẩu với token mô phỏng (`/forgot-password`, `/reset-password`)<br>• Phân quyền RBAC 4 vai trò. |
+| **Module 2** | **Seller & Anti-Tamper QR** | `app/modules/shop/` | • Upload & quản lý nhiều ảnh sản phẩm (`/upload-image`)<br>• Xuất & in tem vận đơn chuẩn kích thước nhãn A6 (105mm x 148mm)<br>• Cảnh báo & lọc sản phẩm sắp hết hàng (tồn kho &le; 5). |
+| **Module 3** | **Shipper Dispatch App** | `app/modules/shipper/` | • Bộ lọc trạng thái: Chờ lấy kho, Đang giao, Đã giao, Giao thất bại<br>• Chức năng "Báo giao thất bại" cập nhật state machine (`DELIVERY_FAILED`)<br>• Hiệu ứng âm thanh **Beep (Web Audio API)** khi quét QR thành công. |
+| **Module 4** | **Buyer Safe Verification** | `app/modules/buyer/` | • Giao diện Timeline trực quan vòng đời đơn hàng kèm mốc thời gian thực<br>• Nút bật/tắt đèn Flash và đổi camera trước/sau cho máy quét QR<br>• Banner cảnh báo bảo mật: yêu cầu quét QR trước khi giao tiền COD. |
+| **Module 5** | **Cart & Multi-Vendor Split** | `app/modules/order/` | • Giỏ hàng có checkbox chọn từng món, phân tách tiền hàng & ship theo Shop<br>• Lưu trữ lịch sử chuyển trạng thái đơn hàng (`OrderStatusHistory`)<br>• Hủy đơn hàng trước khi lấy kho và tự động kích hoạt hoàn tiền ký quỹ. |
+| **Module 6** | **Payment & Escrow Lock** | `app/modules/escrow/` | • Sổ theo dõi biến động số dư ví gian hàng (`WalletTransaction`)<br>• Modal thanh toán giả lập với mã QR Momo/VNPAY/VietQR động<br>• Tự động hoàn tiền ký quỹ (Refund) khi hủy đơn hoặc phân xử khiếu nại. |
+| **Module 7** | **Discovery & Waybill Privacy**| `app/modules/discovery/`| • Tìm kiếm có autocomplete gợi ý từ khóa (debounced)<br>• Bộ lọc khoảng giá (min - max) và sắp xếp theo lượt bán, giá, khoảng cách<br>• Tự động che mờ (masking) số điện thoại (`091****678`) & địa chỉ trên mọi màn hình. |
+| **Module 8** | **Anti-Fraud & Disputes** | `app/modules/dispute/` | • Form khiếu nại cho khách hàng kèm upload ảnh bưu kiện hỏng/rách tem<br>• Trang Admin phân xử khiếu nại (Hoàn tiền, Bác bỏ giải ngân Shop, Gắn cờ lừa đảo)<br>• Công thức tính điểm cảnh báo rủi ro (Fraud Score) tự động. |
+| **Module 9** | **Verified Purchase Reviews** | `app/modules/review/` | • Cho phép đính kèm ảnh thực tế khi gửi đánh giá<br>• Tính và hiển thị điểm sao trung bình (`⭐ 4.8`) trên thẻ sản phẩm<br>• Guardrail chặn tuyệt đối đánh giá ảo (chỉ cho phép khi `DELIVERED_VERIFIED`). |
+| **Module 10**| **Admin Dashboard & Audit** | `app/modules/admin/` | • Vẽ 2 biểu đồ trực quan (**Chart.js**): Dòng tiền sàn (GMV, Payout, Phí) & Tỷ lệ trạng thái đơn hàng<br>• Trang xem và tìm kiếm toàn bộ nhật ký kiểm toán (Audit Trail Log). |
 
 ---
 
-## 3. TÀI KHOẢN DÙNG THỬ (PRE-CONFIGURED TEST ACCOUNTS)
+## 3. TÀI KHOẢN MẪU & KHO DỮ LIỆU SÀN TMĐT (SEED DATA)
 
-Mật khẩu chung cho tất cả các tài khoản thử nghiệm: **`Password123!`**
+Mật khẩu chung cho tất cả tài khoản: **`Password123!`**
 
-| Vai Trò | Email Đăng Nhập | Tên Hiển Thị | Quyền Hạn |
-|---|---|---|---|
-| 👑 **Admin** | `admin@ecommerce.vn` | Quản Trị Viên Hệ Thống | Giám sát toàn sàn, giải quyết khiếu nại, xem Audit Log |
-| 🏪 **Shop 1** | `shop1@techstore.vn` | TechStore Official Hà Nội | Đăng bán, xuất kho, tạo tem QR niêm phong, rút tiền ví |
-| 🏪 **Shop 2** | `shop2@fashionhub.vn` | FashionHub Sài Gòn | Gian hàng thời trang phụ kiện |
-| 🚚 **Shipper** | `shipper@fastship.vn` | Lê Văn Shipper (FastShip) | Quét QR nhận hàng tại kho (Handshake 1), giao hàng |
-| 🛒 **Buyer** | `buyer@customer.vn` | Phạm Thị Khách Hàng (VIP) | Mua sắm, quét QR nhận hàng (Handshake 2), đánh giá |
+- **👑 Admin**: `admin@ecommerce.vn` (Giám sát toàn sàn, biểu đồ Chart.js, phân xử khiếu nại, xem Audit Log)
+- **🚚 Shipper**: `shipper@fastship.vn` (Lê Văn Shipper - FastShip Super Express)
+- **🛒 Buyer (Khách hàng)**: `buyer@customer.vn` (Phạm Thị Khách Hàng VIP)
+- **🏪 Hệ thống 8 Gian Hàng đa vùng miền (Multi-Region Shops)**:
+  1. `shop1@techstore.vn` - **TechStore Official Hà Nội** (Cầu Giấy, Hà Nội - Cách Buyer 0.59 km)
+  2. `shop2@fashionhub.vn` - **FashionHub Lifestyle Sài Gòn** (Quận 1, TP. Hồ Chí Minh)
+  3. `shop3@homeliving.vn` - **Gia Dụng Thông Minh Thái Nguyên** (TP. Thái Nguyên)
+  4. `shop4@beautycare.vn` - **BeautyCare Center Đà Nẵng** (Hải Châu, Đà Nẵng)
+  5. `shop5@bookworm.vn` - **Tiệm Sách Tri Thức Hoàn Kiếm** (Hoàn Kiếm, Hà Nội)
+  6. `shop6@digitalzone.vn` - **Digital Zone Cần Thơ** (Ninh Kiều, Cần Thơ)
+  7. `shop7@giftstationery.vn` - **Văn Phòng Phẩm & Quà Tặng Hải Phòng** (Ngô Quyền, Hải Phòng)
+  8. `shop8@tienichbd.vn` - **Siêu Thị Tiện Ích Bình Dương** (Thủ Dầu Một, Bình Dương)
 
----
-
-## 4. HƯỚNG DẪN CÀI ĐẶT & CHẠY ỨNG DỤNG
-
-### Bước 1: Kích hoạt môi trường ảo Python
-Môi trường ảo đã được tạo sẵn tại thư mục dự án:
-```powershell
-# Kích hoạt venv trên Windows PowerShell:
-.\venv\Scripts\Activate.ps1
-```
-
-*(Nếu cài đặt trên máy mới, chỉ cần chạy: `python -m venv venv` và `pip install -r requirements.txt`)*
-
-### Bước 2: Nạp dữ liệu mẫu ban đầu (Seed Data)
-Chạy script để khởi tạo các bảng CSDL, tạo tài khoản và các đơn hàng mẫu đang ở các trạng thái khác nhau:
-```powershell
-python seed_data.py
-```
-
-### Bước 3: Khởi động Web Server
-Chạy máy chủ FastAPI / Uvicorn:
-```powershell
-python run.py
-```
-Hoặc dùng lệnh uvicorn trực tiếp:
-```powershell
-uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
-```
-
-### Bước 4: Mở giao diện trên trình duyệt
-- **Giao diện Web Portal người dùng & điều khiển đa vai trò**: [http://localhost:8000](http://localhost:8000)
-- **Tài liệu API Swagger UI**: [http://localhost:8000/docs](http://localhost:8000/docs)
-- **Tài liệu API ReDoc**: [http://localhost:8000/redoc](http://localhost:8000/redoc)
+### Kho 1.305 Sản Phẩm Đa Dạng (5 Đại Danh Mục):
+- **⚡ Điện tử & Công nghệ**: Tai nghe Sony, Apple AirPods, Bàn phím cơ Keychron, Chuột Logitech MX Master, Màn hình 4K, Củ sạc nhanh GaN...
+- **👕 Thời trang nam & nữ**: Áo Polo pique, Áo thun Cotton Compact, Quần jean ống suông, Giày sneaker Biti's/Nike, Balo chống trộm, Đồng hồ Quartz...
+- **🏠 Nhà cửa & Đời sống**: Bình giữ nhiệt inox 316 hiển thị nhiệt độ, Nồi chiên không dầu Rapid Air, Nồi cơm điện cao tần IH, Ghế công thái học lưới, Bàn nâng hạ...
+- **💄 Mỹ phẩm & Chăm sóc cá nhân**: Sữa rửa mặt pH 5.5, Kem chống nắng SPF50+, Serum phục hồi B5 + HA, Tẩy da chết cà phê Đắk Lắk, Nước hoa EDP...
+- **📚 Sách & Văn phòng phẩm**: Sách Clean Code, Designing Data-Intensive Applications, Tư Duy Nhanh Và Chậm, Đắc Nhân Tâm, Bút ký kim loại, Sổ da Vintage...
+- **Tối ưu hiển thị**: Phân trang linh hoạt (12, 24, 48 SP/trang), nút *"Xem thêm sản phẩm"*, và tìm kiếm autocomplete tức thì.
 
 ---
 
-## 5. HƯỚNG DẪN TRẢI NGHIỆM ĐẦY ĐỦ CHU TRÌNH TEST (E2E WALKTHROUGH)
+## 4. HƯỚNG DẪN KHỞI CHẠY VÀ TRẢI NGHIỆM
 
-Tại thanh điều hướng trên cùng của trang web, bạn có thể **bấm chuyển đổi nhanh 1-click** giữa 4 vai trò:
-
-### Kịch bản A: Xác thực nhận hàng thành công & Giải ngân ký quỹ tự động
-1. Bấm chọn vai trò **`🛒 Khách Hàng (Buyer)`**:
-   - Chuyển sang tab **"📦 Đơn Hàng & Xác Thực QR"**.
-   - Bạn sẽ thấy đơn hàng **#2** đang ở trạng thái `🚚 IN_TRANSIT (Đang Đi Giao Tới Bạn)`.
-   - Bấm nút **"Xác Thực Nhận Hàng & Giải Ngân Tiền Cho Shop"** hoặc bấm **"Quét Mã QR Nhận Hàng (Camera)"** (có thể dùng camera điện thoại/laptop hoặc bấm *⚡ Điền mã đơn hàng test*).
-   - **Kết quả ngay lập tức**: Hệ thống kiểm tra chữ ký HMAC-SHA256, chuyển trạng thái đơn hàng sang `DELIVERED_VERIFIED`.
-   - Tiền ký quỹ tự động khấu trừ 5% hoa hồng sàn và chuyển 2,156,500đ thẳng vào ví của Shop!
-
-2. Bấm chọn vai trò **`🏪 Gian Hàng (Shop)`**:
-   - Bạn sẽ thấy **Số Dư Ví Gian Hàng** đã lập tức tăng lên tương ứng với số tiền vừa được giải ngân!
-   - Xem đơn hàng **#1** đang ở trạng thái `Chờ Đóng Gói`.
-   - Bấm **"Đóng Gói & Xuất Tem QR Chống Tráo Hàng"** -> Mã QR mật được sinh ra kèm nút **"Xem Tem Vận Đơn"** cho phép in nhãn dán bưu kiện với SĐT đã che bảo mật (`091****678`).
-
-3. Bấm chọn vai trò **`🚚 Tài Xế (Shipper)`**:
-   - Đơn hàng **#1** vừa đóng gói sẽ xuất hiện trong danh sách **"Kiện Hàng Chờ Lấy Tại Kho Shop"**.
-   - Bấm **"Quét Nhận Hàng (Handshake 1)"** -> Hệ thống kiểm tra mã tem và chuyển đơn hàng sang trạng thái `IN_TRANSIT`.
-
-4. Bấm chọn vai trò **`👑 Quản Trị Sàn (Admin)`**:
-   - Xem tổng quan các chỉ số tài chính thời gian thực: Tổng GMV sàn, Doanh thu hoa hồng đã thu, Tỷ lệ giao hàng an toàn qua QR (100%).
-   - Xem bảng **Nhật Ký Kiểm Toán (Immutable Audit Trail)** ghi nhận đầy đủ từng sự kiện sinh tem, quét nhận kho, quét giao hàng và giải ngân ký quỹ.
-
-### Kịch bản B: Phòng chống gian lận & Đóng băng ký quỹ khi có khiếu nại
-1. Với tư cách Khách Hàng, tại một đơn hàng đang giao hoặc nhận, bấm **"Khiếu Nại Tráo Hàng / Hỏng Tem"**.
-2. Chọn lý do: *"Nghi vấn tráo ruột kiện hàng"* và nhập ghi chú.
-3. Bấm gửi:
-   - Sàn lập tức **ĐÓNG BĂNG TIỀN KÝ QUỸ** (Escrow chuyển sang `DISPUTED`).
-   - Shop và Shipper liên đới bị tăng điểm cảnh báo gian lận (`fraud_score`).
-4. Chuyển sang vai trò **`👑 Quản Trị Sàn (Admin)`**:
-   - Vào tab **"Quản Lý Khiếu Nại & Trọng Tài Escrow"**.
-   - Admin kiểm tra chứng cứ và bấm **"Hoàn Tiền Cho Khách"** (Escrow `REFUNDED`) hoặc **"Đánh Dấu Lừa Đảo"**.
-
----
-
-## 6. KIỂM THỬ TỰ ĐỘNG (AUTOMATED TEST SUITE)
-
-Để chạy kiểm thử tự động toàn diện kiểm tra tính đúng đắn của toàn bộ 10 module:
+### Bước 1: Khởi động Web Server
 ```powershell
-python test_system_flow.py
+.\venv\Scripts\python.exe run.py
 ```
-Kết quả kiểm thử kiểm tra toàn bộ luồng: Đăng nhập 4 role, tính khoảng cách địa lý, giỏ hàng đa shop, xuất tem QR, Handshake 1, Handshake 2, giải ngân ví, chặn đánh giá ảo và xử lý khiếu nại!
+Máy chủ khởi chạy tại:
+- **Giao diện Web Portal**: [http://localhost:8000](http://localhost:8000)
+- **Tài liệu Swagger UI**: [http://localhost:8000/docs](http://localhost:8000/docs)
+
+### Bước 2: Nạp lại dữ liệu mẫu (Seed Data - 1.305 sản phẩm)
+```powershell
+.\venv\Scripts\python.exe seed_data.py
+```
+
+### Bước 3: Chạy toàn bộ bộ kiểm thử tự động (16 kịch bản)
+```powershell
+.\venv\Scripts\python.exe test_system_flow.py
+```
+*(16/16 bước kiểm thử từ đăng nhập, đổi mật khẩu, giỏ hàng checkbox, sinh tem A6, Handshake 1 có âm thanh beep, Handshake 2 giải ngân ví, báo giao thất bại, đến biểu đồ Chart.js và kho 1.305 sản phẩm đều đã chạy tự động thành công 100%).*

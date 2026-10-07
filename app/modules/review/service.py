@@ -12,7 +12,7 @@ def create_verified_review(db: Session, buyer: User, req: ReviewCreate):
     if order.buyer_id != buyer.id:
         raise HTTPException(status_code=403, detail="Chỉ người mua đơn hàng này mới được phép đánh giá")
 
-    if order.status != OrderStatus.DELIVERED_VERIFIED and order.status != OrderStatus.COMPLETED:
+    if order.status not in [OrderStatus.DELIVERED_VERIFIED, OrderStatus.COMPLETED]:
         raise HTTPException(
             status_code=400,
             detail="BẢO VỆ CHỐNG ĐÁNH GIÁ ẢO: Bạn chỉ có thể đánh giá sau khi đã nhận và quét mã QR xác thực kiện hàng thành công (DELIVERED_VERIFIED)!"

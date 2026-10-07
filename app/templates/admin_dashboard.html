@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trung Tâm Quản Trị Hệ Thống - Admin Security Radar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col text-slate-800">
+  <!-- Top Bar -->
+  <header class="bg-slate-900 text-white sticky top-0 z-50 shadow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-rose-600 flex items-center justify-center font-bold text-lg shadow">
+          👑
+        </div>
+        <div>
+          <span class="font-bold text-sm tracking-tight text-white block">TRUNG TÂM QUẢN TRỊ HỆ THỐNG (ADMIN RADAR)</span>
+          <span class="text-[10px] text-slate-400">Escrow Anti-Tamper E-Commerce • Giám Sát Bảo Mật & Đối Soát Sàn</span>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-3 text-xs">
+        <div class="text-right hidden sm:block">
+          <div id="admin-name-display" class="font-bold text-slate-200">Quản Trị Viên Sàn</div>
+          <div class="text-[10px] text-rose-400 font-medium">Toàn Quyền Hệ Thống</div>
+        </div>
+        <button onclick="handleAdminLogout()" class="px-3 py-1.5 bg-slate-800 hover:bg-rose-900 text-slate-300 hover:text-white rounded-xl border border-slate-700 transition flex items-center gap-1 font-semibold">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Đăng xuất
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+    <!-- Admin Top Metrics Grid -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Tổng Doanh Thu Sàn (GMV)</div>
+        <div id="admin-gmv" class="text-2xl font-extrabold text-slate-900 mt-1">0 đ</div>
+        <div class="text-[10px] text-slate-400 mt-0.5">Tất cả đơn hàng hợp lệ</div>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="text-[11px] font-semibold text-emerald-600 uppercase tracking-wider">Doanh Thu Hoa Hồng Sàn (5%)</div>
+        <div id="admin-commission" class="text-2xl font-extrabold text-emerald-600 mt-1">0 đ</div>
+        <div class="text-[10px] text-slate-400 mt-0.5">Đã giải ngân qua Escrow</div>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="text-[11px] font-semibold text-indigo-600 uppercase tracking-wider">Tỷ Lệ Giao Hàng An Toàn QR</div>
+        <div id="admin-safe-rate" class="text-2xl font-extrabold text-indigo-600 mt-1">100%</div>
+        <div class="text-[10px] text-slate-400 mt-0.5">Đã quét QR chống tráo ruột</div>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="text-[11px] font-semibold text-rose-600 uppercase tracking-wider">Cảnh Báo Gian Lận / Khiếu Nại</div>
+        <div id="admin-dispute-count" class="text-2xl font-extrabold text-rose-600 mt-1">0</div>
+        <div class="text-[10px] text-slate-400 mt-0.5">Vụ việc đang đóng băng ký quỹ</div>
+      </div>
+    </div>
+
+    <!-- Chart.js Visual Dashboard -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <!-- Revenue Bar Chart -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+        <h3 class="font-bold text-slate-900 text-xs flex items-center gap-1.5">
+          <i data-lucide="bar-chart-3" class="w-4 h-4 text-indigo-600"></i>
+          Phân Bổ Dòng Tiền Sàn & Ký Quỹ Escrow (VND)
+        </h3>
+        <div class="h-56 relative">
+          <canvas id="revenueChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Order Status Doughnut Chart -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+        <h3 class="font-bold text-slate-900 text-xs flex items-center gap-1.5">
+          <i data-lucide="pie-chart" class="w-4 h-4 text-emerald-600"></i>
+          Tỷ Lệ Vòng Đời Đơn Hàng & An Ninh Chuỗi Cung Ứng
+        </h3>
+        <div class="h-56 relative flex items-center justify-center">
+          <canvas id="statusChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub-tabs -->
+    <div class="flex items-center gap-2 border-b border-slate-200 pb-3 text-xs">
+      <button onclick="switchAdminTab('disputes')" id="tab-admin-disputes" class="px-4 py-2 font-bold rounded-xl bg-rose-600 text-white shadow">
+        🚨 Xử Lý Khiếu Nại & Đóng Băng Escrow
+      </button>
+      <button onclick="switchAdminTab('audit')" id="tab-admin-audit" class="px-4 py-2 font-semibold rounded-xl text-slate-600 hover:bg-slate-100">
+        📜 Nhật Ký Kiểm Toán Bảo Mật (Audit Trail)
+      </button>
+      <button onclick="switchAdminTab('fraud')" id="tab-admin-fraud" class="px-4 py-2 font-semibold rounded-xl text-slate-600 hover:bg-slate-100">
+        🎯 Radar Điểm Gian Lận (Fraud Score)
+      </button>
+    </div>
+
+    <!-- Tab 1: Disputes -->
+    <div id="admin-tab-disputes" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-slate-900 text-xs">Danh Sách Đơn Hàng Bị Khiếu Nại (Đang Đóng Băng Ký Quỹ)</h3>
+        <span class="text-[11px] text-slate-400">Admin có quyền thẩm tra bằng chứng và quyết định Hoàn tiền / Trả tiền cho Shop</span>
+      </div>
+      <div id="admin-disputes-list" class="space-y-2.5">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+
+    <!-- Tab 2: Audit Logs -->
+    <div id="admin-tab-audit" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3 hidden">
+      <h3 class="font-bold text-slate-900 text-xs">Nhật Ký Kiểm Toán Toàn Bộ Sự Kiện Hệ Thống (Bất Biến)</h3>
+      <div id="admin-audit-logs" class="space-y-2 max-h-96 overflow-y-auto pr-1">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+
+    <!-- Tab 3: Fraud Radar -->
+    <div id="admin-tab-fraud" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3 hidden">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-slate-900 text-xs">Danh Sách Tài Khoản Bị Đánh Dấu Gian Lận (Fraud Score)</h3>
+        <button onclick="triggerRecalculateFraudScores()" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold flex items-center gap-1 shadow">
+          <i data-lucide="cpu" class="w-3.5 h-3.5"></i> Chạy Lại Thuật Toán Tính Fraud Score
+        </button>
+      </div>
+      <div id="admin-fraud-list" class="space-y-2.5">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast Container -->
+  <div id="toast" class="fixed top-5 right-5 z-50 transform -translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div id="toast-inner" class="bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 text-xs font-medium">
+      <span id="toast-icon">ℹ️</span>
+      <span id="toast-msg">Thông báo</span>
+    </div>
+  </div>
+
+  <script src="/static/js/admin_dashboard.js"></script>
+</body>
+</html>

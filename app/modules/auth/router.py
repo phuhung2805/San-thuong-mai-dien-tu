@@ -1,16 +1,46 @@
+import time
 import secrets
-from fastapi import APIRouter, Depends, HTTPException, status
+import datetime
+from collections import defaultdict
+from fastapi import APIRouter, Depends, HTTPException, status, Request, Response
 from sqlalchemy.orm import Session
 from app.database import get_db
-from app.models import User, Shop, UserRole
-from app.schemas import UserRegister, UserLogin, TokenResponse, UserResponse
+from app.models import User, Shop, UserRole, AuditLog
+from app.schemas import (
+    UserRegister, UserLogin, TokenResponse, UserResponse,
+    ChangePasswordRequest, ForgotPasswordRequest, ResetPasswordRequest
+)
 from app.security import hash_password, verify_password, create_access_token
 from app.modules.auth.dependencies import get_current_user, require_role
 
 router = APIRouter(prefix="/api/auth", tags=["Module 1: Identity & RBAC"])
 
+# In-memory Rate Limiting tracker: email/IP -> list of failed attempt timestamps
+FAILED_LOGIN_ATTEMPTS = defaultdict(list)
+MAX_FAILED_ATTEMPTS = 5
+RATE_LIMIT_WINDOW_SECONDS = 60  # 1 minute window
+
+def check_login_rate_limit(key: str):
+    now = time.time()
+    # Filter attempts within the sliding window
+    FAILED_LOGIN_ATTEMPTS[key] = [t for t in FAILED_LOGIN_ATTEMPTS[key] if now - t < RATE_LIMIT_WINDOW_SECONDS]
+    if len(FAILED_LOGIN_ATTEMPTS[key]) >= MAX_FAILED_ATTEMPTS:
+        remaining_seconds = int(RATE_LIMIT_WINDOW_SECONDS - (now - FAILED_LOGIN_ATTEMPTS[key][0]))
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail=f"CẢNH BÁO BẢO MẬT: Nhập sai mật khẩu quá 5 lần. Tạm khóa đăng nhập trong {max(1, remaining_seconds)} giây để phòng chống Brute-Force."
+        )
+
+def record_failed_attempt(key: str):
+    FAILED_LOGIN_ATTEMPTS[key].append(time.time())
+
+def clear_failed_attempts(key: str):
+    if key in FAILED_LOGIN_ATTEMPTS:
+        del FAILED_LOGIN_ATTEMPTS[key]
+
+
 @router.post("/register", response_model=TokenResponse)
-def register_user(req: UserRegister, db: Session = Depends(get_db)):
+def register_user(req: UserRegister, response: Response, db: Session = Depends(get_db)):
     # Check existing email
     existing_user = db.query(User).filter(User.email == req.email.lower()).first()
     if existing_user:
@@ -46,6 +76,8 @@ def register_user(req: UserRegister, db: Session = Depends(get_db)):
         db.commit()
 
     token = create_access_token({"sub": str(new_user.id), "role": new_user.role, "email": new_user.email})
+    if response:
+        response.set_cookie(key="access_token", value=f"Bearer {token}", httponly=False, max_age=86400, samesite="lax")
     return TokenResponse(
         access_token=token,
         user_id=new_user.id,
@@ -55,12 +87,34 @@ def register_user(req: UserRegister, db: Session = Depends(get_db)):
     )
 
 @router.post("/login", response_model=TokenResponse)
-def login_user(req: UserLogin, db: Session = Depends(get_db)):
+def login_user(req: UserLogin, request: Request, response: Response, db: Session = Depends(get_db)):
+    client_ip = request.client.host if request.client else "127.0.0.1"
+    rate_limit_key = f"{client_ip}:{req.email.lower()}"
+
+    # Enforce Anti-Brute Force Rate Limiting
+    check_login_rate_limit(rate_limit_key)
+
     user = db.query(User).filter(User.email == req.email.lower()).first()
     if not user or not verify_password(req.password, user.password_hash):
-        raise HTTPException(status_code=401, detail="Invalid email or password")
-    
+        record_failed_attempt(rate_limit_key)
+        attempts_left = MAX_FAILED_ATTEMPTS - len(FAILED_LOGIN_ATTEMPTS[rate_limit_key])
+        if attempts_left > 0:
+            raise HTTPException(
+                status_code=401,
+                detail=f"Email hoặc mật khẩu không chính xác. Bạn còn {attempts_left} lần thử trước khi bị khóa tạm thời."
+            )
+        else:
+            raise HTTPException(
+                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                detail="Đã vượt quá số lần thử đăng nhập cho phép. Vui lòng thử lại sau 1 phút."
+            )
+
+    # Login successful -> reset failed counter
+    clear_failed_attempts(rate_limit_key)
+
     token = create_access_token({"sub": str(user.id), "role": user.role, "email": user.email})
+    if response:
+        response.set_cookie(key="access_token", value=f"Bearer {token}", httponly=False, max_age=86400, samesite="lax")
     return TokenResponse(
         access_token=token,
         user_id=user.id,
@@ -69,6 +123,84 @@ def login_user(req: UserLogin, db: Session = Depends(get_db)):
         full_name=user.full_name
     )
 
+@router.post("/logout")
+def logout_user(response: Response):
+    response.delete_cookie(key="access_token")
+    return {"success": True, "message": "Đã đăng xuất thành công"}
+
 @router.get("/me", response_model=UserResponse)
 def get_current_user_profile(user: User = Depends(get_current_user)):
     return user
+
+@router.post("/change-password")
+def change_user_password(
+    req: ChangePasswordRequest,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    if not verify_password(req.old_password, current_user.password_hash):
+        raise HTTPException(status_code=400, detail="Mật khẩu cũ không chính xác!")
+
+    if req.old_password == req.new_password:
+        raise HTTPException(status_code=400, detail="Mật khẩu mới không được trùng với mật khẩu cũ!")
+
+    current_user.password_hash = hash_password(req.new_password)
+    db.commit()
+
+    return {"success": True, "message": "Đổi mật khẩu thành công!"}
+
+@router.post("/forgot-password")
+def forgot_password_request(
+    req: ForgotPasswordRequest,
+    db: Session = Depends(get_db)
+):
+    user = db.query(User).filter(User.email == req.email.lower()).first()
+    if not user:
+        # Avoid leaking user existence or return safe message
+        return {
+            "success": True,
+            "message": "Nếu email tồn tại trong hệ thống, mã khôi phục mật khẩu đã được tạo.",
+            "reset_token": None
+        }
+
+    token = secrets.token_urlsafe(32)
+    user.reset_token = token
+    user.reset_token_expiry = datetime.datetime.utcnow() + datetime.timedelta(minutes=15)
+    db.commit()
+
+    # Log in audit trail
+    audit = AuditLog(
+        event_type="PASSWORD_RESET_REQUESTED",
+        user_id=user.id,
+        details=f"Generated password reset token for {user.email}"
+    )
+    db.add(audit)
+    db.commit()
+
+    return {
+        "success": True,
+        "message": "Mã token khôi phục mật khẩu đã được tạo (hiệu lực trong 15 phút):",
+        "reset_token": token,
+        "email": user.email
+    }
+
+@router.post("/reset-password")
+def reset_password_submit(
+    req: ResetPasswordRequest,
+    db: Session = Depends(get_db)
+):
+    now = datetime.datetime.utcnow()
+    user = db.query(User).filter(
+        User.reset_token == req.reset_token,
+        User.reset_token_expiry > now
+    ).first()
+
+    if not user:
+        raise HTTPException(status_code=400, detail="Mã token khôi phục không hợp lệ hoặc đã hết hạn!")
+
+    user.password_hash = hash_password(req.new_password)
+    user.reset_token = None
+    user.reset_token_expiry = None
+    db.commit()
+
+    return {"success": True, "message": "Đặt lại mật khẩu thành công! Bạn có thể đăng nhập bằng mật khẩu mới."}

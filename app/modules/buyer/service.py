@@ -3,7 +3,10 @@ import json
 import base64
 from sqlalchemy.orm import Session
 from fastapi import HTTPException
-from app.models import Package, Order, Shop, User, PackageStatus, OrderStatus, AuditLog, EscrowWallet, EscrowStatus
+from app.models import (
+    Package, Order, Shop, User, PackageStatus, OrderStatus, AuditLog,
+    EscrowWallet, EscrowStatus, OrderStatusHistory, WalletTransaction, Product
+)
 from app.security import verify_package_token
 
 def process_buyer_verification(db: Session, buyer: User, qr_token: str, notes: str = None):
@@ -70,9 +73,16 @@ def process_buyer_verification(db: Session, buyer: User, qr_token: str, notes: s
 
     # 4. Handshake 2: Verify Delivery Authenticity
     now = datetime.datetime.utcnow()
+    old_status = order.status
     package.status = PackageStatus.DELIVERED
     package.verified_at = now
     order.status = OrderStatus.DELIVERED_VERIFIED
+
+    # Update item sold counts
+    for it in order.items:
+        prod = db.query(Product).filter(Product.id == it.product_id).first()
+        if prod:
+            prod.sold_count = (prod.sold_count or 0) + it.quantity
 
     # 5. Escrow Release Automation (Module 6 Trigger)
     escrow = db.query(EscrowWallet).filter(EscrowWallet.order_id == order.id).first()
@@ -94,6 +104,17 @@ def process_buyer_verification(db: Session, buyer: User, qr_token: str, notes: s
         escrow_released = True
         payout_amount = net_payout
 
+        # Record WalletTransaction ledger for Shop (Module 6)
+        tx = WalletTransaction(
+            shop_id=shop.id,
+            order_id=order.id,
+            amount=net_payout,
+            transaction_type="PAYOUT_RELEASE",
+            balance_after=shop.wallet_balance,
+            description=f"Giải ngân tiền hàng Đơn #{order.id} sau khi Khách quét QR xác thực thành công (Tổng: {escrow.amount:,.0f}đ - 5% phí sàn: {commission_fee:,.0f}đ)"
+        )
+        db.add(tx)
+
         # Log escrow release
         audit_escrow = AuditLog(
             event_type="ESCROW_RELEASED",
@@ -111,7 +132,17 @@ def process_buyer_verification(db: Session, buyer: User, qr_token: str, notes: s
         )
         db.add(audit_escrow)
 
-    # 6. Audit Handshake 2
+    # 6. Record OrderStatusHistory
+    history = OrderStatusHistory(
+        order_id=order.id,
+        old_status=old_status,
+        new_status=OrderStatus.DELIVERED_VERIFIED,
+        changed_by_user_id=buyer.id,
+        notes="Người mua đã quét mã QR tem niêm phong vật lý. Xác thực nguồn gốc chính hãng thành công & tự động giải ngân ký quỹ."
+    )
+    db.add(history)
+
+    # 7. Audit Handshake 2
     audit_delivery = AuditLog(
         event_type="HANDSHAKE_DELIVERY",
         order_id=order.id,

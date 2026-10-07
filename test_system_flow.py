@@ -161,6 +161,7 @@ def test_full_e2e_security_and_escrow_flow():
     metrics = res.json()
     assert metrics["total_orders"] >= 2
     assert metrics["total_commission"] >= 0
+    assert "status_distribution" in metrics
 
     res = client.get("/api/admin/audit-logs", headers=admin_headers)
     assert res.status_code == 200
@@ -168,8 +169,93 @@ def test_full_e2e_security_and_escrow_flow():
     assert len(logs) > 0
     print(f">>> Admin Metrics & Audit Trail verified! Total audit logs recorded: {len(logs)}")
 
+    print("\n--- [Step 11: Module 1 - Change & Forgot/Reset Password] ---")
+    res = client.post("/api/auth/change-password", json={
+        "old_password": "Password123!",
+        "new_password": "NewSecurePassword456!"
+    }, headers=buyer_headers)
+    assert res.status_code == 200
+    # Change back
+    res = client.post("/api/auth/change-password", json={
+        "old_password": "NewSecurePassword456!",
+        "new_password": "Password123!"
+    }, headers=buyer_headers)
+    assert res.status_code == 200
+
+    # Forgot password simulated flow
+    res = client.post("/api/auth/forgot-password", json={"email": "buyer@customer.vn"})
+    assert res.status_code == 200
+    reset_tok = res.json()["reset_token"]
+    assert reset_tok is not None
+    # Reset password with token
+    res = client.post("/api/auth/reset-password", json={
+        "reset_token": reset_tok,
+        "new_password": "Password123!"
+    })
+    assert res.status_code == 200
+    print(">>> Change & Forgot/Reset password flows verified.")
+
+    print("\n--- [Step 12: Module 2 & 7 - Low Stock Alert & Autocomplete] ---")
+    res = client.get("/api/shop/products?low_stock_only=true", headers=shop_headers)
+    assert res.status_code == 200
+    low_stock_items = res.json()
+    assert any(it["low_stock_warning"] is True for it in low_stock_items)
+    print(f">>> Low stock warning verified: {len(low_stock_items)} items have stock <= 5.")
+
+    res = client.get("/api/discovery/suggestions?q=Tai")
+    assert res.status_code == 200
+    suggs = res.json()
+    assert len(suggs) > 0
+    print(f">>> Autocomplete search suggestions verified: {len(suggs)} results found.")
+
+    print("\n--- [Step 13: Module 5 & 6 - Order Status History & Wallet Ledger] ---")
+    res = client.get(f"/api/orders/{order_shop1_id}/history", headers=buyer_headers)
+    assert res.status_code == 200
+    hist = res.json()
+    assert len(hist) >= 3  # PAID_ESCROW -> PACKED -> IN_TRANSIT -> DELIVERED_VERIFIED
+    print(f">>> Order Status History verified with {len(hist)} audit transitions.")
+
+    res = client.get("/api/escrow/shop-transactions", headers=shop_headers)
+    assert res.status_code == 200
+    txs = res.json()
+    assert len(txs) > 0
+    print(f">>> Shop Wallet Ledger verified with {len(txs)} transactions.")
+
+    print("\n--- [Step 14: Module 5 & 6 - Pre-Pickup Cancellation & Auto-Refund] ---")
+    # Sub-order 2 from checkout (shop 2) is currently PACKED or PAID_ESCROW, let's cancel it
+    order_shop2_id = created_orders[1]["order_id"]
+    res = client.post(f"/api/orders/{order_shop2_id}/cancel", json={
+        "reason": "Khách hàng đổi ý muốn hủy đơn"
+    }, headers=buyer_headers)
+    assert res.status_code == 200
+    cancel_res = res.json()
+    assert cancel_res["status"] == "CANCELLED"
+    assert cancel_res["refund_amount"] > 0
+    print(f">>> Pre-pickup cancellation and automated refund verified for Order #{order_shop2_id}!")
+
+    print("\n--- [Step 15: Module 3 - Shipper Delivery Failure Reporting] ---")
+    # Using package from Order #1 (which was PACKED, assign and fail)
+    res = client.post("/api/shipper/handshake-pickup", json={"qr_token": pack_res["qr_code_data"]}, headers=shipper_headers)
+    # Report delivery failure
+    res = client.post("/api/shipper/delivery-failed", json={
+        "package_id": pack_res["package_id"],
+        "reason": "Không liên lạc được với khách hàng sau 3 cuộc gọi",
+        "notes": "Khách khóa máy, sẽ giao lại vào ngày mai"
+    }, headers=shipper_headers)
+    assert res.status_code == 200
+    fail_res = res.json()
+    assert fail_res["status"] == "DELIVERY_FAILED"
+    print(">>> Shipper delivery failure reporting & state machine update verified.")
+
+    print("\n--- [Step 16: Module 8 & 10 - Automated Fraud Score Calculation] ---")
+    res = client.post("/api/admin/recalculate-fraud-scores", headers=admin_headers)
+    assert res.status_code == 200
+    recalc = res.json()
+    assert recalc["recalculated_count"] > 0
+    print(f">>> Automated Fraud Score calculation verified for {recalc['recalculated_count']} users.")
+
     print("\n=========================================================================")
-    print(" ALL 10 MODULES PASSED END-TO-END VERIFICATION!")
+    print(" ALL 10 MODULES + ADVANCED FEATURES PASSED END-TO-END VERIFICATION!")
     print("=========================================================================")
 
 if __name__ == "__main__":

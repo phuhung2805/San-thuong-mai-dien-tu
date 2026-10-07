@@ -1,5 +1,7 @@
+import os
+import uuid
 from typing import List
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status, UploadFile, File
 from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models import User, Dispute, UserRole
@@ -8,6 +10,34 @@ from app.modules.auth.dependencies import require_role
 from app.modules.dispute.service import file_dispute, resolve_dispute
 
 router = APIRouter(prefix="/api/disputes", tags=["Module 8: Anti-Fraud & Disputes"])
+
+UPLOAD_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "static", "uploads")
+os.makedirs(UPLOAD_DIR, exist_ok=True)
+
+@router.post("/upload-evidence")
+async def upload_dispute_evidence(
+    file: UploadFile = File(...),
+    current_user: User = Depends(require_role([UserRole.BUYER, UserRole.ADMIN]))
+):
+    """
+    Module 8: Upload photographic evidence for parcel dispute.
+    """
+    ext = os.path.splitext(file.filename)[1].lower()
+    if ext not in [".jpg", ".jpeg", ".png", ".webp"]:
+        raise HTTPException(status_code=400, detail="Chỉ hỗ trợ file ảnh JPG, PNG, WEBP")
+
+    filename = f"evidence_{uuid.uuid4().hex}{ext}"
+    filepath = os.path.join(UPLOAD_DIR, filename)
+
+    with open(filepath, "wb") as f:
+        content = await file.read()
+        f.write(content)
+
+    return {
+        "success": True,
+        "filename": filename,
+        "url": f"/static/uploads/{filename}"
+    }
 
 @router.post("", response_model=DisputeResponse)
 def submit_dispute(

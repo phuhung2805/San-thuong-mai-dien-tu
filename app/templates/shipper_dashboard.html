@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cổng Tài Xế - FastShip Dispatch Terminal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col text-slate-800">
+  <!-- Top Bar -->
+  <header class="bg-slate-900 text-white sticky top-0 z-50 shadow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center font-bold text-lg shadow">
+          🚚
+        </div>
+        <div>
+          <span class="font-bold text-sm tracking-tight text-white block">ỨNG DỤNG GIAO VẬN (FASTSHIP DISPATCH)</span>
+          <span class="text-[10px] text-slate-400">Escrow Anti-Tamper E-Commerce • Quét Mã Nhận Kho & Giao Hàng An Toàn</span>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-3 text-xs">
+        <div class="text-right hidden sm:block">
+          <div id="shipper-name-display" class="font-bold text-slate-200">Đang tải...</div>
+          <div class="text-[10px] text-emerald-400 font-medium">Bưu Tá FastShip Express</div>
+        </div>
+        <button onclick="handleShipperLogout()" class="px-3 py-1.5 bg-slate-800 hover:bg-rose-900 text-slate-300 hover:text-white rounded-xl border border-slate-700 transition flex items-center gap-1 font-semibold">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Đăng xuất
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+      <div>
+        <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <i data-lucide="truck" class="w-5 h-5 text-emerald-600"></i>
+          Danh Sách Vận Đơn Phân Bổ Cho Tài Xế
+        </h2>
+        <p class="text-xs text-slate-500">Quét Handshake 1 tại kho Shop để nhận vận chuyển & hỗ trợ khách quét nhận hàng</p>
+      </div>
+      <button onclick="openShipperScannerModal()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow">
+        <i data-lucide="scan" class="w-4 h-4"></i> Bật Camera Quét Tem QR Nhận Kho
+      </button>
+    </div>
+
+    <!-- Shipper Status Filter Pills -->
+    <div class="flex items-center gap-2 overflow-x-auto pb-1 text-xs">
+      <span class="text-slate-500 font-semibold">Bộ lọc trạng thái:</span>
+      <button onclick="filterShipperStatus('ALL')" id="shipper-filter-ALL" class="px-3 py-1.5 rounded-xl font-bold bg-emerald-600 text-white shadow">Tất Cả</button>
+      <button onclick="filterShipperStatus('READY_PICKUP')" id="shipper-filter-READY_PICKUP" class="px-3 py-1.5 rounded-xl font-semibold bg-white border text-slate-700 hover:bg-slate-100">📦 Chờ Lấy Kho</button>
+      <button onclick="filterShipperStatus('IN_TRANSIT')" id="shipper-filter-IN_TRANSIT" class="px-3 py-1.5 rounded-xl font-semibold bg-white border text-slate-700 hover:bg-slate-100">🚚 Đang Đi Giao</button>
+      <button onclick="filterShipperStatus('DELIVERED')" id="shipper-filter-DELIVERED" class="px-3 py-1.5 rounded-xl font-semibold bg-white border text-slate-700 hover:bg-slate-100">✅ Giao Thành Công</button>
+      <button onclick="filterShipperStatus('FAILED')" id="shipper-filter-FAILED" class="px-3 py-1.5 rounded-xl font-semibold bg-white border text-slate-700 hover:bg-slate-100">❌ Giao Thất Bại</button>
+    </div>
+
+    <!-- Packages List for Shipper -->
+    <div id="shipper-packages-list" class="space-y-3">
+      <!-- Dynamically populated -->
+    </div>
+  </main>
+
+  <!-- MODALS -->
+  <!-- 1. Scanner Camera Modal -->
+  <div id="scanner-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl space-y-4">
+      <div class="flex justify-between items-center border-b pb-2">
+        <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+          <i data-lucide="scan" class="w-4 h-4 text-emerald-600"></i> Quét Mã Tem QR Nhận Kho (Handshake 1)
+        </h3>
+        <button onclick="closeScannerModal()" class="text-slate-400 hover:text-slate-600">✕</button>
+      </div>
+
+      <div class="p-2 bg-emerald-50 rounded-xl text-[11px] text-emerald-800 border border-emerald-200">
+        Hướng camera về phía mã QR trên tem niêm phong kiện hàng tại kho Shop.
+      </div>
+
+      <!-- Video Scanner Container -->
+      <div id="qr-reader" class="w-full aspect-square bg-slate-900 rounded-2xl overflow-hidden relative border border-slate-700"></div>
+
+      <!-- Controls: Switch camera, flashlight, manual enter token -->
+      <div class="space-y-3 text-xs">
+        <div class="flex items-center justify-center gap-3">
+          <button onclick="toggleScannerTorch()" id="btn-torch" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl flex items-center gap-1 font-semibold">
+            <i data-lucide="zap" class="w-3.5 h-3.5"></i> Bật Đèn Flash
+          </button>
+          <button onclick="switchScannerCamera()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl flex items-center gap-1 font-semibold">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Đổi Camera
+          </button>
+        </div>
+
+        <div class="border-t pt-2 space-y-1.5">
+          <label class="text-[11px] text-slate-500 font-medium">Nhập mã token thủ công (nếu camera hỏng):</label>
+          <div class="flex gap-2">
+            <input type="text" id="manual-qr-token" placeholder="Dán mã HMAC Token..." class="flex-1 p-2 bg-slate-50 border rounded-xl text-xs">
+            <button onclick="submitManualQr()" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shrink-0">
+              Xác Nhận
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Delivery Failure Modal -->
+  <div id="fail-delivery-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-3 text-xs">
+      <div class="flex justify-between items-center border-b pb-2">
+        <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+          <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-600"></i> Báo Giao Hàng Không Thành Công
+        </h3>
+        <button onclick="closeFailDeliveryModal()" class="text-slate-400 hover:text-slate-600">✕</button>
+      </div>
+
+      <div>
+        <label class="font-bold text-slate-700 block mb-1">Lý do giao thất bại (*):</label>
+        <select id="fail-reason-select" class="w-full p-2 bg-slate-50 border rounded-xl text-xs">
+          <option value="NOT_REACHABLE">Không liên lạc được với khách hàng (gọi 3 lần)</option>
+          <option value="CUSTOMER_RESCHEDULED">Khách hàng xin dời lịch hẹn nhận sang hôm sau</option>
+          <option value="WRONG_ADDRESS">Sai địa chỉ nhận hàng / Không tìm thấy số nhà</option>
+          <option value="CUSTOMER_REJECTED">Khách hàng từ chối nhận hàng (không muốn mua nữa)</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="font-bold text-slate-700 block mb-1">Ghi chú bưu tá:</label>
+        <textarea id="fail-notes" rows="2" placeholder="Ghi chi tiết thời điểm gọi điện, lý do khách hẹn..." class="w-full p-2 bg-slate-50 border rounded-xl"></textarea>
+      </div>
+
+      <div class="pt-2 border-t flex justify-end gap-2">
+        <button onclick="closeFailDeliveryModal()" class="px-3.5 py-1.5 text-slate-600 rounded-lg">Hủy</button>
+        <button onclick="submitFailDelivery()" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl shadow">
+          Ghi Nhận Thất Bại
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast" class="fixed top-5 right-5 z-50 transform -translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div id="toast-inner" class="bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 text-xs font-medium">
+      <span id="toast-icon">ℹ️</span>
+      <span id="toast-msg">Thông báo</span>
+    </div>
+  </div>
+
+  <script src="/static/js/shipper_dashboard.js"></script>
+</body>
+</html>

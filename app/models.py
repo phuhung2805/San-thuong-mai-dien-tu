@@ -1,6 +1,6 @@
 import datetime
 from sqlalchemy import (
-    Column, Integer, String, Float, Boolean, DateTime, ForeignKey, Text, Enum
+    Column, Integer, String, Float, Boolean, DateTime, ForeignKey, Text
 )
 from sqlalchemy.orm import relationship
 from app.database import Base
@@ -21,12 +21,15 @@ class OrderStatus:
     COMPLETED = "COMPLETED"
     CANCELLED = "CANCELLED"
     DISPUTED = "DISPUTED"
+    DELIVERY_FAILED = "DELIVERY_FAILED"
 
 class PackageStatus:
     CREATED = "CREATED"
     PICKED_UP = "PICKED_UP"
     DELIVERED = "DELIVERED"
     TAMPERED = "TAMPERED"
+    DELIVERY_FAILED = "DELIVERY_FAILED"
+    CANCELLED = "CANCELLED"
 
 class EscrowStatus:
     HELD = "HELD"
@@ -39,6 +42,7 @@ class DisputeStatus:
     INVESTIGATING = "INVESTIGATING"
     RESOLVED = "RESOLVED"
     FRAUD_FLAGGED = "FRAUD_FLAGGED"
+    REJECTED = "REJECTED"
 
 class PaymentMethod:
     COD = "COD"
@@ -57,6 +61,8 @@ class User(Base):
     phone = Column(String(50), nullable=True)
     role = Column(String(50), nullable=False, default=UserRole.BUYER)
     fraud_score = Column(Integer, default=0)  # Fraud warning score (Module 8)
+    reset_token = Column(String(255), nullable=True) # Password reset token (Module 1)
+    reset_token_expiry = Column(DateTime, nullable=True)
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
 
     # Relationships
@@ -86,6 +92,7 @@ class Shop(Base):
     packages = relationship("Package", back_populates="shop")
     order_items = relationship("OrderItem", back_populates="shop")
     escrow_wallets = relationship("EscrowWallet", back_populates="shop")
+    wallet_transactions = relationship("WalletTransaction", back_populates="shop", cascade="all, delete-orphan")
 
 
 class Product(Base):
@@ -97,8 +104,10 @@ class Product(Base):
     description = Column(Text, nullable=True)
     price = Column(Float, nullable=False)
     stock_quantity = Column(Integer, nullable=False, default=0)
+    sold_count = Column(Integer, default=0) # Number of items sold
     category = Column(String(100), nullable=False, index=True)
     images = Column(Text, nullable=True)  # Comma-separated or JSON list of URLs
+    rating = Column(Float, default=4.8)  # Base product rating (3.5 - 5.0)
 
     # Relationships
     shop = relationship("Shop", back_populates="products")
@@ -131,6 +140,7 @@ class Order(Base):
     escrow = relationship("EscrowWallet", back_populates="order", uselist=False, cascade="all, delete-orphan")
     disputes = relationship("Dispute", back_populates="order")
     reviews = relationship("Review", back_populates="order")
+    status_history = relationship("OrderStatusHistory", back_populates="order", cascade="all, delete-orphan", order_by="OrderStatusHistory.created_at")
 
 
 class OrderItem(Base):
@@ -165,6 +175,7 @@ class Package(Base):
     qr_image_base64 = Column(Text, nullable=True) # Data URI of generated QR image
 
     status = Column(String(50), default=PackageStatus.CREATED, index=True)
+    failed_reason = Column(String(255), nullable=True) # Reason if delivery failed (Module 3)
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
     verified_at = Column(DateTime, nullable=True)
 
@@ -173,6 +184,45 @@ class Package(Base):
     shop = relationship("Shop", back_populates="packages")
     shipper = relationship("User", back_populates="shipper_packages", foreign_keys=[shipper_id])
     disputes = relationship("Dispute", back_populates="package")
+
+
+class OrderStatusHistory(Base):
+    """
+    Module 5: Audit log tracking the state machine lifecycle transitions of orders.
+    """
+    __tablename__ = "order_status_history"
+
+    id = Column(Integer, primary_key=True, index=True)
+    order_id = Column(Integer, ForeignKey("orders.id"), nullable=False)
+    old_status = Column(String(50), nullable=True)
+    new_status = Column(String(50), nullable=False)
+    changed_by_user_id = Column(Integer, ForeignKey("users.id"), nullable=True)
+    notes = Column(Text, nullable=True)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+    # Relationships
+    order = relationship("Order", back_populates="status_history")
+    changed_by = relationship("User")
+
+
+class WalletTransaction(Base):
+    """
+    Module 6: Ledger recording all shop wallet balance movements (credits, debits, commissions).
+    """
+    __tablename__ = "wallet_transactions"
+
+    id = Column(Integer, primary_key=True, index=True)
+    shop_id = Column(Integer, ForeignKey("shops.id"), nullable=False)
+    order_id = Column(Integer, ForeignKey("orders.id"), nullable=True)
+    amount = Column(Float, nullable=False)
+    transaction_type = Column(String(50), nullable=False)  # PAYOUT_RELEASE, COMMISSION_FEE, REFUND, WITHDRAW
+    balance_after = Column(Float, nullable=False)
+    description = Column(Text, nullable=True)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+    # Relationships
+    shop = relationship("Shop", back_populates="wallet_transactions")
+    order = relationship("Order")
 
 
 class EscrowWallet(Base):
@@ -236,7 +286,7 @@ class AuditLog(Base):
     __tablename__ = "audit_logs"
 
     id = Column(Integer, primary_key=True, index=True)
-    event_type = Column(String(100), nullable=False, index=True)  # TOKEN_GENERATED, HANDSHAKE_PICKUP, HANDSHAKE_DELIVERY, ESCROW_LOCKED, ESCROW_RELEASED, DISPUTE_FILED, FRAUD_FLAGGED
+    event_type = Column(String(100), nullable=False, index=True)  # TOKEN_GENERATED, HANDSHAKE_PICKUP, HANDSHAKE_DELIVERY, ESCROW_LOCKED, ESCROW_RELEASED, DISPUTE_FILED, FRAUD_FLAGGED, DELIVERY_FAILED, ORDER_CANCELLED
     order_id = Column(Integer, nullable=True)
     package_id = Column(Integer, nullable=True)
     user_id = Column(Integer, nullable=True)

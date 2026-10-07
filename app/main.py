@@ -63,6 +63,112 @@ app.include_router(dispute_router)
 app.include_router(review_router)
 app.include_router(admin_router)
 
+from typing import Optional
+from fastapi import Depends, Query
+from sqlalchemy.orm import Session
+from app.database import get_db
+from app.schemas import ProductDetailResponse
+from app.modules.discovery.router import get_product_detail
+
+@app.get("/api/products/{product_id}", response_model=ProductDetailResponse, tags=["Module 7: Discovery & Privacy Masking"])
+def get_product_detail_root(
+    product_id: int,
+    buyer_lat: Optional[float] = Query(None, description="Buyer latitude for geo-sorting"),
+    buyer_lon: Optional[float] = Query(None, description="Buyer longitude for geo-sorting"),
+    db: Session = Depends(get_db)
+):
+    return get_product_detail(product_id, buyer_lat, buyer_lon, db)
+
+@app.get("/product/{product_id}", response_class=HTMLResponse)
+async def serve_product_detail_page(product_id: int):
+    detail_file = os.path.join(os.path.dirname(__file__), "templates", "product_detail.html")
+    if os.path.exists(detail_file):
+        return FileResponse(detail_file)
+    return HTMLResponse("<h1>Trang chi tiết sản phẩm</h1>")
+
+from fastapi.responses import HTMLResponse, FileResponse, RedirectResponse
+from app.security import decode_access_token
+
+def get_user_from_request(request: Request) -> Optional[dict]:
+    cookie_val = request.cookies.get("access_token")
+    if not cookie_val:
+        auth_header = request.headers.get("Authorization")
+        if auth_header and auth_header.startswith("Bearer "):
+            cookie_val = auth_header[7:]
+    if not cookie_val:
+        return None
+    if cookie_val.startswith("Bearer "):
+        cookie_val = cookie_val[7:]
+    return decode_access_token(cookie_val)
+
+@app.get("/auth/login", response_class=HTMLResponse)
+async def serve_auth_login():
+    login_file = os.path.join(os.path.dirname(__file__), "templates", "auth_login.html")
+    if os.path.exists(login_file):
+        return FileResponse(login_file)
+    return HTMLResponse("<h1>Đăng Nhập Khách Hàng</h1>")
+
+@app.get("/auth/register", response_class=HTMLResponse)
+async def serve_auth_register():
+    reg_file = os.path.join(os.path.dirname(__file__), "templates", "auth_register.html")
+    if os.path.exists(reg_file):
+        return FileResponse(reg_file)
+    return HTMLResponse("<h1>Đăng Ký Tài Khoản</h1>")
+
+@app.get("/shop/login", response_class=HTMLResponse)
+async def serve_shop_login():
+    shop_login_file = os.path.join(os.path.dirname(__file__), "templates", "shop_login.html")
+    if os.path.exists(shop_login_file):
+        return FileResponse(shop_login_file)
+    return HTMLResponse("<h1>Đăng Nhập Gian Hàng</h1>")
+
+@app.get("/shop", response_class=HTMLResponse)
+async def serve_shop_dashboard(request: Request):
+    shop_file = os.path.join(os.path.dirname(__file__), "templates", "shop_dashboard.html")
+    if os.path.exists(shop_file):
+        return FileResponse(shop_file)
+    return HTMLResponse("<h1>Kênh Người Bán (Shop Portal)</h1>")
+
+@app.get("/shipper/login", response_class=HTMLResponse)
+async def serve_shipper_login():
+    shipper_login_file = os.path.join(os.path.dirname(__file__), "templates", "shipper_login.html")
+    if os.path.exists(shipper_login_file):
+        return FileResponse(shipper_login_file)
+    return HTMLResponse("<h1>Đăng Nhập Tài Xế FastShip</h1>")
+
+@app.get("/shipper", response_class=HTMLResponse)
+async def serve_shipper_dashboard(request: Request):
+    shipper_file = os.path.join(os.path.dirname(__file__), "templates", "shipper_dashboard.html")
+    if os.path.exists(shipper_file):
+        return FileResponse(shipper_file)
+    return HTMLResponse("<h1>Cổng Điều Phối FastShip</h1>")
+
+@app.get("/admin/login", response_class=HTMLResponse)
+async def serve_admin_login():
+    admin_login_file = os.path.join(os.path.dirname(__file__), "templates", "admin_login.html")
+    if os.path.exists(admin_login_file):
+        return FileResponse(admin_login_file)
+    return HTMLResponse("<h1>Đăng Nhập Quản Trị Sàn</h1>")
+
+@app.get("/admin", response_class=HTMLResponse)
+async def serve_admin_dashboard(request: Request):
+    admin_file = os.path.join(os.path.dirname(__file__), "templates", "admin_dashboard.html")
+    if os.path.exists(admin_file):
+        return FileResponse(admin_file)
+    return HTMLResponse("<h1>Trung Tâm Radar Giám Sát Sàn (Admin)</h1>")
+
+@app.get("/orders", response_class=HTMLResponse)
+@app.get("/profile", response_class=HTMLResponse)
+@app.get("/cart/checkout", response_class=HTMLResponse)
+async def serve_protected_customer_routes(request: Request):
+    payload = get_user_from_request(request)
+    if not payload:
+        return RedirectResponse(url=f"/auth/login?redirect={request.url.path}", status_code=303)
+    index_file = os.path.join(os.path.dirname(__file__), "templates", "index.html")
+    if os.path.exists(index_file):
+        return FileResponse(index_file)
+    return HTMLResponse("<h1>Trang Khách Hàng</h1>")
+
 @app.get("/", response_class=HTMLResponse)
 async def serve_index():
     index_file = os.path.join(os.path.dirname(__file__), "templates", "index.html")

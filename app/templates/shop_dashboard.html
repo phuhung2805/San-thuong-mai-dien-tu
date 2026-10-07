@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kênh Người Bán - Quản Trị Gian Hàng</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media print {
+      body * { visibility: hidden; }
+      #waybill-printable, #waybill-printable * { visibility: visible; }
+      #waybill-printable {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 105mm;
+        height: 148mm;
+        padding: 4mm;
+        margin: 0;
+        box-sizing: border-box;
+        border: 2px solid #000 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col text-slate-800">
+  <!-- Top Bar -->
+  <header class="bg-slate-900 text-white sticky top-0 z-50 shadow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center font-bold text-lg shadow">
+          🏪
+        </div>
+        <div>
+          <span class="font-bold text-sm tracking-tight text-white block">KÊNH NGƯỜI BÁN (MERCHANT PORTAL)</span>
+          <span class="text-[10px] text-slate-400">Escrow Anti-Tamper E-Commerce • Quản Lý Đóng Gói & Xuất Tem QR</span>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-3 text-xs">
+        <div class="text-right hidden sm:block">
+          <div id="shop-owner-name" class="font-bold text-slate-200">Đang tải...</div>
+          <div class="text-[10px] text-indigo-400 font-medium">Gian Hàng Chính Hãng</div>
+        </div>
+        <button onclick="handleShopLogout()" class="px-3 py-1.5 bg-slate-800 hover:bg-rose-900 text-slate-300 hover:text-white rounded-xl border border-slate-700 transition flex items-center gap-1 font-semibold">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Đăng xuất
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+    <!-- Shop Header Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600">
+          <i data-lucide="store" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div id="shop-name-display" class="font-bold text-slate-900">TechStore Official</div>
+          <div id="shop-address-display" class="text-xs text-slate-500">Số 123 Cầu Giấy, Hà Nội</div>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-2xl p-4 shadow-md flex items-center justify-between">
+        <div>
+          <div class="text-xs font-medium text-emerald-100">Số Dư Ví Gian Hàng (Đã Giải Ngân)</div>
+          <div id="shop-wallet-balance" class="text-2xl font-extrabold mt-0.5">0 đ</div>
+          <button onclick="openWalletLedgerModal()" class="text-[11px] underline text-white/90 hover:text-white mt-1 font-semibold flex items-center gap-1">
+            <i data-lucide="receipt" class="w-3 h-3"></i> Xem Lịch Sử Biến Động Số Dư
+          </button>
+        </div>
+        <div class="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center">
+          <i data-lucide="wallet" class="w-5 h-5 text-white"></i>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex items-center justify-between">
+        <div>
+          <div class="text-xs font-medium text-slate-500">Phí Hoa Hồng Sàn (Commission)</div>
+          <div id="shop-commission-rate" class="text-2xl font-extrabold text-slate-900 mt-0.5">5%</div>
+          <div class="text-[11px] text-slate-400">Khấu trừ tự động khi giải ngân Escrow</div>
+        </div>
+        <div class="w-10 h-10 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
+          <i data-lucide="percent" class="w-5 h-5"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Low Stock Warning Banner -->
+    <div id="shop-low-stock-banner" class="hidden bg-amber-50 border border-amber-300 text-amber-900 px-4 py-3 rounded-2xl flex items-center justify-between text-xs">
+      <div class="flex items-center gap-2">
+        <span class="text-lg">⚠️</span>
+        <span><b>Cảnh Báo Tồn Kho:</b> Có sản phẩm trong gian hàng sắp hết hàng (tồn kho &le; 5). Hãy bổ sung sớm!</span>
+      </div>
+      <button onclick="filterShopLowStock()" class="px-3 py-1 bg-amber-200 hover:bg-amber-300 text-amber-950 font-bold rounded-lg text-[11px]">
+        Xem Sản Phẩm Sắp Hết
+      </button>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="flex items-center gap-2 border-b border-slate-200 pb-3">
+      <button onclick="switchShopTab('orders')" id="tab-shop-orders" class="px-4 py-2 font-bold text-xs rounded-xl bg-indigo-600 text-white shadow">
+        📦 Đơn Hàng Cần Xử Lý & Xuất Tem QR
+      </button>
+      <button onclick="switchShopTab('products')" id="tab-shop-products" class="px-4 py-2 font-semibold text-xs rounded-xl text-slate-600 hover:bg-slate-100">
+        🛍️ Quản Lý Sản Phẩm & Tồn Kho
+      </button>
+      <button onclick="openWalletLedgerModal()" class="px-3.5 py-2 font-semibold text-xs rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center gap-1">
+        <i data-lucide="history" class="w-3.5 h-3.5"></i> Sổ Biến Động Ví
+      </button>
+      <button onclick="openAddProductModal()" class="ml-auto px-3.5 py-2 text-xs font-bold rounded-xl bg-slate-900 text-white hover:bg-slate-800 flex items-center gap-1.5 shadow">
+        <i data-lucide="plus" class="w-3.5 h-3.5"></i> Thêm Sản Phẩm Mới
+      </button>
+    </div>
+
+    <!-- Shop Orders Section -->
+    <div id="shop-orders-section" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-slate-900 text-sm">Danh Sách Đơn Hàng Cần Đóng Gói</h3>
+        <span class="text-xs text-slate-500">Bấm "Đóng gói & Tạo tem QR" để tạo chữ ký mật HMAC-SHA256 niêm phong kiện</span>
+      </div>
+      <div id="shop-orders-list" class="space-y-3">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+
+    <!-- Shop Products Section -->
+    <div id="shop-products-section" class="space-y-4 hidden">
+      <div class="flex items-center justify-between text-xs">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-slate-700">Bộ lọc:</span>
+          <button onclick="loadShopProducts(false)" id="btn-shop-prod-all" class="px-3 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-bold border">Tất cả sản phẩm</button>
+          <button onclick="loadShopProducts(true)" id="btn-shop-prod-low" class="px-3 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200">⚠️ Sắp hết hàng (&le;5)</button>
+        </div>
+      </div>
+      <div id="shop-products-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+  </main>
+
+  <!-- MODALS -->
+  <!-- 1. Add Product Modal -->
+  <div id="add-product-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b pb-2">
+        <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+          <i data-lucide="package-plus" class="w-4 h-4 text-indigo-600"></i> Thêm Sản Phẩm Mới Vào Gian Hàng
+        </h3>
+        <button onclick="closeAddProductModal()" class="text-slate-400 hover:text-slate-600">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">Tên sản phẩm (*):</label>
+          <input type="text" id="ap-name" placeholder="VD: Tai nghe Bluetooth Chống Ồn Cao Cấp Sony WH-1000XM5" class="w-full p-2 bg-slate-50 border rounded-xl">
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">Danh mục (*):</label>
+            <select id="ap-category" class="w-full p-2 bg-slate-50 border rounded-xl">
+              <option value="Điện tử & Công nghệ">Điện tử & Công nghệ</option>
+              <option value="Thời trang nam & nữ">Thời trang nam & nữ</option>
+              <option value="Nhà cửa & Đời sống">Nhà cửa & Đời sống</option>
+              <option value="Mỹ phẩm & Chăm sóc cá nhân">Mỹ phẩm & Chăm sóc cá nhân</option>
+              <option value="Sách & Văn phòng phẩm">Sách & Văn phòng phẩm</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">Giá bán (VND) (*):</label>
+            <input type="number" id="ap-price" placeholder="VD: 6990000" class="w-full p-2 bg-slate-50 border rounded-xl">
+          </div>
+        </div>
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">Số lượng tồn kho ban đầu (*):</label>
+          <input type="number" id="ap-stock" value="10" placeholder="Số lượng" class="w-full p-2 bg-slate-50 border rounded-xl">
+        </div>
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">Mô tả sản phẩm:</label>
+          <textarea id="ap-desc" rows="3" placeholder="Nhập thông số kỹ thuật, nguồn gốc xuất xứ, chế độ bảo hành..." class="w-full p-2 bg-slate-50 border rounded-xl"></textarea>
+        </div>
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">URL Ảnh sản phẩm (Một hoặc nhiều URL, cách nhau dấu phẩy):</label>
+          <input type="text" id="ap-images" placeholder="https://images.unsplash.com/..., https://..." class="w-full p-2 bg-slate-50 border rounded-xl">
+        </div>
+      </div>
+
+      <div class="pt-2 border-t flex justify-end gap-2">
+        <button onclick="closeAddProductModal()" class="px-3.5 py-1.5 text-xs text-slate-600 rounded-lg">Đóng</button>
+        <button onclick="submitCreateProduct()" class="px-4 py-2 text-xs font-bold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow">
+          Lưu Sản Phẩm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Waybill A6 Print Modal -->
+  <div id="waybill-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b pb-2">
+        <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+          <i data-lucide="printer" class="w-4 h-4 text-indigo-600"></i> Xuất Tem Vận Đơn Niêm Phong A6 (HMAC-SHA256)
+        </h3>
+        <button onclick="closeWaybillModal()" class="text-slate-400 hover:text-slate-600">✕</button>
+      </div>
+
+      <!-- Printable Area -->
+      <div id="waybill-printable" class="border-2 border-slate-900 rounded-xl p-4 bg-white space-y-3 text-xs">
+        <div class="flex items-center justify-between border-b pb-2">
+          <div>
+            <span class="font-extrabold text-sm tracking-wider">VẬN ĐƠN AN TOÀN ESCROW</span>
+            <div class="text-[10px] text-slate-500 font-mono" id="wb-id">WB-000000</div>
+          </div>
+          <div class="text-right">
+            <span class="px-2 py-0.5 rounded bg-slate-900 text-white font-bold text-[10px]">CHÍNH HÃNG</span>
+            <div class="text-[10px] text-slate-500" id="wb-time">2026-10-08</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 text-[11px] border-b pb-2">
+          <div class="space-y-1">
+            <div class="font-bold text-slate-500 uppercase text-[9px]">Người Gửi (Shop):</div>
+            <div class="font-bold" id="wb-shop-name">Shop Name</div>
+            <div class="text-slate-600 text-[10px]" id="wb-shop-addr">Hà Nội</div>
+          </div>
+          <div class="space-y-1">
+            <div class="font-bold text-slate-500 uppercase text-[9px]">Người Nhận (Bảo Mật Privacy):</div>
+            <div class="font-bold" id="wb-buyer-name">Khách hàng</div>
+            <div class="text-indigo-700 font-mono font-bold" id="wb-buyer-phone">091****005</div>
+            <div class="text-slate-600 text-[10px]" id="wb-buyer-addr">Địa chỉ che bảo mật</div>
+          </div>
+        </div>
+
+        <!-- QR Code & HMAC Hash -->
+        <div class="flex items-center gap-4 bg-slate-50 p-3 rounded-xl border border-slate-200">
+          <div class="w-32 h-32 bg-white p-1 rounded-lg border border-slate-300 flex items-center justify-center shrink-0">
+            <img id="wb-qr-img" src="" alt="HMAC QR Code" class="w-full h-full object-contain">
+          </div>
+          <div class="space-y-1.5 text-[10px]">
+            <span class="font-bold text-indigo-700 flex items-center gap-1 text-[11px]">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> TEM NIÊM PHONG BẢO MẬT
+            </span>
+            <p class="text-slate-600 leading-snug">
+              Tem vật lý dán niêm phong mép hộp. Shipper quét nhận kho (Handshake 1) & Khách quét nhận hàng (Handshake 2) để giải ngân Escrow!
+            </p>
+            <div class="font-mono text-slate-400 break-all text-[9px]" id="wb-hash">SHA256: ...</div>
+          </div>
+        </div>
+
+        <!-- COD Info -->
+        <div class="flex items-center justify-between font-bold border-t pt-2">
+          <span>Tiền Thu Hộ (COD Escrow):</span>
+          <span class="text-base text-rose-600" id="wb-amount">0 đ</span>
+        </div>
+      </div>
+
+      <div class="pt-2 flex justify-end gap-2">
+        <button onclick="closeWaybillModal()" class="px-3.5 py-1.5 text-xs text-slate-600 rounded-lg">Đóng</button>
+        <button onclick="window.print()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow flex items-center gap-1.5">
+          <i data-lucide="printer" class="w-4 h-4"></i> In Tem Ngay (Khổ A6)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Wallet Ledger Modal -->
+  <div id="wallet-ledger-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b pb-2">
+        <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+          <i data-lucide="wallet" class="w-4 h-4 text-emerald-600"></i> Lịch Sử Biến Động Số Dư Ví Gian Hàng
+        </h3>
+        <button onclick="closeWalletLedgerModal()" class="text-slate-400 hover:text-slate-600">✕</button>
+      </div>
+
+      <div id="wallet-ledger-list" class="space-y-2.5 text-xs">
+        <!-- Dynamically loaded -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast" class="fixed top-5 right-5 z-50 transform -translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div id="toast-inner" class="bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 text-xs font-medium">
+      <span id="toast-icon">ℹ️</span>
+      <span id="toast-msg">Thông báo</span>
+    </div>
+  </div>
+
+  <script src="/static/js/shop_dashboard.js"></script>
+</body>
+</html>

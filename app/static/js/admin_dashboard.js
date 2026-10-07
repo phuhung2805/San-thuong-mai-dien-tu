@@ -1,0 +1,325 @@
+// Admin Security Radar & Control Center Logic
+let ADMIN_TOKEN = localStorage.getItem('admin_token');
+let revenueChartInstance = null;
+let statusChartInstance = null;
+
+document.addEventListener('DOMContentLoaded', async () => {
+  if (!ADMIN_TOKEN) {
+    window.location.href = '/admin/login';
+    return;
+  }
+  if (window.lucide) lucide.createIcons();
+
+  const userJson = localStorage.getItem('admin_user');
+  if (userJson) {
+    try {
+      const u = JSON.parse(userJson);
+      document.getElementById('admin-name-display').innerText = u.full_name;
+    } catch(e) {}
+  }
+
+  await loadAdminData();
+});
+
+function handleAdminLogout() {
+  localStorage.removeItem('admin_token');
+  localStorage.removeItem('admin_user');
+  document.cookie = "access_token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+  window.location.href = '/admin/login';
+}
+
+function showToast(msg, type = 'info') {
+  const toast = document.getElementById('toast');
+  const msgEl = document.getElementById('toast-msg');
+  const iconEl = document.getElementById('toast-icon');
+  if (!toast) return;
+
+  msgEl.innerText = msg;
+  if (type === 'success') iconEl.innerText = '✅';
+  else if (type === 'error') iconEl.innerText = '❌';
+  else iconEl.innerText = 'ℹ️';
+
+  toast.classList.remove('-translate-y-20', 'opacity-0');
+  setTimeout(() => {
+    toast.classList.add('-translate-y-20', 'opacity-0');
+  }, 3500);
+}
+
+function formatCurrency(val) {
+  if (isNaN(val)) return '0 đ';
+  return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(val);
+}
+
+async function loadAdminData() {
+  try {
+    const res = await fetch('/api/admin/metrics', {
+      headers: { 'Authorization': `Bearer ${ADMIN_TOKEN}` }
+    });
+    if (!res.ok) {
+      if (res.status === 401 || res.status === 403) {
+        handleAdminLogout();
+        return;
+      }
+      throw new Error("Không thể tải số liệu Admin");
+    }
+    const data = await res.json();
+    document.getElementById('admin-gmv').innerText = formatCurrency(data.total_gmv);
+    document.getElementById('admin-commission').innerText = formatCurrency(data.total_commission_collected);
+    document.getElementById('admin-dispute-count').innerText = data.active_disputes_count;
+    document.getElementById('admin-safe-rate').innerText = `${data.safe_qr_delivery_rate}%`;
+
+    renderAdminCharts(data);
+    await loadAdminDisputes();
+    await loadAdminAuditLogs();
+    await loadAdminFraudScores();
+  } catch (err) {
+    showToast(err.message, 'error');
+  }
+}
+
+function renderAdminCharts(data) {
+  // 1. Revenue distribution chart
+  const ctxRev = document.getElementById('revenueChart');
+  if (ctxRev) {
+    if (revenueChartInstance) revenueChartInstance.destroy();
+    revenueChartInstance = new Chart(ctxRev, {
+      type: 'bar',
+      data: {
+        labels: ['Tổng GMV', 'Ký Quỹ Tạm Giữ', 'Đã Giải Ngân Cho Shop', 'Hoa Hồng Sàn (5%)'],
+        datasets: [{
+          label: 'Giá trị (VND)',
+          data: [
+            data.total_gmv,
+            data.total_escrow_holding,
+            data.total_released_to_shops,
+            data.total_commission_collected
+          ],
+          backgroundColor: [
+            'rgba(15, 23, 42, 0.85)',
+            'rgba(99, 102, 241, 0.85)',
+            'rgba(16, 185, 129, 0.85)',
+            'rgba(244, 63, 94, 0.85)'
+          ],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: {
+            ticks: {
+              callback: function(val) { return (val / 1000000) + 'M đ'; }
+            }
+          }
+        }
+      }
+    });
+  }
+
+  // 2. Order status breakdown
+  const ctxStatus = document.getElementById('statusChart');
+  if (ctxStatus) {
+    if (statusChartInstance) statusChartInstance.destroy();
+    const brk = data.order_status_breakdown || {};
+    statusChartInstance = new Chart(ctxStatus, {
+      type: 'doughnut',
+      data: {
+        labels: ['Đang Chờ / Ký Quỹ', 'Đã Đóng Gói Tem QR', 'Đang Giao Hàng', 'Giao Hoàn Tất QR', 'Bị Khiếu Nại'],
+        datasets: [{
+          data: [
+            (brk.PENDING || 0) + (brk.PAID_ESCROW || 0),
+            brk.PACKED || 0,
+            brk.IN_TRANSIT || 0,
+            brk.DELIVERED_VERIFIED || 0,
+            brk.DISPUTED || 0
+          ],
+          backgroundColor: [
+            '#f59e0b',
+            '#6366f1',
+            '#3b82f6',
+            '#10b981',
+            '#f43f5e'
+          ]
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10 } } }
+        }
+      }
+    });
+  }
+}
+
+async function loadAdminDisputes() {
+  const container = document.getElementById('admin-disputes-list');
+  try {
+    const res = await fetch('/api/disputes', {
+      headers: { 'Authorization': `Bearer ${ADMIN_TOKEN}` }
+    });
+    if (!res.ok) throw new Error("Không thể tải khiếu nại");
+    const disputes = await res.json();
+    container.innerHTML = '';
+
+    if (disputes.length === 0) {
+      container.innerHTML = `<div class="p-6 text-center text-slate-400 bg-slate-50 rounded-xl text-xs">Hiện tại không có tranh chấp hoặc khiếu nại mở nào.</div>`;
+      return;
+    }
+
+    disputes.forEach(d => {
+      const card = document.createElement('div');
+      card.className = "p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-xs";
+      const isResolved = d.status === 'RESOLVED_REFUND' || d.status === 'RESOLVED_REJECTED';
+
+      card.innerHTML = `
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded text-[10px]">Khiếu nại #${d.id}</span>
+            <span class="font-extrabold text-slate-900">Đơn hàng #${d.order_id}</span>
+            <span class="text-slate-400 text-[10px]">${new Date(d.created_at).toLocaleString('vi-VN')}</span>
+          </div>
+          <span class="font-bold text-[10px] ${isResolved ? 'text-slate-500 bg-slate-200' : 'text-amber-800 bg-amber-100'} px-2 py-0.5 rounded">
+            ${d.status}
+          </span>
+        </div>
+        <div class="text-slate-700">Lý do: <b>${d.reason}</b></div>
+        ${d.notes ? `<div class="text-slate-500 text-[11px]">Chi tiết: <i>${d.notes}</i></div>` : ''}
+
+        ${!isResolved ? `
+          <div class="pt-2 border-t flex items-center justify-end gap-2">
+            <button onclick="resolveDisputeAdmin(${d.id}, 'RESOLVED_REJECTED')" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg font-bold">
+              Bác Khiếu Nại (Trả Tiền Cho Shop)
+            </button>
+            <button onclick="resolveDisputeAdmin(${d.id}, 'RESOLVED_REFUND')" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-lg font-bold shadow">
+              Chấp Nhận (Hoàn 100% Escrow Cho Khách)
+            </button>
+          </div>
+        ` : `
+          <div class="text-[11px] text-emerald-700 font-semibold pt-1">
+            ✓ Đã xử lý giải quyết tranh chấp ký quỹ
+          </div>
+        `}
+      `;
+      container.appendChild(card);
+    });
+  } catch (err) {
+    showToast(err.message, 'error');
+  }
+}
+
+async function resolveDisputeAdmin(disputeId, decision) {
+  const notes = prompt("Nhập biên bản kết luận xử lý tranh chấp của Admin:", "Đã xác minh bằng chứng kiện hàng và tem QR niêm phong.");
+  if (notes === null) return;
+
+  try {
+    const res = await fetch(`/api/disputes/${disputeId}/resolve`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${ADMIN_TOKEN}`
+      },
+      body: JSON.stringify({
+        decision: decision,
+        resolution_notes: notes
+      })
+    });
+
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.detail || "Xử lý thất bại");
+    }
+
+    showToast("Đã phân xử khiếu nại & thực thi dòng tiền Escrow!", "success");
+    await loadAdminData();
+  } catch (err) {
+    showToast(err.message, "error");
+  }
+}
+
+async function loadAdminAuditLogs() {
+  const container = document.getElementById('admin-audit-logs');
+  try {
+    const res = await fetch('/api/admin/audit-logs', {
+      headers: { 'Authorization': `Bearer ${ADMIN_TOKEN}` }
+    });
+    if (!res.ok) return;
+    const logs = await res.json();
+    container.innerHTML = '';
+
+    logs.forEach(l => {
+      const row = document.createElement('div');
+      row.className = "p-2 bg-slate-50 border border-slate-100 rounded-lg flex items-center justify-between text-[11px]";
+      row.innerHTML = `
+        <div class="flex items-center gap-2">
+          <span class="font-mono text-indigo-700 font-bold bg-indigo-50 px-1.5 py-0.2 rounded">${l.event_type}</span>
+          <span class="text-slate-600 truncate max-w-[400px]">${l.details || ''}</span>
+        </div>
+        <span class="text-slate-400 font-mono text-[10px] shrink-0">${new Date(l.created_at).toLocaleTimeString('vi-VN')}</span>
+      `;
+      container.appendChild(row);
+    });
+  } catch(e) {}
+}
+
+async function loadAdminFraudScores() {
+  const container = document.getElementById('admin-fraud-list');
+  try {
+    const res = await fetch('/api/admin/fraud-scores', {
+      headers: { 'Authorization': `Bearer ${ADMIN_TOKEN}` }
+    });
+    if (!res.ok) return;
+    const users = await res.json();
+    container.innerHTML = '';
+
+    users.forEach(u => {
+      const row = document.createElement('div');
+      const isHighRisk = u.fraud_score >= 50;
+      row.className = `p-3 rounded-xl border flex items-center justify-between text-xs ${isHighRisk ? 'bg-rose-50 border-rose-200 text-rose-900' : 'bg-slate-50 border-slate-200'}`;
+      row.innerHTML = `
+        <div>
+          <div class="font-bold">${u.full_name} <span class="font-normal text-slate-500">(${u.email})</span></div>
+          <div class="text-[11px] text-slate-500">Vai trò: <b>${u.role}</b> • Tỷ lệ hoàn tất QR: <b>${u.qr_handshake_rate}%</b></div>
+        </div>
+        <div class="text-right">
+          <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${isHighRisk ? 'bg-rose-600 text-white' : 'bg-slate-200 text-slate-700'}">
+            Điểm rủi ro: ${u.fraud_score}/100
+          </span>
+        </div>
+      `;
+      container.appendChild(row);
+    });
+  } catch(e) {}
+}
+
+async function triggerRecalculateFraudScores() {
+  try {
+    showToast("Đang chạy lại thuật toán phân tích hành vi gian lận...", "info");
+    const res = await fetch('/api/admin/fraud-scores/recalculate', {
+      method: 'POST',
+      headers: { 'Authorization': `Bearer ${ADMIN_TOKEN}` }
+    });
+    if (!res.ok) throw new Error("Tính toán thất bại");
+    showToast("Đã cập nhật lại toàn bộ Fraud Scores cho hệ thống!", "success");
+    await loadAdminFraudScores();
+  } catch (err) {
+    showToast(err.message, "error");
+  }
+}
+
+function switchAdminTab(tab) {
+  ['disputes', 'audit', 'fraud'].forEach(t => {
+    const btn = document.getElementById(`tab-admin-${t}`);
+    const sec = document.getElementById(`admin-tab-${t}`);
+    if (t === tab) {
+      sec.classList.remove('hidden');
+      btn.className = "px-4 py-2 font-bold rounded-xl bg-rose-600 text-white shadow";
+    } else {
+      sec.classList.add('hidden');
+      btn.className = "px-4 py-2 font-semibold rounded-xl text-slate-600 hover:bg-slate-100";
+    }
+  });
+}

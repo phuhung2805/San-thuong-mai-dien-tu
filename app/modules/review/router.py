@@ -27,6 +27,7 @@ def submit_review(
         order_id=review.order_id,
         rating=review.rating,
         comment=review.comment,
+        media_urls=review.media_urls,
         is_verified_purchase=review.is_verified_purchase,
         created_at=review.created_at
     )
@@ -44,6 +45,7 @@ def get_product_reviews(product_id: int, db: Session = Depends(get_db)):
             order_id=r.order_id,
             rating=r.rating,
             comment=r.comment,
+            media_urls=r.media_urls,
             is_verified_purchase=r.is_verified_purchase,
             created_at=r.created_at
         ))

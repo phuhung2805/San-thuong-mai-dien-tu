@@ -34,6 +34,17 @@ class UserResponse(BaseModel):
     class Config:
         from_attributes = True
 
+class ChangePasswordRequest(BaseModel):
+    old_password: str
+    new_password: str = Field(..., min_length=6)
+
+class ForgotPasswordRequest(BaseModel):
+    email: EmailStr
+
+class ResetPasswordRequest(BaseModel):
+    reset_token: str
+    new_password: str = Field(..., min_length=6)
+
 # ----------------- Shop Schemas -----------------
 class ShopCreate(BaseModel):
     shop_name: str
@@ -62,7 +73,7 @@ class ProductCreate(BaseModel):
     price: float = Field(..., gt=0)
     stock_quantity: int = Field(..., ge=0)
     category: str
-    images: Optional[str] = None
+    images: Optional[str] = None # JSON array string or comma separated URLs
 
 class ProductResponse(BaseModel):
     id: int
@@ -71,10 +82,15 @@ class ProductResponse(BaseModel):
     description: Optional[str] = None
     price: float
     stock_quantity: int
+    sold_count: int = 0
     category: str
     images: Optional[str] = None
+    images_list: List[str] = []
     shop_name: Optional[str] = None
     distance_km: Optional[float] = None
+    avg_rating: float = 0.0
+    review_count: int = 0
+    low_stock_warning: bool = False
 
     class Config:
         from_attributes = True
@@ -109,10 +125,22 @@ class PackageResponse(BaseModel):
     shop_id: int
     shipper_id: Optional[int] = None
     status: str
+    failed_reason: Optional[str] = None
     qr_code_data: str
     qr_image_base64: Optional[str] = None
     created_at: datetime.datetime
     verified_at: Optional[datetime.datetime] = None
+
+    class Config:
+        from_attributes = True
+
+class OrderStatusHistoryResponse(BaseModel):
+    id: int
+    order_id: int
+    old_status: Optional[str] = None
+    new_status: str
+    notes: Optional[str] = None
+    created_at: datetime.datetime
 
     class Config:
         from_attributes = True
@@ -132,6 +160,7 @@ class OrderResponse(BaseModel):
     created_at: datetime.datetime
     items: List[OrderItemResponse] = []
     packages: List[PackageResponse] = []
+    status_history: List[OrderStatusHistoryResponse] = []
 
     class Config:
         from_attributes = True
@@ -139,6 +168,11 @@ class OrderResponse(BaseModel):
 # ----------------- Verification & Handshake Schemas -----------------
 class QRVerificationRequest(BaseModel):
     qr_token: str
+    notes: Optional[str] = None
+
+class DeliveryFailedRequest(BaseModel):
+    package_id: int
+    reason: str
     notes: Optional[str] = None
 
 class HandshakeResult(BaseModel):
@@ -149,7 +183,7 @@ class HandshakeResult(BaseModel):
     status: str
     timestamp: datetime.datetime
 
-# ----------------- Escrow Schemas -----------------
+# ----------------- Escrow & Wallet Schemas -----------------
 class EscrowResponse(BaseModel):
     id: int
     order_id: int
@@ -164,6 +198,22 @@ class EscrowResponse(BaseModel):
     class Config:
         from_attributes = True
 
+class WalletTransactionResponse(BaseModel):
+    id: int
+    shop_id: int
+    order_id: Optional[int] = None
+    amount: float
+    transaction_type: str
+    balance_after: float
+    description: Optional[str] = None
+    created_at: datetime.datetime
+
+    class Config:
+        from_attributes = True
+
+class CancelOrderRequest(BaseModel):
+    reason: Optional[str] = "Khách hàng yêu cầu hủy đơn"
+
 # ----------------- Dispute Schemas -----------------
 class DisputeCreate(BaseModel):
     order_id: int
@@ -173,8 +223,8 @@ class DisputeCreate(BaseModel):
     proof_image: Optional[str] = None
 
 class DisputeResolveRequest(BaseModel):
-    status: str  # RESOLVED, FRAUD_FLAGGED
-    action: str  # REFUND_BUYER, RELEASE_TO_SHOP, FLAG_FRAUD
+    status: str  # RESOLVED, FRAUD_FLAGGED, REJECTED
+    action: str  # REFUND_BUYER, RELEASE_TO_SHOP, FLAG_FRAUD, REJECT_DISPUTE
     admin_notes: Optional[str] = None
 
 class DisputeResponse(BaseModel):
@@ -209,8 +259,43 @@ class ReviewResponse(BaseModel):
     order_id: int
     rating: int
     comment: Optional[str] = None
+    media_urls: Optional[str] = None
     is_verified_purchase: bool
     created_at: datetime.datetime
+
+    class Config:
+        from_attributes = True
+
+# ----------------- Product Detail Schemas -----------------
+class ShopDetail(BaseModel):
+    id: int
+    shop_name: str
+    address: str
+    latitude: float
+    longitude: float
+    commission_rate: float
+    wallet_balance: Optional[float] = None
+
+    class Config:
+        from_attributes = True
+
+class ProductDetailResponse(BaseModel):
+    id: int
+    shop_id: int
+    name: str
+    description: Optional[str] = None
+    price: float
+    stock_quantity: int
+    sold_count: int = 0
+    category: str
+    images: Optional[str] = None
+    images_list: List[str] = []
+    shop_info: Optional[ShopDetail] = None
+    distance_km: Optional[float] = None
+    average_rating: float = 0.0
+    review_count: int = 0
+    low_stock_warning: bool = False
+    reviews: List[ReviewResponse] = []
 
     class Config:
         from_attributes = True
@@ -231,6 +316,7 @@ class AuditLogResponse(BaseModel):
 class AdminDashboardStats(BaseModel):
     total_gmv: float
     total_commission: float
+    net_seller_payout: float
     active_sellers: int
     active_shippers: int
     total_orders: int
@@ -238,3 +324,4 @@ class AdminDashboardStats(BaseModel):
     safe_delivery_rate: float
     dispute_count: int
     flagged_fraud_count: int
+    status_distribution: dict = {}

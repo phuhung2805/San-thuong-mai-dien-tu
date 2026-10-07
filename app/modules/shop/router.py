@@ -1,13 +1,31 @@
-from typing import List
-from fastapi import APIRouter, Depends, HTTPException, status
+import os
+import json
+import uuid
+from typing import List, Optional
+from fastapi import APIRouter, Depends, HTTPException, status, UploadFile, File, Query
 from sqlalchemy.orm import Session
+from sqlalchemy import func
 from app.database import get_db
-from app.models import User, Shop, Product, Order, Package, UserRole
+from app.models import User, Shop, Product, Order, Package, UserRole, Review
 from app.schemas import ProductCreate, ProductResponse, ShopResponse, OrderResponse, PackageResponse
 from app.modules.auth.dependencies import require_role
 from app.modules.shop.service import get_or_create_shop_for_user, pack_order_and_generate_qr
 
 router = APIRouter(prefix="/api/shop", tags=["Module 2: Seller & Anti-Tamper QR"])
+
+UPLOAD_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "static", "uploads")
+os.makedirs(UPLOAD_DIR, exist_ok=True)
+
+def parse_images_list(raw_images: Optional[str]) -> List[str]:
+    if not raw_images:
+        return []
+    raw = raw_images.strip()
+    if raw.startswith("[") and raw.endswith("]"):
+        try:
+            return json.loads(raw)
+        except Exception:
+            pass
+    return [url.strip() for url in raw.split(",") if url.strip()]
 
 @router.get("/profile", response_model=ShopResponse)
 def get_shop_profile(
@@ -19,13 +37,24 @@ def get_shop_profile(
 
 @router.get("/products", response_model=List[ProductResponse])
 def get_shop_products(
+    low_stock_only: bool = Query(False, description="Filter only products with stock <= 5"),
     current_user: User = Depends(require_role([UserRole.SHOP, UserRole.ADMIN])),
     db: Session = Depends(get_db)
 ):
     shop = get_or_create_shop_for_user(db, current_user)
-    products = db.query(Product).filter(Product.shop_id == shop.id).all()
+    query = db.query(Product).filter(Product.shop_id == shop.id)
+    if low_stock_only:
+        query = query.filter(Product.stock_quantity <= 5)
+
+    products = query.order_by(Product.id.desc()).all()
     res = []
     for p in products:
+        images_list = parse_images_list(p.images)
+        # Calculate rating
+        rating_stats = db.query(func.avg(Review.rating), func.count(Review.id)).filter(Review.product_id == p.id).first()
+        avg_rating = round(float(rating_stats[0]), 1) if rating_stats[0] else 0.0
+        review_count = int(rating_stats[1]) if rating_stats[1] else 0
+
         res.append(ProductResponse(
             id=p.id,
             shop_id=p.shop_id,
@@ -33,9 +62,14 @@ def get_shop_products(
             description=p.description,
             price=p.price,
             stock_quantity=p.stock_quantity,
+            sold_count=p.sold_count or 0,
             category=p.category,
             images=p.images,
-            shop_name=shop.shop_name
+            images_list=images_list,
+            shop_name=shop.shop_name,
+            avg_rating=avg_rating,
+            review_count=review_count,
+            low_stock_warning=(p.stock_quantity <= 5)
         ))
     return res
 
@@ -52,12 +86,15 @@ def create_product(
         description=req.description,
         price=req.price,
         stock_quantity=req.stock_quantity,
+        sold_count=0,
         category=req.category,
         images=req.images
     )
     db.add(product)
     db.commit()
     db.refresh(product)
+
+    images_list = parse_images_list(product.images)
     return ProductResponse(
         id=product.id,
         shop_id=product.shop_id,
@@ -65,10 +102,39 @@ def create_product(
         description=product.description,
         price=product.price,
         stock_quantity=product.stock_quantity,
+        sold_count=0,
         category=product.category,
         images=product.images,
-        shop_name=shop.shop_name
+        images_list=images_list,
+        shop_name=shop.shop_name,
+        low_stock_warning=(product.stock_quantity <= 5)
     )
+
+@router.post("/upload-image")
+async def upload_product_image(
+    file: UploadFile = File(...),
+    current_user: User = Depends(require_role([UserRole.SHOP, UserRole.ADMIN, UserRole.BUYER]))
+):
+    """
+    Module 2 & 8: Multi-image file upload endpoint for product catalog or dispute evidence.
+    """
+    ext = os.path.splitext(file.filename)[1].lower()
+    if ext not in [".jpg", ".jpeg", ".png", ".webp", ".gif"]:
+        raise HTTPException(status_code=400, detail="Định dạng file không hỗ trợ. Cho phép: JPG, PNG, WEBP.")
+
+    unique_filename = f"{uuid.uuid4().hex}{ext}"
+    file_path = os.path.join(UPLOAD_DIR, unique_filename)
+
+    with open(file_path, "wb") as f:
+        content = await file.read()
+        f.write(content)
+
+    file_url = f"/static/uploads/{unique_filename}"
+    return {
+        "success": True,
+        "filename": unique_filename,
+        "url": file_url
+    }
 
 @router.get("/orders")
 def get_shop_orders(

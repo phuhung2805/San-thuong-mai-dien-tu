@@ -1,7 +1,7 @@
 import json
 from sqlalchemy.orm import Session
 from fastapi import HTTPException
-from app.models import Shop, Product, Order, OrderStatus, Package, PackageStatus, AuditLog, User
+from app.models import Shop, Product, Order, OrderStatus, Package, PackageStatus, AuditLog, User, OrderStatusHistory
 from app.security import generate_package_token
 from app.schemas import ProductCreate
 
@@ -57,7 +57,18 @@ def pack_order_and_generate_qr(db: Session, shop: Shop, order_id: int):
     db.add(package)
     
     # Update order state machine to PACKED
+    old_status = order.status
     order.status = OrderStatus.PACKED
+
+    # Record OrderStatusHistory
+    history = OrderStatusHistory(
+        order_id=order.id,
+        old_status=old_status,
+        new_status=OrderStatus.PACKED,
+        changed_by_user_id=shop.owner_id,
+        notes="Shop đã đóng gói kiện hàng và dán tem QR niêm phong HMAC-SHA256"
+    )
+    db.add(history)
     
     # Immutable audit log
     audit = AuditLog(

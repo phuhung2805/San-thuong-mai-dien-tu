@@ -3,7 +3,10 @@ import json
 from collections import defaultdict
 from sqlalchemy.orm import Session
 from fastapi import HTTPException
-from app.models import Product, Order, OrderItem, Shop, User, EscrowWallet, OrderStatus, EscrowStatus, AuditLog, PaymentMethod
+from app.models import (
+    Product, Order, OrderItem, Shop, User, EscrowWallet, OrderStatus,
+    EscrowStatus, AuditLog, PaymentMethod, OrderStatusHistory, Package, PackageStatus
+)
 from app.schemas import CheckoutRequest
 from app.modules.discovery.privacy import mask_phone_number, mask_street_address
 
@@ -24,7 +27,6 @@ def process_checkout(db: Session, buyer: User, req: CheckoutRequest):
 
     # 1. Group items by shop_id to support multi-vendor order split
     items_by_shop = defaultdict(list)
-    product_map = {}
 
     for item in req.items:
         product = db.query(Product).filter(Product.id == item.product_id).first()
@@ -38,7 +40,6 @@ def process_checkout(db: Session, buyer: User, req: CheckoutRequest):
             "quantity": item.quantity,
             "unit_price": product.price
         })
-        product_map[product.id] = product
 
     created_orders = []
     masked_phone = mask_phone_number(req.phone or buyer.phone or "0900000000")
@@ -105,6 +106,16 @@ def process_checkout(db: Session, buyer: User, req: CheckoutRequest):
         )
         db.add(escrow)
 
+        # Module 5: Order Status History
+        history = OrderStatusHistory(
+            order_id=new_order.id,
+            old_status=None,
+            new_status=new_order.status,
+            changed_by_user_id=buyer.id,
+            notes=f"Đơn hàng được khởi tạo thành công với hình thức {req.payment_method}. Tiền ký quỹ đã được khóa tạm giữ trên sàn."
+        )
+        db.add(history)
+
         # Audit Log
         audit = AuditLog(
             event_type="ESCROW_LOCKED",
@@ -134,3 +145,76 @@ def process_checkout(db: Session, buyer: User, req: CheckoutRequest):
 
     db.commit()
     return created_orders
+
+def cancel_order_and_refund(db: Session, order_id: int, user: User, reason: str = "Khách hàng hủy đơn"):
+    order = db.query(Order).filter(Order.id == order_id).first()
+    if not order:
+        raise HTTPException(status_code=404, detail="Không tìm thấy đơn hàng")
+
+    # Only buyer or admin or shop can cancel
+    if user.role != "Admin" and order.buyer_id != user.id and (not user.shops or user.shops[0].id != order.shop_id):
+        raise HTTPException(status_code=403, detail="Bạn không có quyền hủy đơn hàng này")
+
+    # Check if order has already been picked up by shipper
+    if order.status in [OrderStatus.IN_TRANSIT, OrderStatus.DELIVERED_VERIFIED, OrderStatus.COMPLETED]:
+        raise HTTPException(
+            status_code=400,
+            detail="Đơn hàng đang trên đường giao hoặc đã giao thành công, không thể hủy trực tiếp!"
+        )
+
+    if order.status == OrderStatus.CANCELLED:
+        return {"success": True, "message": "Đơn hàng đã ở trạng thái hủy trước đó"}
+
+    old_status = order.status
+    order.status = OrderStatus.CANCELLED
+
+    # Restore stock for items
+    for item in order.items:
+        prod = db.query(Product).filter(Product.id == item.product_id).first()
+        if prod:
+            prod.stock_quantity += item.quantity
+
+    # Cancel package if any
+    package = db.query(Package).filter(Package.order_id == order.id).first()
+    if package:
+        package.status = PackageStatus.CANCELLED
+
+    # Auto-refund Escrow (Module 6)
+    escrow = db.query(EscrowWallet).filter(EscrowWallet.order_id == order.id).first()
+    refund_amount = 0.0
+    if escrow and escrow.status == EscrowStatus.HELD:
+        escrow.status = EscrowStatus.REFUNDED
+        refund_amount = escrow.amount
+
+    # Record status history
+    history = OrderStatusHistory(
+        order_id=order.id,
+        old_status=old_status,
+        new_status=OrderStatus.CANCELLED,
+        changed_by_user_id=user.id,
+        notes=f"Đơn hàng đã bị hủy. Lý do: {reason}. Tiền ký quỹ ({refund_amount:,.0f}đ) đã được tự động hoàn trả cho người mua."
+    )
+    db.add(history)
+
+    # Audit log
+    audit = AuditLog(
+        event_type="ORDER_CANCELLED",
+        order_id=order.id,
+        user_id=user.id,
+        details=json.dumps({
+            "action": "Order cancelled before dispatch",
+            "reason": reason,
+            "refund_amount": refund_amount
+        })
+    )
+    db.add(audit)
+    db.commit()
+    db.refresh(order)
+
+    return {
+        "success": True,
+        "message": f"Hủy đơn hàng thành công! Đã hoàn trả tiền ký quỹ {refund_amount:,.0f}đ cho người mua và hoàn tồn kho sản phẩm.",
+        "order_id": order.id,
+        "status": order.status,
+        "refund_amount": refund_amount
+    }

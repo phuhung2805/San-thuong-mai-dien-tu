@@ -1,4 +1,4 @@
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, status, Request
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
 from app.database import get_db
@@ -8,17 +8,28 @@ from app.security import decode_access_token
 security_scheme = HTTPBearer(auto_error=False)
 
 def get_current_user(
+    request: Request,
     credentials: HTTPAuthorizationCredentials = Depends(security_scheme),
     db: Session = Depends(get_db)
 ) -> User:
-    if not credentials:
+    token = None
+    if credentials:
+        token = credentials.credentials
+    else:
+        # Fallback to cookie
+        cookie_val = request.cookies.get("access_token")
+        if cookie_val:
+            if cookie_val.startswith("Bearer "):
+                token = cookie_val[7:]
+            else:
+                token = cookie_val
+
+    if not token:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Authentication credentials not provided",
             headers={"WWW-Authenticate": "Bearer"},
         )
-    
-    token = credentials.credentials
     payload = decode_access_token(token)
     if not payload:
         raise HTTPException(

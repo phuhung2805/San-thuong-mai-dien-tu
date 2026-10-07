@@ -10,6 +10,8 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <!-- HTML5 QR Code Scanner Library -->
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <!-- Chart.js for Admin & Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
     body { font-family: 'Inter', sans-serif; }
@@ -18,20 +20,58 @@
     .badge-transit { @apply bg-purple-100 text-purple-800 border border-purple-300; }
     .badge-verified { @apply bg-emerald-100 text-emerald-800 border border-emerald-300; }
     .badge-disputed { @apply bg-rose-100 text-rose-800 border border-rose-300; }
+    .badge-failed { @apply bg-orange-100 text-orange-800 border border-orange-300; }
+    .badge-cancelled { @apply bg-slate-100 text-slate-700 border border-slate-300; }
+
+    /* Standard A6 Shipping Label Print Layout */
+    @page {
+      size: 105mm 148mm;
+      margin: 0;
+    }
     @media print {
       body * { visibility: hidden; }
       #printable-waybill, #printable-waybill * { visibility: visible; }
-      #printable-waybill { position: absolute; left: 0; top: 0; width: 100%; }
+      #printable-waybill {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 105mm;
+        min-height: 148mm;
+        padding: 5mm;
+        margin: 0;
+        box-sizing: border-box;
+        border: 2px solid #000 !important;
+      }
     }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
-  <!-- TOP ROLE SWITCHER NAVBAR -->
+  <!-- TOP SLIM TICKER: ANNOUNCEMENT BAR -->
+  <div id="cod-security-ticker" class="bg-amber-50 border-b border-amber-200/90 text-amber-950 py-1 px-4 text-xs">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 truncate">
+        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500 text-white tracking-wide shrink-0">
+          🛡️ AN TOÀN COD
+        </span>
+        <span class="truncate text-[11px] font-medium text-amber-900">
+          Quy trình nhận hàng an toàn: Quét tem mã QR HMAC-SHA256 trên kiện hàng trước khi thanh toán COD để chống tráo ruột 100%.
+        </span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="openBuyerScannerModal()" class="text-[11px] font-bold text-indigo-700 hover:text-indigo-900 flex items-center gap-1">
+          <i data-lucide="camera" class="w-3 h-3"></i> Quét tem ngay
+        </button>
+        <button onclick="document.getElementById('cod-security-ticker').style.display='none'" class="text-slate-400 hover:text-slate-600 ml-1 text-xs" title="Đóng thông báo">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP E-COMMERCE NAVBAR -->
   <header class="bg-slate-900 text-white sticky top-0 z-50 shadow-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-3">
-        <!-- Logo -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
+      <div class="flex items-center justify-between gap-3">
+        <!-- Brand Logo -->
         <div class="flex items-center space-x-3">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 to-emerald-400 flex items-center justify-center font-bold text-xl shadow-lg">
             🛡️
@@ -39,324 +79,214 @@
           <div>
             <h1 class="text-base font-bold tracking-tight text-white flex items-center gap-2">
               ESCROW ANTI-TAMPER E-COMMERCE
-              <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">4-Party Security</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">4-Party Security v2.0</span>
             </h1>
-            <p class="text-xs text-slate-400">Chống tráo ruột kiện hàng • Ký quỹ bảo chứng • Tem QR mã hóa HMAC-SHA256</p>
+            <p class="text-[11px] text-slate-400">Chống tráo ruột kiện hàng • Ký quỹ bảo chứng • Tem QR mã hóa HMAC-SHA256</p>
           </div>
         </div>
 
-        <!-- Quick Switch Role Pills -->
-        <div class="flex items-center gap-2 bg-slate-800/90 p-1.5 rounded-xl border border-slate-700/60 overflow-x-auto max-w-full">
-          <span class="text-xs font-semibold text-slate-400 px-2 flex items-center gap-1">
-            <i data-lucide="users" class="w-3.5 h-3.5"></i> Chọn vai trò:
-          </span>
-          <button onclick="switchRole('Buyer')" id="role-btn-Buyer" class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all flex items-center gap-1.5 bg-indigo-600 text-white shadow">
-            🛒 Khách Hàng (Buyer)
+        <!-- Right Side: Orders, Cart, Guest/User Profile -->
+        <div class="flex items-center space-x-2 text-xs">
+          <!-- Đơn Mua & Xác Thực Quick Button -->
+          <button onclick="handleNavOrdersClick()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-semibold flex items-center gap-1.5 border border-slate-700 transition" title="Đơn mua & Xác thực kiện hàng">
+            <i data-lucide="package" class="w-4 h-4 text-emerald-400"></i>
+            <span class="hidden md:inline">Đơn Mua</span>
+            <span id="nav-orders-badge" class="bg-emerald-600 text-white text-[10px] px-1.5 py-0.2 rounded-full font-bold">0</span>
           </button>
-          <button onclick="switchRole('Shop')" id="role-btn-Shop" class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-700">
-            🏪 Gian Hàng (Shop)
-          </button>
-          <button onclick="switchRole('Shipper')" id="role-btn-Shipper" class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-700">
-            🚚 Tài Xế (Shipper)
-          </button>
-          <button onclick="switchRole('Admin')" id="role-btn-Admin" class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-700">
-            👑 Quản Trị Sàn (Admin)
-          </button>
-        </div>
 
-        <!-- Current User Badge -->
-        <div class="flex items-center space-x-3 text-xs">
-          <div class="text-right hidden sm:block">
-            <div id="nav-user-name" class="font-semibold text-slate-200">Đang tải...</div>
-            <div id="nav-user-role" class="text-slate-400">Buyer</div>
+          <!-- Cart Quick Button -->
+          <button onclick="handleNavCartClick()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-100 rounded-xl text-xs font-semibold flex items-center gap-1.5 border border-slate-700 transition">
+            <i data-lucide="shopping-cart" class="w-4 h-4 text-indigo-400"></i>
+            <span class="hidden sm:inline">Giỏ Hàng</span>
+            <span id="nav-cart-badge" class="bg-indigo-600 text-white text-[10px] px-1.5 py-0.2 rounded-full font-bold">0</span>
+          </button>
+
+          <!-- Guest Section (Shown when NOT logged in) -->
+          <div id="nav-guest-section" class="flex items-center space-x-2">
+            <a href="/auth/login" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition shadow">
+              Đăng Nhập
+            </a>
+            <a href="/auth/register" class="hidden sm:inline-block px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-xs font-semibold transition">
+              Đăng Ký
+            </a>
           </div>
-          <a href="/docs" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs border border-slate-700 flex items-center gap-1">
-            <i data-lucide="file-code" class="w-3.5 h-3.5"></i> API Docs
-          </a>
+
+          <!-- Logged-in User Section (Shown when logged in) -->
+          <div id="nav-user-section" class="relative hidden">
+            <button onclick="toggleUserDropdown()" class="flex items-center gap-2 bg-slate-800/80 hover:bg-slate-800 border border-slate-700/60 px-2.5 py-1 rounded-xl transition">
+              <div class="w-6 h-6 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold text-xs" id="nav-avatar-icon">👤</div>
+              <div class="text-left hidden sm:block">
+                <div id="nav-user-name" class="font-bold text-slate-200 text-xs">...</div>
+                <div id="nav-user-role" class="text-[10px] text-slate-400">Buyer</div>
+              </div>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 ml-0.5"></i>
+            </button>
+
+            <!-- User Dropdown Menu -->
+            <div id="nav-user-dropdown" class="absolute right-0 top-11 w-48 bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 py-1.5 hidden z-50 text-xs">
+              <div class="px-3 py-2 border-b border-slate-100">
+                <p class="font-bold text-slate-900 truncate" id="dropdown-full-name">Khách hàng</p>
+                <p class="text-[11px] text-slate-500 truncate" id="dropdown-username">@buyer</p>
+              </div>
+              <button onclick="handleNavOrdersClick(); toggleUserDropdown(false);" class="w-full text-left px-3 py-2 hover:bg-slate-50 flex items-center gap-2 font-medium">
+                <i data-lucide="package-check" class="w-3.5 h-3.5 text-indigo-600"></i> Đơn mua của tôi
+              </button>
+              <button onclick="openChangePasswordModal(); toggleUserDropdown(false);" class="w-full text-left px-3 py-2 hover:bg-slate-50 flex items-center gap-2 font-medium">
+                <i data-lucide="key-round" class="w-3.5 h-3.5 text-slate-600"></i> Đổi mật khẩu
+              </button>
+              <div class="border-t border-slate-100 my-1"></div>
+              <button onclick="handleLogout()" class="w-full text-left px-3 py-2 hover:bg-rose-50 text-rose-600 flex items-center gap-2 font-bold">
+                <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Đăng xuất
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- MAIN CONTENT CONTAINER -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+  <!-- MAIN VIEWPORT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5">
 
     <!-- ========================================== -->
     <!-- 1. BUYER DASHBOARD VIEW                    -->
     <!-- ========================================== -->
-    <div id="view-Buyer" class="space-y-6">
-      <!-- Buyer Top Bar: Search, Category, Cart count -->
-      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col md:flex-row gap-4 items-center justify-between">
-        <div class="flex-1 w-full flex flex-col sm:flex-row gap-3">
-          <div class="relative flex-1">
+    <div id="view-Buyer" class="space-y-5">
+
+      <!-- Buyer Search, Category, Price Filter, and Tabs -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+        <div class="flex flex-col md:flex-row gap-3 items-center justify-between">
+          <!-- Autocomplete Search Input -->
+          <div class="relative flex-1 w-full">
             <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-3.5 text-slate-400"></i>
-            <input type="text" id="buyer-search-input" placeholder="Tìm sản phẩm chính hãng..." 
+            <input type="text" id="buyer-search-input" placeholder="Tìm sản phẩm, gian hàng chính hãng... (gõ để gợi ý)" 
                    class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                   onkeyup="if(event.key==='Enter') loadBuyerProducts()">
+                   oninput="onSearchInputDebounced(this.value)"
+                   onkeyup="if(event.key==='Enter') { hideSuggestions(); loadBuyerProducts(); }">
+            
+            <!-- Autocomplete Suggestion Dropdown -->
+            <div id="search-suggestions" class="absolute left-0 right-0 top-12 bg-white rounded-xl shadow-xl border border-slate-200 z-30 hidden overflow-hidden divide-y divide-slate-100 text-xs">
+              <!-- Populated dynamically -->
+            </div>
           </div>
-          <select id="buyer-category-select" onchange="loadBuyerProducts()" 
-                  class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
-            <option value="ALL">Tất cả danh mục</option>
-            <option value="Điện Tử">Điện Tử - Công Nghệ</option>
-            <option value="Thời Trang">Thời Trang - Đời Sống</option>
+
+          <select id="buyer-category-select" onchange="loadBuyerProducts(true)" 
+                  class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs focus:ring-2 focus:ring-indigo-500 font-medium">
+            <option value="ALL">🌟 Tất cả danh mục</option>
+            <option value="Điện tử & Công nghệ">⚡ Điện tử & Công nghệ</option>
+            <option value="Thời trang nam & nữ">👕 Thời trang nam/nữ</option>
+            <option value="Nhà cửa & Đời sống">🏠 Nhà cửa & Đời sống</option>
+            <option value="Mỹ phẩm & Chăm sóc cá nhân">💄 Mỹ phẩm & Chăm sóc cá nhân</option>
+            <option value="Sách & Văn phòng phẩm">📚 Sách & Văn phòng phẩm</option>
           </select>
-          <button onclick="loadBuyerProducts()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-medium transition shadow flex items-center gap-1 justify-center">
-            <i data-lucide="filter" class="w-4 h-4"></i> Lọc
-          </button>
+
+          <!-- Sort Select -->
+          <select id="buyer-sort-select" onchange="loadBuyerProducts(true)" 
+                  class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs focus:ring-2 focus:ring-indigo-500">
+            <option value="distance">📍 Gần tôi nhất (Geo-distance)</option>
+            <option value="sold_desc">🔥 Bán chạy nhất (Lượt mua)</option>
+            <option value="rating_desc">⭐ Đánh giá cao nhất</option>
+            <option value="price_asc">💵 Giá tăng dần</option>
+            <option value="price_desc">💶 Giá giảm dần</option>
+          </select>
         </div>
 
-        <!-- Navigation Tabs: Market vs My Orders -->
-        <div class="flex items-center gap-2 w-full md:w-auto justify-end">
-          <button onclick="switchBuyerTab('market')" id="tab-buyer-market" class="px-4 py-2 text-sm font-semibold rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200">
-            🛍️ Cửa Hàng
+        <!-- Price Range Filter Bar -->
+        <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100 text-xs text-slate-600">
+          <span class="font-medium">Khoảng giá (VND):</span>
+          <input type="number" id="buyer-min-price" placeholder="Từ giá..." class="w-28 px-2.5 py-1 bg-slate-50 border rounded-lg">
+          <span>-</span>
+          <input type="number" id="buyer-max-price" placeholder="Đến giá..." class="w-28 px-2.5 py-1 bg-slate-50 border rounded-lg">
+          <button onclick="loadBuyerProducts(true)" class="px-3 py-1 bg-slate-200 hover:bg-slate-300 rounded-lg font-semibold text-slate-700">
+            Áp dụng
           </button>
-          <button onclick="switchBuyerTab('orders')" id="tab-buyer-orders" class="px-4 py-2 text-sm font-semibold rounded-xl text-slate-600 hover:bg-slate-100 relative">
-            📦 Đơn Hàng & Xác Thực QR
-            <span id="buyer-orders-badge" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-indigo-600 text-white">0</span>
-          </button>
-          <button onclick="openCartModal()" class="px-4 py-2 text-sm font-semibold rounded-xl bg-slate-900 text-white hover:bg-slate-800 flex items-center gap-1.5 shadow">
-            <i data-lucide="shopping-bag" class="w-4 h-4"></i> Giỏ Hàng (<span id="cart-item-count">0</span>)
+          <button onclick="clearPriceFilter()" class="text-slate-400 hover:text-slate-600">
+            Xóa lọc
           </button>
         </div>
       </div>
 
       <!-- Tab Content: Market Products Grid -->
       <div id="buyer-tab-market" class="space-y-4">
-        <div class="flex items-center justify-between">
-          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-            <span>Sản Phẩm Đang Mở Bán</span>
-            <span class="text-xs font-normal text-slate-500">(Sắp xếp ưu tiên khoảng cách gần bạn nhất)</span>
-          </h2>
-          <span class="text-xs text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200 font-medium">
-            🛡️ 100% Ký Quỹ Escrow Tạm Giữ Tiền
-          </span>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <span>Sản Phẩm Đang Mở Bán</span>
+              <span id="buyer-product-count-badge" class="px-2 py-0.5 text-[11px] font-semibold bg-indigo-50 text-indigo-700 rounded-full border border-indigo-200">Đang tải...</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">100% bảo hộ ký quỹ Escrow & chống tráo tem với mã QR động HMAC-SHA256</p>
+          </div>
+          <div class="flex items-center gap-2 self-start sm:self-auto">
+            <span class="text-xs text-slate-500 font-medium hidden sm:inline">Hiển thị:</span>
+            <select id="buyer-page-size" onchange="changePageSize(this.value)" class="text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 focus:ring-2 focus:ring-indigo-500 font-medium">
+              <option value="12">12 SP / trang</option>
+              <option value="24" selected>24 SP / trang</option>
+              <option value="48">48 SP / trang</option>
+            </select>
+            <span class="text-xs text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200 font-medium flex items-center gap-1">
+              🛡️ Escrow Bảo Vệ
+            </span>
+          </div>
         </div>
-        <div id="buyer-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div id="buyer-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
           <!-- Dynamically populated -->
+        </div>
+
+        <!-- Pagination & Load More Controls -->
+        <div id="buyer-pagination-container" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 mt-6">
+          <div class="text-xs text-slate-500 font-medium" id="buyer-pagination-info">
+            Hiển thị sản phẩm 1 - 24
+          </div>
+          
+          <div class="flex items-center gap-1.5 flex-wrap justify-center" id="buyer-pagination-buttons">
+            <!-- Dynamic Page Buttons -->
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="btn-load-more" onclick="loadMoreProducts()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition flex items-center gap-1.5 border border-slate-200 shadow-sm">
+              <i data-lucide="chevrons-down" class="w-3.5 h-3.5"></i> Xem thêm sản phẩm
+            </button>
+          </div>
         </div>
       </div>
 
       <!-- Tab Content: Buyer Orders & Safe Verification Tracking -->
-      <div id="buyer-tab-orders" class="space-y-6 hidden">
+      <div id="buyer-tab-orders" class="space-y-4 hidden">
+        <!-- Back to Market Button -->
+        <div class="flex items-center justify-between pb-1">
+          <button onclick="switchBuyerTab('market')" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs rounded-xl flex items-center gap-1.5 transition border border-slate-200">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Quay lại Cửa Hàng
+          </button>
+          <span class="text-xs text-slate-500 font-medium">Bảo chứng ký quỹ Escrow bảo vệ tất cả đơn hàng của bạn</span>
+        </div>
+        <!-- Prominent Verification Banner inside Orders & Verification Tab -->
+        <div class="bg-gradient-to-r from-amber-500/15 via-indigo-500/10 to-emerald-500/15 border border-amber-300/70 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs shadow-sm">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center font-bold text-xl shadow shrink-0">
+              🛡️
+            </div>
+            <div>
+              <span class="font-extrabold text-amber-950 text-sm">CẢNH BÁO BẢO MẬT GIAO HÀNG & COD:</span>
+              <p class="text-slate-600 mt-0.5">Vui lòng yêu cầu Shipper đưa kiện hàng và <span class="font-bold text-indigo-700">quét tem QR bảo mật trên hộp</span> để xác thực xuất xứ chính hãng trước khi thanh toán tiền mặt!</p>
+            </div>
+          </div>
+          <button onclick="openBuyerScannerModal()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs whitespace-nowrap shadow flex items-center gap-1.5 shrink-0">
+            <i data-lucide="qr-code" class="w-4 h-4"></i> Quét Tem QR Ngay
+          </button>
+        </div>
+
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-lg font-bold text-slate-900">Theo Dõi Đơn Hàng & Xác Thực Nhận Hàng An Toàn</h2>
+            <h2 class="text-base font-bold text-slate-900">Theo Dõi Đơn Hàng & Xác Thực Nhận Hàng An Toàn</h2>
             <p class="text-xs text-slate-500">Mã QR tem niêm phong vật lý trên hộp hàng sẽ giải ngân tiền ký quỹ khi bạn quét bằng camera</p>
           </div>
-          <button onclick="openBuyerScannerModal()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-sm rounded-xl flex items-center gap-2 shadow-lg shadow-emerald-500/20">
+          <button onclick="openBuyerScannerModal()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs rounded-xl flex items-center gap-2 shadow-lg shadow-emerald-500/20">
             <i data-lucide="qr-code" class="w-4 h-4"></i> Quét Mã QR Nhận Hàng (Camera)
           </button>
         </div>
 
         <div id="buyer-orders-list" class="space-y-4">
-          <!-- Dynamically populated -->
-        </div>
-      </div>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- 2. SHOP (SELLER) VIEW                      -->
-    <!-- ========================================== -->
-    <div id="view-Shop" class="space-y-6 hidden">
-      <!-- Shop Header Stats -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex items-center gap-4">
-          <div class="w-12 h-12 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600">
-            <i data-lucide="store" class="w-6 h-6"></i>
-          </div>
-          <div>
-            <div id="shop-name-display" class="font-bold text-slate-900">TechStore Official</div>
-            <div id="shop-address-display" class="text-xs text-slate-500">Số 123 Cầu Giấy, Hà Nội</div>
-          </div>
-        </div>
-
-        <div class="bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-2xl p-5 shadow-md flex items-center justify-between">
-          <div>
-            <div class="text-xs font-medium text-emerald-100">Số Dư Ví Gian Hàng (Đã Giải Ngân)</div>
-            <div id="shop-wallet-balance" class="text-2xl font-extrabold mt-1">0 đ</div>
-            <div class="text-[11px] text-emerald-100/90 mt-0.5">Tiền tự động chuyển về ví khi khách quét QR xác nhận</div>
-          </div>
-          <div class="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center">
-            <i data-lucide="wallet" class="w-5 h-5 text-white"></i>
-          </div>
-        </div>
-
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex items-center justify-between">
-          <div>
-            <div class="text-xs font-medium text-slate-500">Phí Hoa Hồng Sàn (Commission)</div>
-            <div id="shop-commission-rate" class="text-2xl font-extrabold text-slate-900 mt-1">5%</div>
-            <div class="text-[11px] text-slate-400">Khấu trừ tự động khi giải ngân Escrow</div>
-          </div>
-          <div class="w-10 h-10 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
-            <i data-lucide="percent" class="w-5 h-5"></i>
-          </div>
-        </div>
-      </div>
-
-      <!-- Shop Sub-tabs: Orders to Pack vs Products -->
-      <div class="flex items-center gap-3 border-b border-slate-200 pb-3">
-        <button onclick="switchShopTab('orders')" id="tab-shop-orders" class="px-4 py-2 font-bold text-sm rounded-xl bg-indigo-600 text-white shadow">
-          📦 Đơn Hàng Cần Xử Lý & Xuất Tem QR
-        </button>
-        <button onclick="switchShopTab('products')" id="tab-shop-products" class="px-4 py-2 font-semibold text-sm rounded-xl text-slate-600 hover:bg-slate-100">
-          🛍️ Quản Lý Sản Phẩm & Kho
-        </button>
-        <button onclick="openAddProductModal()" class="ml-auto px-3.5 py-2 text-xs font-semibold rounded-xl bg-slate-900 text-white hover:bg-slate-800 flex items-center gap-1.5">
-          <i data-lucide="plus" class="w-3.5 h-3.5"></i> Thêm Sản Phẩm Mới
-        </button>
-      </div>
-
-      <!-- Shop Orders Section -->
-      <div id="shop-tab-orders" class="space-y-4">
-        <div class="flex items-center justify-between">
-          <h3 class="font-bold text-slate-900">Danh Sách Đơn Hàng Cần Đóng Gói</h3>
-          <span class="text-xs text-slate-500">Bấm "Đóng gói & Tạo tem QR" để tạo chữ ký mật HMAC-SHA256 niêm phong kiện</span>
-        </div>
-        <div id="shop-orders-list" class="space-y-4">
-          <!-- Dynamically populated -->
-        </div>
-      </div>
-
-      <!-- Shop Products Section -->
-      <div id="shop-tab-products" class="space-y-4 hidden">
-        <div id="shop-products-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <!-- Dynamically populated -->
-        </div>
-      </div>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- 3. SHIPPER (DISPATCH) VIEW                 -->
-    <!-- ========================================== -->
-    <div id="view-Shipper" class="space-y-6 hidden">
-      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-            <i data-lucide="truck" class="w-5 h-5 text-indigo-600"></i>
-            Ứng Dụng Giao Vận (Shipper Dispatch Terminal)
-          </h2>
-          <p class="text-xs text-slate-500">Thực hiện Handshake 1 tại kho Shop để nhận vận chuyển kiện hàng</p>
-        </div>
-        <button onclick="openShipperScannerModal()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-semibold flex items-center gap-2 shadow">
-          <i data-lucide="scan" class="w-4 h-4"></i> Quét QR Nhận Hàng (Handshake 1)
-        </button>
-      </div>
-
-      <!-- Shipper Sub-sections -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Available to Pickup -->
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="font-bold text-slate-900 flex items-center gap-2 text-sm">
-              <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
-              Kiện Hàng Chờ Lấy Tại Kho Shop (<span id="shipper-available-count">0</span>)
-            </h3>
-            <span class="text-xs text-slate-400">Trạng thái PACKED</span>
-          </div>
-          <div id="shipper-available-list" class="space-y-3">
-            <!-- Dynamically populated -->
-          </div>
-        </div>
-
-        <!-- In-Transit Deliveries -->
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="font-bold text-slate-900 flex items-center gap-2 text-sm">
-              <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
-              Đang Đi Giao Cho Khách (<span id="shipper-transit-count">0</span>)
-            </h3>
-            <span class="text-xs text-slate-400">Bảo mật số điện thoại</span>
-          </div>
-          <div id="shipper-transit-list" class="space-y-3">
-            <!-- Dynamically populated -->
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- 4. ADMIN & SECURITY RADAR VIEW             -->
-    <!-- ========================================== -->
-    <div id="view-Admin" class="space-y-6 hidden">
-      <!-- Admin Top Metrics Grid -->
-      <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Tổng Doanh Thu Sàn (GMV)</div>
-          <div id="admin-gmv" class="text-2xl font-extrabold text-slate-900 mt-2">0 đ</div>
-          <div class="text-[11px] text-slate-400 mt-1">Tất cả đơn hàng hợp lệ</div>
-        </div>
-
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="text-xs font-semibold text-emerald-600 uppercase tracking-wider">Doanh Thu Hoa Hồng Sàn</div>
-          <div id="admin-commission" class="text-2xl font-extrabold text-emerald-600 mt-2">0 đ</div>
-          <div class="text-[11px] text-slate-400 mt-1">Đã giải ngân qua Escrow</div>
-        </div>
-
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="text-xs font-semibold text-indigo-600 uppercase tracking-wider">Tỷ Lệ Giao Hàng An Toàn QR</div>
-          <div id="admin-safe-rate" class="text-2xl font-extrabold text-indigo-600 mt-2">100%</div>
-          <div class="text-[11px] text-slate-400 mt-1">Đã quét QR chống tráo ruột</div>
-        </div>
-
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="text-xs font-semibold text-rose-600 uppercase tracking-wider">Cảnh Báo Gian Lận / Khiếu Nại</div>
-          <div id="admin-dispute-count" class="text-2xl font-extrabold text-rose-600 mt-2">0</div>
-          <div class="text-[11px] text-slate-400 mt-1">Vụ việc đang đóng băng ký quỹ</div>
-        </div>
-      </div>
-
-      <!-- Admin Tabs: Disputes, Fraud Radar, Audit Logs -->
-      <div class="flex items-center gap-3 border-b border-slate-200 pb-3">
-        <button onclick="switchAdminTab('audit')" id="tab-admin-audit" class="px-4 py-2 font-bold text-sm rounded-xl bg-slate-900 text-white shadow">
-          📋 Nhật Ký Kiểm Toán (Immutable Audit Trail)
-        </button>
-        <button onclick="switchAdminTab('disputes')" id="tab-admin-disputes" class="px-4 py-2 font-semibold text-sm rounded-xl text-slate-600 hover:bg-slate-100">
-          ⚖️ Quản Lý Khiếu Nại & Trọng Tài Escrow
-        </button>
-        <button onclick="switchAdminTab('fraud')" id="tab-admin-fraud" class="px-4 py-2 font-semibold text-sm rounded-xl text-slate-600 hover:bg-slate-100">
-          🚨 Radar Cảnh Báo Tài Khoản Rủi Ro
-        </button>
-      </div>
-
-      <!-- Admin Tab: Audit Logs -->
-      <div id="admin-tab-audit" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-        <div class="flex items-center justify-between">
-          <h3 class="font-bold text-slate-900 text-sm">Hồ Sơ Mật Mã Học & Nhật Ký Giao Dịch Thời Gian Thực</h3>
-          <button onclick="loadAdminAuditLogs()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center gap-1">
-            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Làm mới log
-          </button>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs">
-            <thead class="bg-slate-50 text-slate-600 uppercase border-y border-slate-200">
-              <tr>
-                <th class="py-3 px-3">Thời gian</th>
-                <th class="py-3 px-3">Sự Kiện</th>
-                <th class="py-3 px-3">Đơn Hàng / Kiện</th>
-                <th class="py-3 px-3">Người Kích Hoạt</th>
-                <th class="py-3 px-3">Chi Tiết Kỹ Thuật (Payload)</th>
-              </tr>
-            </thead>
-            <tbody id="admin-audit-table" class="divide-y divide-slate-100 font-mono">
-              <!-- Dynamically populated -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Admin Tab: Disputes -->
-      <div id="admin-tab-disputes" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4 hidden">
-        <h3 class="font-bold text-slate-900 text-sm">Khiếu Nại Kiện Hàng & Phán Quyết Ký Quỹ Escrow</h3>
-        <div id="admin-disputes-list" class="space-y-4">
-          <!-- Dynamically populated -->
-        </div>
-      </div>
-
-      <!-- Admin Tab: Fraud Radar -->
-      <div id="admin-tab-fraud" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4 hidden">
-        <h3 class="font-bold text-slate-900 text-sm">Danh Sách Tài Khoản Bị Đánh Dấu Gian Lận (Fraud Score)</h3>
-        <div id="admin-fraud-list" class="space-y-3">
-          <!-- Dynamically populated -->
+          <!-- Dynamically populated with Visual Timelines -->
         </div>
       </div>
     </div>
@@ -364,200 +294,280 @@
   </main>
 
   <!-- ========================================== -->
+  <!-- PROFESSIONAL FOOTER                        -->
+  <!-- ========================================== -->
+  <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 text-xs py-10 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+        <div>
+          <div class="flex items-center space-x-2 text-white font-bold text-sm mb-3">
+            <span>🛡️</span>
+            <span>ESCROW ANTI-TAMPER</span>
+          </div>
+          <p class="text-slate-400 text-[11px] leading-relaxed">
+            Sàn thương mại điện tử bảo vệ kép đầu tiên tại Việt Nam với công nghệ tem mã QR động HMAC-SHA256 và cơ chế giải ngân ký quỹ 4 bên.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-slate-200 font-bold mb-3 uppercase tracking-wider text-[11px]">Dành Cho Đối Tác</h4>
+          <ul class="space-y-2 text-[11px]">
+            <li><a href="/shop/login" class="hover:text-white transition flex items-center gap-1.5 text-slate-300">🏪 Kênh Người Bán (Shop Portal)</a></li>
+            <li><a href="/shipper/login" class="hover:text-white transition flex items-center gap-1.5 text-slate-300">🚚 Trở thành Tài xế FastShip</a></li>
+            <li><a href="/admin/login" class="hover:text-white transition flex items-center gap-1.5 text-slate-300">👑 Cổng Quản Trị Sàn</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-slate-200 font-bold mb-3 uppercase tracking-wider text-[11px]">Bảo Vệ Người Dùng</h4>
+          <ul class="space-y-2 text-[11px]">
+            <li class="hover:text-white transition cursor-pointer">🛡️ Hướng dẫn quét tem COD an toàn</li>
+            <li class="hover:text-white transition cursor-pointer">🔒 Chính sách bảo vệ dữ liệu cá nhân</li>
+            <li class="hover:text-white transition cursor-pointer">⚖️ Quy trình xử lý khiếu nại tráo ruột</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-slate-200 font-bold mb-3 uppercase tracking-wider text-[11px]">Chứng Nhận An Toàn</h4>
+          <div class="space-y-1.5 text-[11px]">
+            <div class="p-2 bg-slate-800/80 rounded-lg border border-slate-700/60 text-emerald-400 font-mono">
+              ✓ HMAC-SHA256 Tokenization
+            </div>
+            <div class="p-2 bg-slate-800/80 rounded-lg border border-slate-700/60 text-indigo-400 font-mono">
+              ✓ 4-Party Escrow Smart Ledger
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 gap-2">
+        <div>© 2026 Escrow Anti-Tamper E-Commerce Platform. All rights reserved.</div>
+        <div class="flex items-center space-x-4">
+          <span>Bảo mật chuẩn ISO/IEC 27001</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
   <!-- MODALS SECTION                             -->
   <!-- ========================================== -->
 
-  <!-- 1. Cart Modal -->
+  <!-- 1. Cart Modal with Item Checkboxes & Multi-Vendor Breakdown -->
   <div id="cart-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b pb-3">
-        <h3 class="font-bold text-slate-900 flex items-center gap-2">
-          <i data-lucide="shopping-cart" class="w-5 h-5 text-indigo-600"></i>
-          Giỏ Hàng Đa Gian Hàng
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-3 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b pb-2.5">
+        <h3 class="font-bold text-slate-900 flex items-center gap-2 text-sm">
+          <i data-lucide="shopping-cart" class="w-4 h-4 text-indigo-600"></i>
+          Giỏ Hàng Đa Gian Hàng (Tách Đơn Tự Động)
         </h3>
-        <button onclick="closeCartModal()" class="text-slate-400 hover:text-slate-600">✕</button>
+        <button onclick="closeCartModal()" class="text-slate-400 hover:text-slate-600 font-bold">✕</button>
       </div>
 
-      <div id="cart-items-container" class="space-y-3 divide-y divide-slate-100">
+      <!-- Cart Items grouped by shop -->
+      <div id="cart-items-container" class="space-y-3">
         <!-- Dynamically populated -->
       </div>
 
-      <div class="bg-slate-50 rounded-xl p-4 space-y-2 border border-slate-200 text-xs">
-        <div class="flex justify-between text-slate-600">
-          <span>Tạm tính hàng:</span>
-          <span id="cart-subtotal" class="font-semibold text-slate-900">0 đ</span>
-        </div>
-        <div class="flex justify-between text-slate-600">
-          <span>Ước tính phí ship (theo km Shop):</span>
-          <span id="cart-shipping-fee" class="font-semibold text-slate-900">Tính khi đặt hàng</span>
-        </div>
-        <div class="border-t pt-2 flex justify-between font-bold text-sm text-slate-900">
-          <span>Tổng thanh toán tạm tính:</span>
-          <span id="cart-total-amount" class="text-indigo-600">0 đ</span>
-        </div>
+      <!-- Subtotal Breakdown by Shop -->
+      <div id="cart-shop-breakdown" class="bg-slate-50 rounded-xl p-3 space-y-1.5 border border-slate-200 text-xs">
+        <!-- Dynamically populated -->
       </div>
 
-      <!-- Checkout Form -->
-      <div class="space-y-3 text-xs">
+      <!-- Checkout Details Form -->
+      <div class="space-y-2.5 text-xs pt-1 border-t">
         <div>
-          <label class="font-semibold text-slate-700 block mb-1">Địa chỉ giao hàng (Sẽ được che bảo mật trên tem):</label>
+          <label class="font-semibold text-slate-700 block mb-1">Địa chỉ giao hàng (Tự động che bảo mật trên tem):</label>
           <input type="text" id="checkout-address" value="Số 45 Ngõ 123 Đường Cầu Giấy, Phường Quan Hoa, Hà Nội"
-                 class="w-full p-2.5 bg-slate-50 border rounded-xl focus:ring-2 focus:ring-indigo-500">
+                 class="w-full p-2 bg-slate-50 border rounded-xl focus:ring-2 focus:ring-indigo-500">
         </div>
         <div>
           <label class="font-semibold text-slate-700 block mb-1">Số điện thoại nhận hàng (Che 091****005):</label>
           <input type="text" id="checkout-phone" value="0912345678"
-                 class="w-full p-2.5 bg-slate-50 border rounded-xl focus:ring-2 focus:ring-indigo-500">
+                 class="w-full p-2 bg-slate-50 border rounded-xl focus:ring-2 focus:ring-indigo-500">
         </div>
         <div>
           <label class="font-semibold text-slate-700 block mb-1">Hình thức thanh toán Ký Quỹ Escrow:</label>
-          <select id="checkout-payment-method" class="w-full p-2.5 bg-slate-50 border rounded-xl">
-            <option value="WALLET_ESCROW">Ví Điện Tử Ký Quỹ (Tạm giữ tiền trên sàn đến khi quét QR)</option>
-            <option value="VNPAY_ESCROW">VNPAY Escrow Tạm Giữ</option>
-            <option value="MOMO_ESCROW">Momo Escrow Tạm Giữ</option>
-            <option value="COD">COD Escrow (Shipper thu hộ, sàn chỉ giải ngân khi quét QR)</option>
+          <select id="checkout-payment-method" class="w-full p-2 bg-slate-50 border rounded-xl">
+            <option value="WALLET_ESCROW">Ví Điện Tử Sàn (Ký quỹ tạm giữ cho đến khi quét QR)</option>
+            <option value="VNPAY_ESCROW">VNPAY Escrow Tạm Giữ (Có mã QR chuyển khoản)</option>
+            <option value="MOMO_ESCROW">Momo Escrow Tạm Giữ (Có mã QR Momo)</option>
+            <option value="COD">COD Escrow (Shipper thu tiền mặt - Khách quét QR trước khi giao tiền)</option>
           </select>
         </div>
       </div>
 
-      <div class="pt-3 border-t flex justify-end gap-2">
-        <button onclick="closeCartModal()" class="px-4 py-2 text-xs font-semibold rounded-xl text-slate-600 hover:bg-slate-100">Đóng</button>
-        <button onclick="submitCheckout()" class="px-5 py-2.5 text-xs font-bold rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 shadow flex items-center gap-1.5">
-          <i data-lucide="lock" class="w-3.5 h-3.5"></i> Xác Nhận Đặt Hàng & Khóa Ký Quỹ
+      <div class="pt-2 border-t flex justify-end gap-2">
+        <button onclick="closeCartModal()" class="px-3.5 py-2 text-xs font-semibold rounded-xl text-slate-600 hover:bg-slate-100">Đóng</button>
+        <button onclick="submitCheckout()" class="px-4 py-2 text-xs font-bold rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 shadow flex items-center gap-1.5">
+          <i data-lucide="lock" class="w-3.5 h-3.5"></i> Đặt Hàng & Khóa Ký Quỹ Escrow
         </button>
       </div>
     </div>
   </div>
 
-  <!-- 2. Printable Waybill Modal -->
+  <!-- 2. Mock QR Payment Modal (Momo / VNPAY) -->
+  <div id="mock-payment-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-3 text-center">
+      <div class="flex justify-between items-center border-b pb-2">
+        <h3 id="mock-pay-title" class="font-bold text-slate-900 text-sm">Cổng Thanh Toán Ký Quỹ</h3>
+        <button onclick="closeMockPaymentModal()" class="text-slate-400 hover:text-slate-600">✕</button>
+      </div>
+      <p class="text-xs text-slate-500">Quét mã QR bên dưới để chuyển tiền vào tài khoản ký quỹ Escrow bảo đảm:</p>
+      
+      <div class="p-3 bg-slate-50 rounded-xl border flex items-center justify-center">
+        <img id="mock-pay-qr-img" src="" alt="Payment QR" class="w-44 h-44 object-contain rounded-lg">
+      </div>
+
+      <div class="space-y-1 text-xs">
+        <div class="text-slate-500">Số tiền ký quỹ: <span id="mock-pay-amount" class="font-extrabold text-base text-indigo-600">0 đ</span></div>
+        <div class="text-[11px] text-slate-400 font-mono">Mã giao dịch: <span id="mock-pay-ref">REF-000</span></div>
+      </div>
+
+      <div class="p-2 bg-emerald-50 rounded-xl border border-emerald-200 text-emerald-800 text-[11px]">
+        🛡️ Tiền của bạn sẽ được sàn tạm giữ an toàn 100% cho tới khi bạn quét QR nhận hàng chính hãng!
+      </div>
+
+      <div class="pt-2 flex justify-end gap-2">
+        <button onclick="closeMockPaymentModal()" class="px-3.5 py-1.5 text-xs text-slate-600 rounded-lg">Hủy</button>
+        <button onclick="confirmMockPaymentDone()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow">
+          ✓ Tôi Đã Chuyển Khoản Thành Công
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Standard A6 Printable Waybill Modal -->
   <div id="waybill-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b pb-3">
-        <h3 class="font-bold text-slate-900 flex items-center gap-2">
-          <i data-lucide="printer" class="w-5 h-5 text-indigo-600"></i>
-          Vận Đơn & Tem Niêm Phong QR Bảo Mật
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-3 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b pb-2">
+        <h3 class="font-bold text-slate-900 flex items-center gap-2 text-sm">
+          <i data-lucide="printer" class="w-4 h-4 text-indigo-600"></i>
+          Tem Vận Đơn & Niêm Phong A6 (105mm x 148mm)
         </h3>
         <button onclick="closeWaybillModal()" class="text-slate-400 hover:text-slate-600">✕</button>
       </div>
 
-      <!-- Printable area -->
-      <div id="printable-waybill" class="border-2 border-slate-900 rounded-xl p-5 bg-white text-slate-900 space-y-4 font-sans text-xs">
-        <div class="flex justify-between items-center border-b-2 border-slate-900 pb-3">
+      <!-- Printable area in standard A6 dimensions -->
+      <div id="printable-waybill" class="border-2 border-slate-900 rounded-xl p-4 bg-white text-slate-900 space-y-3 font-sans text-xs">
+        <div class="flex justify-between items-center border-b-2 border-slate-900 pb-2">
           <div>
-            <div class="font-black text-base tracking-wider uppercase">TEM BẢO MẬT & VẬN ĐƠN SÀN TMĐT</div>
-            <div class="text-[10px] text-slate-500 font-mono" id="wb-code">WB-000001</div>
+            <div class="font-black text-sm tracking-wider uppercase">TEM BẢO MẬT VẬN ĐƠN SÀN TMĐT</div>
+            <div class="text-[10px] text-slate-600 font-mono" id="wb-code">WB-000001</div>
           </div>
-          <div class="text-right">
-            <span class="px-2 py-0.5 rounded bg-slate-900 text-white font-bold text-[10px]">ANTI-TAMPER SEAL</span>
-          </div>
+          <span class="px-2 py-0.5 rounded bg-slate-900 text-white font-bold text-[9px]">A6 ANTI-TAMPER SEAL</span>
         </div>
 
-        <div class="grid grid-cols-2 gap-4 border-b pb-3">
-          <div class="space-y-1">
-            <div class="font-bold text-[10px] text-slate-400 uppercase">NGƯỜI GỬI (SHOP)</div>
-            <div id="wb-shop-name" class="font-bold">TechStore Official</div>
-            <div id="wb-shop-addr" class="text-slate-600 text-[11px]">Hà Nội, Việt Nam</div>
+        <div class="grid grid-cols-2 gap-3 border-b pb-2 text-[11px]">
+          <div>
+            <div class="font-bold text-[9px] text-slate-400 uppercase">NGƯỜI GỬI (SHOP)</div>
+            <div id="wb-shop-name" class="font-bold truncate">TechStore Official</div>
+            <div id="wb-shop-addr" class="text-slate-600 text-[10px] line-clamp-2">Hà Nội, Việt Nam</div>
           </div>
-          <div class="space-y-1 bg-slate-50 p-2 rounded-lg border border-slate-200">
-            <div class="font-bold text-[10px] text-slate-400 uppercase flex items-center gap-1">
+          <div class="bg-slate-50 p-2 rounded border border-slate-200">
+            <div class="font-bold text-[9px] text-slate-400 uppercase flex items-center gap-1">
               <span>NGƯỜI NHẬN</span>
-              <span class="text-emerald-600 font-semibold text-[9px]">🔒 Đã Che Quyền Riêng Tư</span>
+              <span class="text-emerald-600 font-bold text-[8px]">🔒 ĐÃ CHE BẢO MẬT</span>
             </div>
-            <div id="wb-buyer-name" class="font-bold">Khách Hàng</div>
-            <div id="wb-buyer-phone" class="font-mono text-indigo-600 font-semibold">091****005</div>
-            <div id="wb-buyer-addr" class="text-slate-600 text-[11px]">Số **, Đ. Cầu Giấy, Hà Nội</div>
+            <div id="wb-buyer-name" class="font-bold truncate">Khách Hàng</div>
+            <div id="wb-buyer-phone" class="font-mono text-indigo-600 font-bold">091****005</div>
+            <div id="wb-buyer-addr" class="text-slate-600 text-[10px] line-clamp-2">Số **, Đ. Cầu Giấy, Hà Nội</div>
           </div>
         </div>
 
-        <!-- QR Code Display -->
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 p-3 bg-slate-50 rounded-xl border border-slate-200">
-          <div class="flex items-center justify-center p-2 bg-white rounded-lg border shadow-sm">
-            <img id="wb-qr-img" src="" alt="QR Niêm Phong" class="w-36 h-36 object-contain">
-          </div>
-          <div class="flex-1 space-y-1.5 text-[11px]">
-            <div class="font-bold text-slate-900 flex items-center gap-1 text-xs">
-              <span>Chữ Ký Chống Tráo Hàng HMAC-SHA256</span>
-              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i>
+        <!-- Dynamic Anti-Tamper QR Code -->
+        <div class="flex items-center gap-3 p-2.5 bg-slate-50 rounded-xl border border-slate-200">
+          <img id="wb-qr-img" src="" alt="QR Niêm Phong" class="w-28 h-28 object-contain bg-white p-1 rounded border shadow-sm">
+          <div class="flex-1 space-y-1 text-[10px]">
+            <div class="font-bold text-slate-900 flex items-center gap-1">
+              <span>Mã Hóa HMAC-SHA256</span>
+              <i data-lucide="shield-check" class="w-3 h-3 text-emerald-600"></i>
             </div>
-            <p class="text-slate-500">Mã QR động chứa token mã hóa từ Shop Secret + Salt + Timestamp. Tem này sẽ bị vô hiệu nếu bao bì bị rách hoặc tráo ruột.</p>
-            <div class="font-mono text-[9px] text-slate-400 bg-white p-1.5 rounded border truncate" id="wb-hash">HASH: ...</div>
+            <p class="text-slate-500 leading-tight">Tem niêm phong hộp hàng. Nếu bao bì rách nát hoặc tem bị bóc đè, vui lòng từ chối nhận!</p>
+            <div class="font-mono text-[8px] text-slate-400 bg-white p-1 rounded border truncate" id="wb-hash">HASH: ...</div>
           </div>
         </div>
 
-        <div class="flex justify-between items-center pt-1 text-[11px] font-bold">
-          <div>Thu Tiền Ký Quỹ: <span id="wb-amount" class="text-indigo-600">0 đ</span></div>
-          <div id="wb-payment-method" class="text-slate-600 uppercase font-mono">WALLET_ESCROW</div>
+        <div class="flex justify-between items-center pt-1 text-[11px] font-bold border-t">
+          <div>Thu Ký Quỹ: <span id="wb-amount" class="text-indigo-600">0 đ</span></div>
+          <div id="wb-payment-method" class="text-slate-600 font-mono text-[10px]">WALLET_ESCROW</div>
         </div>
       </div>
 
-      <div class="pt-3 border-t flex justify-end gap-2">
-        <button onclick="closeWaybillModal()" class="px-4 py-2 text-xs font-semibold rounded-xl text-slate-600 hover:bg-slate-100">Đóng</button>
-        <button onclick="window.print()" class="px-5 py-2.5 text-xs font-bold rounded-xl bg-slate-900 text-white hover:bg-slate-800 shadow flex items-center gap-1.5">
-          <i data-lucide="printer" class="w-3.5 h-3.5"></i> In Tem Niêm Phong Vận Đơn
+      <div class="pt-2 border-t flex justify-end gap-2">
+        <button onclick="closeWaybillModal()" class="px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-100 rounded-lg">Đóng</button>
+        <button onclick="window.print()" class="px-4 py-2 text-xs font-bold rounded-xl bg-slate-900 text-white hover:bg-slate-800 shadow flex items-center gap-1.5">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i> In Tem Chuẩn Nhãn A6
         </button>
       </div>
     </div>
   </div>
 
-  <!-- 3. Web Camera QR Scanner Modal (For Shipper & Buyer) -->
+  <!-- 4. Web Camera QR Scanner Modal with Flashlight & Camera Switcher -->
   <div id="scanner-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b pb-3">
-        <h3 id="scanner-title" class="font-bold text-slate-900 flex items-center gap-2">
-          <i data-lucide="camera" class="w-5 h-5 text-indigo-600"></i>
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between border-b pb-2">
+        <h3 id="scanner-title" class="font-bold text-slate-900 flex items-center gap-2 text-sm">
+          <i data-lucide="camera" class="w-4 h-4 text-indigo-600"></i>
           Quét Mã QR Xác Thực
         </h3>
         <button onclick="closeScannerModal()" class="text-slate-400 hover:text-slate-600">✕</button>
       </div>
 
+      <!-- Camera Controls: Flashlight & Switch Camera -->
+      <div class="flex items-center justify-between text-xs bg-slate-100 p-2 rounded-xl">
+        <button onclick="toggleScannerFlashlight()" id="btn-toggle-flash" class="px-3 py-1 bg-white hover:bg-slate-200 text-slate-700 font-semibold rounded-lg shadow-sm flex items-center gap-1">
+          <i data-lucide="flashlight" class="w-3.5 h-3.5"></i> Bật/Tắt Flash
+        </button>
+        <button onclick="switchScannerCamera()" class="px-3 py-1 bg-white hover:bg-slate-200 text-slate-700 font-semibold rounded-lg shadow-sm flex items-center gap-1">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Đổi Camera Trước/Sau
+        </button>
+      </div>
+
       <!-- Live WebCam Reader Viewport -->
-      <div class="relative bg-slate-900 rounded-xl overflow-hidden min-h-[260px] flex items-center justify-center border border-slate-800">
+      <div class="relative bg-slate-900 rounded-xl overflow-hidden min-h-[250px] flex items-center justify-center border border-slate-800">
         <div id="qr-reader" class="w-full"></div>
-        <div id="scanner-status" class="absolute bottom-2 left-2 right-2 text-center text-[11px] text-white bg-black/60 py-1 px-2 rounded-lg backdrop-blur-sm">
+        <div id="scanner-status" class="absolute bottom-2 left-2 right-2 text-center text-[10px] text-white bg-black/70 py-1 px-2 rounded-lg backdrop-blur-sm">
           Đang khởi động camera máy quét...
         </div>
       </div>
 
-      <!-- Fallback Direct Token Input for ease of manual testing without a webcam -->
-      <div class="space-y-2 pt-2 border-t text-xs">
+      <!-- Fallback Token Input -->
+      <div class="space-y-1.5 pt-1 border-t text-xs">
         <div class="flex items-center justify-between text-slate-600">
-          <span class="font-medium">Hoặc dán Token / Mã test nhanh:</span>
-          <button onclick="fillSampleQRToken()" class="text-indigo-600 hover:underline font-semibold text-[11px]">
+          <span class="font-medium text-[11px]">Dán mã Token test nhanh:</span>
+          <button onclick="fillSampleQRToken()" class="text-indigo-600 hover:underline font-bold text-[11px]">
             ⚡ Điền mã đơn hàng test
           </button>
         </div>
         <div class="flex gap-2">
-          <input type="text" id="manual-qr-input" placeholder="Dán chuỗi token từ QR hoặc bấm '⚡ Điền mã đơn hàng test'..."
+          <input type="text" id="manual-qr-input" placeholder="Dán chuỗi token từ tem QR..."
                  class="flex-1 p-2 bg-slate-50 border rounded-xl text-xs font-mono">
-          <button onclick="submitManualQRToken()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-semibold text-xs whitespace-nowrap">
+          <button onclick="submitManualQRToken()" class="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold text-xs">
             Xác Thực
           </button>
         </div>
       </div>
 
       <div class="flex justify-end">
-        <button onclick="closeScannerModal()" class="px-4 py-2 text-xs font-semibold rounded-xl text-slate-600 hover:bg-slate-100">Hủy</button>
+        <button onclick="closeScannerModal()" class="px-3.5 py-1.5 text-xs text-slate-600 hover:bg-slate-100 rounded-lg">Đóng</button>
       </div>
     </div>
   </div>
 
-  <!-- 4. Review Modal (Verified Purchases) -->
+  <!-- 5. Review Modal with Photo Attachment -->
   <div id="review-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b pb-3">
-        <h3 class="font-bold text-slate-900 flex items-center gap-2">
-          <i data-lucide="star" class="w-5 h-5 text-amber-500"></i>
-          Đánh Giá Sản Phẩm (Đã Xác Thực)
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between border-b pb-2">
+        <h3 class="font-bold text-slate-900 flex items-center gap-2 text-sm">
+          <i data-lucide="star" class="w-4 h-4 text-amber-500"></i>
+          Đánh Giá Người Mua Chính Hãng (Verified Purchase)
         </h3>
         <button onclick="closeReviewModal()" class="text-slate-400 hover:text-slate-600">✕</button>
       </div>
 
-      <div class="space-y-3 text-xs">
+      <div class="space-y-2.5 text-xs">
         <div>
           <label class="font-semibold text-slate-700 block mb-1">Mức độ hài lòng:</label>
-          <select id="review-rating" class="w-full p-2.5 bg-slate-50 border rounded-xl font-semibold">
-            <option value="5">⭐⭐⭐⭐⭐ 5 Sao - Hàng chính hãng hoàn hảo, nguyên tem</option>
-            <option value="4">⭐⭐⭐⭐ 4 Sao - Rất tốt</option>
+          <select id="review-rating" class="w-full p-2 bg-slate-50 border rounded-xl font-semibold">
+            <option value="5">⭐⭐⭐⭐⭐ 5 Sao - Tuyệt vời, đúng hàng chính hãng, tem nguyên vẹn</option>
+            <option value="4">⭐⭐⭐⭐ 4 Sao - Hài lòng</option>
             <option value="3">⭐⭐⭐ 3 Sao - Bình thường</option>
             <option value="2">⭐⭐ 2 Sao - Chưa hài lòng</option>
             <option value="1">⭐ 1 Sao - Rất thất vọng</option>
@@ -565,35 +575,39 @@
         </div>
         <div>
           <label class="font-semibold text-slate-700 block mb-1">Nhận xét chi tiết:</label>
-          <textarea id="review-comment" rows="3" placeholder="Chia sẻ cảm nhận về kiện hàng, tem niêm phong và chất lượng sản phẩm..."
-                    class="w-full p-2.5 bg-slate-50 border rounded-xl"></textarea>
+          <textarea id="review-comment" rows="3" placeholder="Chia sẻ chất lượng sản phẩm và trải nghiệm nhận hàng..."
+                    class="w-full p-2 bg-slate-50 border rounded-xl"></textarea>
+        </div>
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Đính kèm ảnh thực tế sản phẩm (URL hoặc file):</label>
+          <input type="text" id="review-media" placeholder="Dán link ảnh chụp thực tế sản phẩm (nếu có)..." class="w-full p-2 bg-slate-50 border rounded-xl">
         </div>
       </div>
 
-      <div class="pt-3 border-t flex justify-end gap-2">
-        <button onclick="closeReviewModal()" class="px-4 py-2 text-xs font-semibold rounded-xl text-slate-600 hover:bg-slate-100">Đóng</button>
-        <button onclick="submitReview()" class="px-5 py-2.5 text-xs font-bold rounded-xl bg-amber-500 hover:bg-amber-600 text-white shadow">
+      <div class="pt-2 border-t flex justify-end gap-2">
+        <button onclick="closeReviewModal()" class="px-3.5 py-1.5 text-xs text-slate-600 hover:bg-slate-100 rounded-lg">Đóng</button>
+        <button onclick="submitReview()" class="px-4 py-2 text-xs font-bold rounded-xl bg-amber-500 hover:bg-amber-600 text-white shadow">
           Gửi Đánh Giá Chính Hãng
         </button>
       </div>
     </div>
   </div>
 
-  <!-- 5. Dispute Modal -->
+  <!-- 6. Dispute Modal with Photo Evidence Upload -->
   <div id="dispute-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b pb-3">
-        <h3 class="font-bold text-rose-600 flex items-center gap-2">
-          <i data-lucide="alert-triangle" class="w-5 h-5 text-rose-600"></i>
-          Khiếu Nại Kiện Hàng & Đóng Băng Ký Quỹ
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between border-b pb-2">
+        <h3 class="font-bold text-rose-600 flex items-center gap-2 text-sm">
+          <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-600"></i>
+          Khiếu Nại Kiện Hàng & Đóng Băng Ký Quỹ Escrow
         </h3>
         <button onclick="closeDisputeModal()" class="text-slate-400 hover:text-slate-600">✕</button>
       </div>
 
-      <div class="space-y-3 text-xs">
+      <div class="space-y-2.5 text-xs">
         <div>
           <label class="font-semibold text-slate-700 block mb-1">Lý do khiếu nại:</label>
-          <select id="dispute-reason" class="w-full p-2.5 bg-slate-50 border rounded-xl font-medium">
+          <select id="dispute-reason" class="w-full p-2 bg-slate-50 border rounded-xl font-medium">
             <option value="Tem niêm phong QR bị rách/làm giả">Tem niêm phong QR bị rách hoặc làm giả</option>
             <option value="Nghi vấn tráo ruột kiện hàng">Nghi vấn tráo ruột kiện hàng trong quá trình vận chuyển</option>
             <option value="Hàng hóa bên trong bị vỡ hỏng nặng">Hàng hóa bên trong bị vỡ hỏng nặng</option>
@@ -601,75 +615,371 @@
           </select>
         </div>
         <div>
-          <label class="font-semibold text-slate-700 block mb-1">Mô tả chi tiết / Ghi chú cho Sàn:</label>
-          <textarea id="dispute-notes" rows="3" placeholder="Mô tả hiện trạng hộp hàng, thái độ giao hàng hoặc chi tiết nghi vấn..."
-                    class="w-full p-2.5 bg-slate-50 border rounded-xl"></textarea>
+          <label class="font-semibold text-slate-700 block mb-1">Tải ảnh chụp bưu kiện bị hư hỏng / tem rách:</label>
+          <input type="file" id="dispute-photo-file" accept="image/*" class="w-full p-1.5 bg-slate-50 border rounded-xl">
         </div>
-        <p class="text-[11px] text-rose-500 bg-rose-50 p-2 rounded-lg border border-rose-200">
-          ⚠️ Lưu ý: Khi nộp khiếu nại, tiền ký quỹ Escrow sẽ lập tức bị ĐÓNG BĂNG để bảo vệ tiền của bạn. Tài khoản liên quan sẽ bị ghi điểm rủi ro.
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Mô tả chi tiết bằng chứng:</label>
+          <textarea id="dispute-notes" rows="3" placeholder="Mô tả hiện trạng bưu kiện, vết rạch băng keo..."
+                    class="w-full p-2 bg-slate-50 border rounded-xl"></textarea>
+        </div>
+        <p class="text-[11px] text-rose-600 bg-rose-50 p-2 rounded-lg border border-rose-200">
+          ⚠️ Lưu ý: Khi nộp khiếu nại, tiền ký quỹ Escrow sẽ lập tức bị ĐÓNG BĂNG. Tài khoản liên quan sẽ bị ghi nhận điểm rủi ro.
         </p>
       </div>
 
-      <div class="pt-3 border-t flex justify-end gap-2">
-        <button onclick="closeDisputeModal()" class="px-4 py-2 text-xs font-semibold rounded-xl text-slate-600 hover:bg-slate-100">Đóng</button>
-        <button onclick="submitDispute()" class="px-5 py-2.5 text-xs font-bold rounded-xl bg-rose-600 hover:bg-rose-700 text-white shadow">
+      <div class="pt-2 border-t flex justify-end gap-2">
+        <button onclick="closeDisputeModal()" class="px-3.5 py-1.5 text-xs text-slate-600 rounded-lg">Đóng</button>
+        <button onclick="submitDispute()" class="px-4 py-2 text-xs font-bold rounded-xl bg-rose-600 hover:bg-rose-700 text-white shadow">
           Xác Nhận Nộp Khiếu Nại
         </button>
       </div>
     </div>
   </div>
 
-  <!-- 6. Add Product Modal (For Shop) -->
+  <!-- 7. Shipper Delivery Failure Report Modal -->
+  <div id="delivery-failed-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between border-b pb-2">
+        <h3 class="font-bold text-orange-600 flex items-center gap-2 text-sm">
+          <i data-lucide="alert-circle" class="w-4 h-4 text-orange-600"></i>
+          Báo Giao Hàng Không Thành Công
+        </h3>
+        <button onclick="closeDeliveryFailedModal()" class="text-slate-400 hover:text-slate-600">✕</button>
+      </div>
+
+      <div class="space-y-2 text-xs">
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Lý do không giao được:</label>
+          <select id="fail-reason" class="w-full p-2 bg-slate-50 border rounded-xl">
+            <option value="Không liên lạc được với khách hàng sau 3 cuộc gọi">Không liên lạc được với khách hàng sau 3 cuộc gọi</option>
+            <option value="Khách hàng yêu cầu dời lịch giao sang ngày khác">Khách hàng yêu cầu dời lịch giao sang ngày khác</option>
+            <option value="Sai địa chỉ nhận hàng, không tìm thấy người nhận">Sai địa chỉ nhận hàng, không tìm thấy người nhận</option>
+            <option value="Khách hàng từ chối nhận hàng">Khách hàng từ chối nhận hàng</option>
+          </select>
+        </div>
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Ghi chú thêm:</label>
+          <textarea id="fail-notes" rows="2" placeholder="Ghi chú chi tiết cho Shop và tổng đài..." class="w-full p-2 bg-slate-50 border rounded-xl"></textarea>
+        </div>
+      </div>
+
+      <div class="pt-2 border-t flex justify-end gap-2">
+        <button onclick="closeDeliveryFailedModal()" class="px-3.5 py-1.5 text-xs text-slate-600 rounded-lg">Hủy</button>
+        <button onclick="submitDeliveryFailure()" class="px-4 py-2 text-xs font-bold rounded-xl bg-orange-600 hover:bg-orange-700 text-white shadow">
+          Xác Nhận Báo Thất Bại
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Shop Wallet Ledger Modal -->
+  <div id="wallet-ledger-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-5 shadow-2xl space-y-3 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b pb-2">
+        <h3 class="font-bold text-slate-900 flex items-center gap-2 text-sm">
+          <i data-lucide="receipt" class="w-4 h-4 text-emerald-600"></i>
+          Sổ Biến Động Số Dư Ví Gian Hàng (Wallet Ledger)
+        </h3>
+        <button onclick="closeWalletLedgerModal()" class="text-slate-400 hover:text-slate-600">✕</button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-slate-50 text-slate-600 uppercase border-y">
+            <tr>
+              <th class="py-2.5 px-3">Thời Gian</th>
+              <th class="py-2.5 px-3">Loại Giao Dịch</th>
+              <th class="py-2.5 px-3">Số Tiền</th>
+              <th class="py-2.5 px-3">Số Dư Sau</th>
+              <th class="py-2.5 px-3">Nội Dung</th>
+            </tr>
+          </thead>
+          <tbody id="wallet-ledger-table" class="divide-y divide-slate-100">
+            <!-- Dynamically populated -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="flex justify-end pt-2 border-t">
+        <button onclick="closeWalletLedgerModal()" class="px-4 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. Order Status History Timeline Modal -->
+  <div id="order-history-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-3 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b pb-2">
+        <h3 class="font-bold text-slate-900 flex items-center gap-2 text-sm">
+          <i data-lucide="history" class="w-4 h-4 text-indigo-600"></i>
+          Nhật Ký Vòng Đời Đơn Hàng (Lifecycle Audit)
+        </h3>
+        <button onclick="closeOrderHistoryModal()" class="text-slate-400 hover:text-slate-600">✕</button>
+      </div>
+
+      <div id="order-history-timeline" class="space-y-3 pt-2 text-xs">
+        <!-- Dynamically populated -->
+      </div>
+
+      <div class="flex justify-end pt-2 border-t">
+        <button onclick="closeOrderHistoryModal()" class="px-4 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. Change Password Modal -->
+  <div id="change-password-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between border-b pb-2">
+        <h3 class="font-bold text-slate-900 flex items-center gap-2 text-sm">
+          <i data-lucide="key" class="w-4 h-4 text-indigo-600"></i>
+          Đổi Mật Khẩu Tài Khoản
+        </h3>
+        <button onclick="closeChangePasswordModal()" class="text-slate-400 hover:text-slate-600">✕</button>
+      </div>
+
+      <div class="space-y-2 text-xs">
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Mật khẩu hiện tại:</label>
+          <input type="password" id="cp-old-pass" placeholder="Nhập mật khẩu cũ..." class="w-full p-2 bg-slate-50 border rounded-xl">
+        </div>
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Mật khẩu mới (tối thiểu 6 ký tự):</label>
+          <input type="password" id="cp-new-pass" placeholder="Nhập mật khẩu mới..." class="w-full p-2 bg-slate-50 border rounded-xl">
+        </div>
+      </div>
+
+      <div class="pt-2 border-t flex justify-end gap-2">
+        <button onclick="closeChangePasswordModal()" class="px-3.5 py-1.5 text-xs text-slate-600 rounded-lg">Hủy</button>
+        <button onclick="submitChangePassword()" class="px-4 py-2 text-xs font-bold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow">
+          Lưu Mật Khẩu Mới
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11. Add Product Modal with Multi-Image Upload (Shop) -->
   <div id="add-product-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b pb-3">
-        <h3 class="font-bold text-slate-900 flex items-center gap-2">
-          <i data-lucide="plus-circle" class="w-5 h-5 text-indigo-600"></i>
-          Đăng Bán Sản Phẩm Mới
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-3 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b pb-2">
+        <h3 class="font-bold text-slate-900 flex items-center gap-2 text-sm">
+          <i data-lucide="plus-circle" class="w-4 h-4 text-indigo-600"></i>
+          Đăng Bán Sản Phẩm Mới & Quản Lý Nhiều Ảnh
         </h3>
         <button onclick="closeAddProductModal()" class="text-slate-400 hover:text-slate-600">✕</button>
       </div>
 
-      <div class="space-y-3 text-xs">
+      <div class="space-y-2.5 text-xs">
         <div>
           <label class="font-semibold text-slate-700 block mb-1">Tên sản phẩm:</label>
-          <input type="text" id="prod-name" placeholder="VD: Tai nghe Sony WH-1000XM5" class="w-full p-2.5 bg-slate-50 border rounded-xl">
+          <input type="text" id="prod-name" placeholder="VD: Tai nghe chống ồn Sony..." class="w-full p-2 bg-slate-50 border rounded-xl">
         </div>
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-2 gap-2">
           <div>
             <label class="font-semibold text-slate-700 block mb-1">Giá bán (VND):</label>
-            <input type="number" id="prod-price" placeholder="VD: 2500000" class="w-full p-2.5 bg-slate-50 border rounded-xl">
+            <input type="number" id="prod-price" placeholder="VD: 1500000" class="w-full p-2 bg-slate-50 border rounded-xl">
           </div>
           <div>
             <label class="font-semibold text-slate-700 block mb-1">Số lượng kho:</label>
-            <input type="number" id="prod-stock" value="20" class="w-full p-2.5 bg-slate-50 border rounded-xl">
+            <input type="number" id="prod-stock" value="20" class="w-full p-2 bg-slate-50 border rounded-xl">
           </div>
         </div>
         <div>
           <label class="font-semibold text-slate-700 block mb-1">Danh mục:</label>
-          <select id="prod-category" class="w-full p-2.5 bg-slate-50 border rounded-xl">
+          <select id="prod-category" class="w-full p-2 bg-slate-50 border rounded-xl">
             <option value="Điện Tử">Điện Tử</option>
             <option value="Thời Trang">Thời Trang</option>
           </select>
         </div>
         <div>
+          <label class="font-semibold text-slate-700 block mb-1">Tải ảnh lên từ máy tính (Multi-upload):</label>
+          <input type="file" id="prod-image-file" accept="image/*" class="w-full p-1.5 bg-slate-50 border rounded-xl" onchange="uploadProductImageFile(this)">
+          <div id="prod-upload-status" class="text-[10px] text-slate-400 mt-1"></div>
+        </div>
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Danh sách link ảnh sản phẩm (cách nhau bởi dấu phẩy):</label>
+          <textarea id="prod-images-urls" rows="2" placeholder="https://..., https://..." class="w-full p-2 bg-slate-50 border rounded-xl font-mono text-[11px]"></textarea>
+        </div>
+        <div>
           <label class="font-semibold text-slate-700 block mb-1">Mô tả sản phẩm:</label>
-          <textarea id="prod-desc" rows="2" placeholder="Mô tả tính năng và thông số kỹ thuật..." class="w-full p-2.5 bg-slate-50 border rounded-xl"></textarea>
+          <textarea id="prod-desc" rows="2" placeholder="Mô tả tính năng, bảo hành..." class="w-full p-2 bg-slate-50 border rounded-xl"></textarea>
         </div>
       </div>
 
-      <div class="pt-3 border-t flex justify-end gap-2">
-        <button onclick="closeAddProductModal()" class="px-4 py-2 text-xs font-semibold rounded-xl text-slate-600 hover:bg-slate-100">Đóng</button>
-        <button onclick="submitCreateProduct()" class="px-5 py-2.5 text-xs font-bold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow">
+      <div class="pt-2 border-t flex justify-end gap-2">
+        <button onclick="closeAddProductModal()" class="px-3.5 py-1.5 text-xs text-slate-600 rounded-lg">Đóng</button>
+        <button onclick="submitCreateProduct()" class="px-4 py-2 text-xs font-bold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow">
           Lưu Sản Phẩm
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification Container -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-    <div id="toast-inner" class="bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 text-xs font-medium">
+  <!-- 12. Product Detail Quick-View Modal -->
+  <div id="product-detail-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full p-6 sm:p-8 shadow-2xl max-h-[92vh] overflow-y-auto space-y-6 relative">
+      <!-- Close Button -->
+      <button onclick="closeProductDetail()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition z-10 font-bold">
+        ✕
+      </button>
+
+      <div id="pdm-loading" class="py-16 text-center">
+        <div class="inline-block animate-spin w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full mb-3"></div>
+        <div class="text-xs font-semibold text-slate-500">Đang tải thông tin sản phẩm...</div>
+      </div>
+
+      <div id="pdm-content" class="hidden space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <!-- Left: Gallery (5 cols) -->
+          <div class="md:col-span-5 space-y-3">
+            <div class="aspect-square bg-slate-100 rounded-2xl overflow-hidden relative border border-slate-200">
+              <img id="modal-main-img" src="" alt="Sản phẩm" class="w-full h-full object-cover">
+              <span id="pdm-category" class="absolute top-2.5 right-2.5 bg-slate-900/80 backdrop-blur-md text-white px-2.5 py-0.5 rounded-full text-[10px] font-semibold">
+                Danh mục
+              </span>
+              <span id="pdm-distance" class="absolute bottom-2.5 left-2.5 bg-indigo-600 text-white px-2 py-0.5 rounded-lg text-[10px] font-semibold flex items-center gap-1 shadow">
+                📍 Cách bạn 0.59 km
+              </span>
+            </div>
+
+            <!-- Thumbnail list -->
+            <div id="pdm-thumbnails" class="flex gap-2 overflow-x-auto pb-1">
+              <!-- Dynamically populated thumbnails -->
+            </div>
+
+            <!-- Escrow Badge -->
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-[11px] text-emerald-800 space-y-1">
+              <div class="font-bold flex items-center gap-1.5 text-emerald-900">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i>
+                Bảo Hộ Ký Quỹ & QR Chống Tráo
+              </div>
+              <p class="text-[10px] text-emerald-700 leading-snug">
+                Tiền tạm giữ trong Escrow. Chỉ giải ngân cho Shop khi bạn quét tem QR niêm phong nhận hàng!
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Info & Actions (7 cols) -->
+          <div class="md:col-span-7 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <!-- Shop row -->
+              <div class="flex items-center justify-between p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                <div class="flex items-center gap-2">
+                  <div class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-xs">
+                    🏪
+                  </div>
+                  <div>
+                    <div class="font-bold text-slate-900 truncate max-w-[200px]" id="pdm-shop-name">Shop Name</div>
+                    <div class="text-[10px] text-slate-500 truncate max-w-[200px]" id="pdm-shop-addr">Hà Nội</div>
+                  </div>
+                </div>
+                <span class="text-[10px] bg-indigo-50 text-indigo-600 px-2 py-0.5 rounded border border-indigo-200 font-semibold">Chính hãng</span>
+              </div>
+
+              <!-- Title & Rating -->
+              <div>
+                <h3 id="modal-title" class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">Tên sản phẩm</h3>
+                <div class="flex items-center gap-3 mt-1.5 text-xs text-slate-500">
+                  <span class="text-amber-500 font-bold">⭐ <span id="pdm-rating">4.9</span> (<span id="pdm-review-count">12</span> đánh giá)</span>
+                  <span>•</span>
+                  <span>Đã bán: <b id="pdm-sold" class="text-slate-800">50</b></span>
+                  <span>•</span>
+                  <span>Tồn kho: <b id="pdm-stock" class="text-slate-800">20</b></span>
+                </div>
+              </div>
+
+              <!-- Price Box -->
+              <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-3 flex items-center justify-between">
+                <div>
+                  <div class="text-[10px] text-slate-400 font-semibold uppercase">Giá niêm yết</div>
+                  <div id="modal-price" class="text-xl sm:text-2xl font-extrabold text-indigo-600">0 đ</div>
+                </div>
+                <div id="pdm-low-stock-badge" class="text-[10px] font-bold text-rose-600 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded hidden">
+                  ⚠️ Chỉ còn dưới 5 sản phẩm
+                </div>
+              </div>
+
+              <!-- Description -->
+              <div>
+                <div class="text-[11px] font-bold text-slate-700 uppercase mb-1">Mô tả sản phẩm:</div>
+                <p id="modal-description" class="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-xl max-h-32 overflow-y-auto">
+                  Mô tả sản phẩm...
+                </p>
+              </div>
+            </div>
+
+            <!-- Quantity & Buttons -->
+            <div class="pt-3 border-t border-slate-200 space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <span class="text-xs font-semibold text-slate-700">Số lượng:</span>
+                  <div class="flex items-center border border-slate-300 rounded-lg overflow-hidden bg-white">
+                    <button onclick="changeModalQty(-1)" class="w-7 h-7 text-xs font-bold text-slate-600 hover:bg-slate-100">-</button>
+                    <input type="number" id="pdm-qty" value="1" min="1" class="w-10 h-7 text-center text-xs font-bold focus:outline-none" readonly>
+                    <button onclick="changeModalQty(1)" class="w-7 h-7 text-xs font-bold text-slate-600 hover:bg-slate-100">+</button>
+                  </div>
+                </div>
+                <a id="pdm-standalone-link" href="#" target="_blank" class="text-[11px] text-indigo-600 hover:text-indigo-800 font-semibold flex items-center gap-1">
+                  Mở trang riêng <i data-lucide="external-link" class="w-3 h-3"></i>
+                </a>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="handleAddToCartFromModal()" class="py-2.5 px-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition shadow">
+                  <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i> Thêm Vào Giỏ
+                </button>
+                <button onclick="handleBuyNowFromModal()" class="py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition shadow shadow-emerald-500/20">
+                  <i data-lucide="zap" class="w-3.5 h-3.5"></i> Mua Ngay
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reviews list inside modal -->
+        <div class="pt-4 border-t border-slate-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wide">Nhận xét từ khách hàng (<span id="pdm-reviews-count-badge">0</span>)</h4>
+            <span class="text-amber-500 font-bold text-xs">⭐ Đã xác minh bưu kiện</span>
+          </div>
+          <div id="pdm-reviews-list" class="space-y-2.5 max-h-48 overflow-y-auto pr-1">
+            <!-- Reviews dynamically listed -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- AUTH REQUIRED MODAL (AUTH GUARD)          -->
+  <!-- ========================================== -->
+  <div id="auth-required-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4 text-center border border-slate-200">
+      <div class="w-14 h-14 rounded-2xl bg-indigo-50 border border-indigo-100 text-indigo-600 mx-auto flex items-center justify-center text-2xl shadow-inner">
+        🔒
+      </div>
+      <div>
+        <h3 class="text-base font-bold text-slate-900">Yêu Cầu Đăng Nhập</h3>
+        <p id="auth-modal-action-text" class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+          Vui lòng đăng nhập để tiếp tục thực hiện giao dịch và bảo vệ đơn hàng an toàn qua Ký quỹ Escrow.
+        </p>
+      </div>
+      <div class="space-y-2 pt-2">
+        <button onclick="redirectToLogin()" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition shadow-lg shadow-indigo-500/20 flex items-center justify-center gap-2">
+          <i data-lucide="log-in" class="w-4 h-4"></i> Đăng Nhập Ngay
+        </button>
+        <button onclick="redirectToRegister()" class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold transition">
+          Đăng Ký Tài Khoản Mới
+        </button>
+        <button onclick="closeAuthRequiredModal()" class="w-full py-2 text-slate-400 hover:text-slate-600 text-xs font-medium">
+          Để sau, tiếp tục xem hàng
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="fixed top-5 right-5 z-50 transform -translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div id="toast-inner" class="bg-slate-900/95 backdrop-blur-md text-white px-5 py-3 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 text-xs font-medium">
       <span id="toast-icon">ℹ️</span>
       <span id="toast-msg">Thông báo</span>
     </div>

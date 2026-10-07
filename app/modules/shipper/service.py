@@ -2,7 +2,7 @@ import datetime
 import json
 from sqlalchemy.orm import Session
 from fastapi import HTTPException
-from app.models import Package, Order, Shop, User, PackageStatus, OrderStatus, AuditLog
+from app.models import Package, Order, Shop, User, PackageStatus, OrderStatus, AuditLog, OrderStatusHistory
 from app.security import verify_package_token
 
 def process_shipper_pickup(db: Session, shipper: User, qr_token: str, notes: str = None):
@@ -50,9 +50,20 @@ def process_shipper_pickup(db: Session, shipper: User, qr_token: str, notes: str
         raise HTTPException(status_code=404, detail="Associated order not found")
 
     # 4. Perform Handshake 1: Transition states
+    old_status = order.status
     package.shipper_id = shipper.id
     package.status = PackageStatus.PICKED_UP
     order.status = OrderStatus.IN_TRANSIT
+
+    # Record OrderStatusHistory
+    history = OrderStatusHistory(
+        order_id=order.id,
+        old_status=old_status,
+        new_status=OrderStatus.IN_TRANSIT,
+        changed_by_user_id=shipper.id,
+        notes=f"Tài xế {shipper.full_name} ({shipper.phone}) đã quét mã nhận hàng tại kho {shop.shop_name}"
+    )
+    db.add(history)
 
     # 5. Audit Logging
     audit = AuditLog(
@@ -82,4 +93,57 @@ def process_shipper_pickup(db: Session, shipper: User, qr_token: str, notes: str
         "order_status": order.status,
         "delivery_address": order.shipping_address,
         "masked_phone": order.masked_phone
+    }
+
+def report_delivery_failed(db: Session, shipper: User, package_id: int, reason: str, notes: str = None):
+    package = db.query(Package).filter(Package.id == package_id).first()
+    if not package:
+        raise HTTPException(status_code=404, detail="Không tìm thấy kiện hàng")
+
+    if package.shipper_id != shipper.id and shipper.role != "Admin":
+        raise HTTPException(status_code=403, detail="Bạn không có quyền báo giao thất bại cho đơn hàng này")
+
+    order = db.query(Order).filter(Order.id == package.order_id).first()
+    if not order:
+        raise HTTPException(status_code=404, detail="Không tìm thấy đơn hàng liên kết")
+
+    old_status = order.status
+    package.status = PackageStatus.DELIVERY_FAILED
+    package.failed_reason = reason
+    order.status = OrderStatus.DELIVERY_FAILED
+
+    history = OrderStatusHistory(
+        order_id=order.id,
+        old_status=old_status,
+        new_status=OrderStatus.DELIVERY_FAILED,
+        changed_by_user_id=shipper.id,
+        notes=f"Giao hàng thất bại: {reason}. Ghi chú: {notes or 'Không có'}"
+    )
+    db.add(history)
+
+    audit = AuditLog(
+        event_type="DELIVERY_FAILED",
+        order_id=order.id,
+        package_id=package.id,
+        user_id=shipper.id,
+        details=json.dumps({
+            "action": "Shipper reported delivery failure",
+            "reason": reason,
+            "notes": notes,
+            "shipper_name": shipper.full_name
+        })
+    )
+    db.add(audit)
+    db.commit()
+    db.refresh(package)
+    db.refresh(order)
+
+    return {
+        "success": True,
+        "message": f"Đã ghi nhận giao hàng thất bại với lý do: {reason}",
+        "package_id": package.id,
+        "order_id": order.id,
+        "status": package.status,
+        "order_status": order.status,
+        "failed_reason": reason
     }
