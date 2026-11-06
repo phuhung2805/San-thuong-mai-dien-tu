@@ -1,7 +1,9 @@
 # SECURE MULTI-VENDOR E-COMMERCE PLATFORM v2.0
 ## End-to-End Anti-Tamper Packaging & Escrow Verification System
 
-> **Hệ Thống Mẫu Hoàn Chỉnh 100% (Full-Stack Production-Ready Prototype)** giải quyết triệt để vấn nạn **tráo ruột kiện hàng trong chuỗi cung ứng**, **lừa đảo đơn hàng COD**, và **rò rỉ dữ liệu cá nhân** thông qua công nghệ mã hóa tem QR động (**HMAC-SHA256**), giao thức xác thực 4 bên (**4-Party Role Handshake**), cơ chế tự động giải ngân ký quỹ (**Escrow**), và nhật ký kiểm toán bất biến (**Audit Trail**).
+> Sản phẩm mẫu của đồ án môn Công nghệ Phần mềm: sàn thương mại điện tử đa gian hàng **AnTâm Mart**. Sàn giữ tiền (ký quỹ) cho đến khi người mua quét tem QR xác nhận đã nhận hàng; tem được ký bằng **HMAC-SHA256**; thông tin cá nhân được che trên vận đơn; các thao tác quan trọng được ghi nhật ký.
+>
+> **Giới hạn:** tem chứng minh kiện đúng đơn và đúng Shop, không chứng minh hàng bên trong còn nguyên. Thanh toán và vận chuyển được giả lập.
 
 ---
 
@@ -32,7 +34,7 @@ sequenceDiagram
 
 ## 2. CHI TIẾT TÍNH NĂNG NÂNG CẤP THEO 10 TIỂU PHÂN HỆ
 
-| Module | Tên Module | Thư Mục Phụ Trách | Các Tính Năng Đã Nâng Cấp Hoàn Chỉnh 100% |
+| Module | Tên Module | Thư Mục Phụ Trách | Các Tính Năng Chính |
 |---|---|---|---|
 | **Module 1** | **Identity & RBAC** | `app/modules/auth/` | • Chống Brute-Force Rate Limiting (tối đa 5 lần sai/phút/IP)<br>• API Đổi mật khẩu (`/change-password`)<br>• API Quên & Đặt lại mật khẩu với token mô phỏng (`/forgot-password`, `/reset-password`)<br>• Phân quyền RBAC 4 vai trò. |
 | **Module 2** | **Seller & Anti-Tamper QR** | `app/modules/shop/` | • Upload & quản lý nhiều ảnh sản phẩm (`/upload-image`)<br>• Xuất & in tem vận đơn chuẩn kích thước nhãn A6 (105mm x 148mm)<br>• Cảnh báo & lọc sản phẩm sắp hết hàng (tồn kho &le; 5). |
@@ -70,7 +72,7 @@ Mật khẩu chung cho tất cả tài khoản: **`Password123!`**
 - **🏠 Nhà cửa & Đời sống**: Bình giữ nhiệt inox 316 hiển thị nhiệt độ, Nồi chiên không dầu Rapid Air, Nồi cơm điện cao tần IH, Ghế công thái học lưới, Bàn nâng hạ...
 - **💄 Mỹ phẩm & Chăm sóc cá nhân**: Sữa rửa mặt pH 5.5, Kem chống nắng SPF50+, Serum phục hồi B5 + HA, Tẩy da chết cà phê Đắk Lắk, Nước hoa EDP...
 - **📚 Sách & Văn phòng phẩm**: Sách Clean Code, Designing Data-Intensive Applications, Tư Duy Nhanh Và Chậm, Đắc Nhân Tâm, Bút ký kim loại, Sổ da Vintage...
-- **Tối ưu hiển thị**: Phân trang linh hoạt (12, 24, 48 SP/trang), nút *"Xem thêm sản phẩm"*, và tìm kiếm autocomplete tức thì.
+- **Tối ưu hiển thị**: Phân trang, nút *"Xem thêm sản phẩm"*, và tìm kiếm autocomplete tức thì.
 
 ---
 
@@ -89,8 +91,20 @@ Máy chủ khởi chạy tại:
 .\venv\Scripts\python.exe seed_data.py
 ```
 
-### Bước 3: Chạy toàn bộ bộ kiểm thử tự động (16 kịch bản)
+### Bước 3: Chạy bộ kiểm thử tự động
 ```powershell
-.\venv\Scripts\python.exe test_system_flow.py
+.\venv\Scripts\python.exe -m pytest --cov=app
 ```
-*(16/16 bước kiểm thử từ đăng nhập, đổi mật khẩu, giỏ hàng checkbox, sinh tem A6, Handshake 1 có âm thanh beep, Handshake 2 giải ngân ví, báo giao thất bại, đến biểu đồ Chart.js và kho 1.305 sản phẩm đều đã chạy tự động thành công 100%).*
+38 ca kiểm thử (đầu cuối, xác thực tem, mô phỏng tấn công, cửa hàng), độ phủ 86%. `conftest.py` buộc kiểm thử chạy trên cơ sở dữ liệu tạm nên không ảnh hưởng dữ liệu thật.
+
+Đo thời gian phản hồi khi máy chủ đang chạy:
+```powershell
+.\venv\Scripts\python.exe tests\perf_measure.py http://127.0.0.1:8000
+```
+
+### Ghi chú khi chạy
+- **Camera:** trình duyệt chỉ cho dùng camera trên `localhost` hoặc HTTPS. Để thử trên điện thoại, cần một đường dẫn HTTPS (ví dụ ngrok hoặc Cloudflare Tunnel). Không có camera thì dùng nút **Sao Chép Mã Token** ở vận đơn của Shop rồi dán vào ô nhập mã.
+- **Ứng dụng tài xế:** mở `/shipper` trên điện thoại qua HTTPS rồi chọn "Thêm vào màn hình chính" để cài dạng PWA.
+- **Quên mật khẩu:** chưa gửi email thật, token được ghi vào log của máy chủ.
+- **Khóa bí mật:** lần chạy đầu tự sinh tệp `.secret_key` (không đưa lên Git); có thể đặt qua biến môi trường `SECRET_KEY`.
+- **Sơ đồ UML:** chạy `report_assets/make_diagrams.py` để vẽ lại.

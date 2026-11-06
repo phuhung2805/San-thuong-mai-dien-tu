@@ -21,6 +21,10 @@ def get_admin_dashboard_metrics(db: Session) -> AdminDashboardStats:
         EscrowWallet.status == EscrowStatus.RELEASED
     ).scalar() or 0.0
 
+    escrow_holding = db.query(func.sum(EscrowWallet.amount)).filter(
+        EscrowWallet.status.in_([EscrowStatus.HELD, EscrowStatus.DISPUTED])
+    ).scalar() or 0.0
+
     # 4. Active counts
     active_sellers = db.query(User).filter(User.role == UserRole.SHOP).count()
     active_shippers = db.query(User).filter(User.role == UserRole.SHIPPER).count()
@@ -34,6 +38,9 @@ def get_admin_dashboard_metrics(db: Session) -> AdminDashboardStats:
 
     # 6. Fraud and Dispute indicators
     dispute_count = db.query(Dispute).count()
+    open_dispute_count = db.query(Dispute).filter(
+        Dispute.status.in_([DisputeStatus.OPEN, DisputeStatus.INVESTIGATING])
+    ).count()
     flagged_fraud_count = db.query(User).filter(User.fraud_score >= 20).count()
 
     # 7. Order Status Distribution for Chart.js
@@ -55,12 +62,14 @@ def get_admin_dashboard_metrics(db: Session) -> AdminDashboardStats:
         total_gmv=round(gmv, 2),
         total_commission=round(commission, 2),
         net_seller_payout=round(net_payout, 2),
+        total_escrow_holding=round(escrow_holding, 2),
         active_sellers=active_sellers,
         active_shippers=active_shippers,
         total_orders=total_orders,
         total_packages=total_packages,
         safe_delivery_rate=safe_rate,
         dispute_count=dispute_count,
+        open_dispute_count=open_dispute_count,
         flagged_fraud_count=flagged_fraud_count,
         status_distribution=status_distribution
     )

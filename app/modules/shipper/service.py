@@ -1,4 +1,5 @@
 import datetime
+import hmac
 import json
 from sqlalchemy.orm import Session
 from fastapi import HTTPException
@@ -48,6 +49,16 @@ def process_shipper_pickup(db: Session, shipper: User, qr_token: str, notes: str
     order = db.query(Order).filter(Order.id == order_id).first()
     if not order:
         raise HTTPException(status_code=404, detail="Associated order not found")
+
+    if order.shop_id != shop_id or not hmac.compare_digest(package.qr_code_data, qr_token):
+        db.add(AuditLog(
+            event_type="TAMPER_DETECTED",
+            order_id=order_id,
+            user_id=shipper.id,
+            details="Shipper pickup FAILED! Token does not match the label issued for this order"
+        ))
+        db.commit()
+        raise HTTPException(status_code=400, detail="Anti-Tamper Security Alert: QR token does not match this order")
 
     # 4. Perform Handshake 1: Transition states
     old_status = order.status
@@ -106,6 +117,10 @@ def report_delivery_failed(db: Session, shipper: User, package_id: int, reason: 
     order = db.query(Order).filter(Order.id == package.order_id).first()
     if not order:
         raise HTTPException(status_code=404, detail="Không tìm thấy đơn hàng liên kết")
+
+    # A delivered, disputed or cancelled order must not be rewritten as a failed delivery.
+    if package.status != PackageStatus.PICKED_UP or order.status != OrderStatus.IN_TRANSIT:
+        raise HTTPException(status_code=400, detail="Chỉ báo giao thất bại cho kiện hàng đang giao")
 
     old_status = order.status
     package.status = PackageStatus.DELIVERY_FAILED

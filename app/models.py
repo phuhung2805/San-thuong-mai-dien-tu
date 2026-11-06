@@ -1,4 +1,5 @@
 import datetime
+from sqlalchemy import event
 from sqlalchemy import (
     Column, Integer, String, Float, Boolean, DateTime, ForeignKey, Text
 )
@@ -103,6 +104,7 @@ class Product(Base):
     name = Column(String(255), nullable=False, index=True)
     description = Column(Text, nullable=True)
     price = Column(Float, nullable=False)
+    original_price = Column(Float, nullable=True)  # Struck-through list price; None means no discount
     stock_quantity = Column(Integer, nullable=False, default=0)
     sold_count = Column(Integer, default=0) # Number of items sold
     category = Column(String(100), nullable=False, index=True)
@@ -292,3 +294,11 @@ class AuditLog(Base):
     user_id = Column(Integer, nullable=True)
     details = Column(Text, nullable=True)
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+
+def _reject_audit_change(mapper, connection, target):
+    raise ValueError("Audit log entries are append-only")
+
+
+event.listen(AuditLog, "before_update", _reject_audit_change)
+event.listen(AuditLog, "before_delete", _reject_audit_change)

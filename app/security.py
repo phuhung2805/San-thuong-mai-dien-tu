@@ -115,6 +115,9 @@ def verify_package_token(token_string: str, shop_secret: str) -> dict:
         # Constant-time comparison to prevent timing attacks
         if not hmac.compare_digest(expected_sig, signature):
             return {"valid": False, "data": payload, "error": "Invalid cryptographic signature (Tampered Token)"}
+
+        if time.time() - timestamp > settings.QR_TOKEN_MAX_AGE_DAYS * 86400:
+            return {"valid": False, "data": payload, "error": "QR token has expired"}
             
         return {"valid": True, "data": payload, "error": None}
     except Exception as e:

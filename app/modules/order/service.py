@@ -7,7 +7,8 @@ from app.models import (
     Product, Order, OrderItem, Shop, User, EscrowWallet, OrderStatus,
     EscrowStatus, AuditLog, PaymentMethod, OrderStatusHistory, Package, PackageStatus
 )
-from app.schemas import CheckoutRequest
+from app.config import settings
+from app.schemas import CheckoutRequest, ShippingQuoteRequest
 from app.modules.discovery.privacy import mask_phone_number, mask_street_address
 
 def calculate_haversine_distance(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
@@ -20,6 +21,31 @@ def calculate_haversine_distance(lat1: float, lon1: float, lat2: float, lon2: fl
     a = math.sin(dlat / 2)**2 + math.cos(math.radians(lat1)) * math.cos(math.radians(lat2)) * math.sin(dlon / 2)**2
     c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
     return round(R * c, 2)
+
+def calculate_shipping_fee(distance_km: float) -> float:
+    fee = settings.DEFAULT_SHIPPING_BASE_FEE + max(0.0, distance_km) * settings.SHIPPING_PER_KM
+    return round(min(fee, settings.MAX_SHIPPING_FEE), -2)  # Rounded to the nearest 100 VND
+
+def distance_to_shop(shop: Shop, buyer_latitude: float, buyer_longitude: float) -> float:
+    return calculate_haversine_distance(
+        shop.latitude or 21.0285, shop.longitude or 105.8542,
+        buyer_latitude or 21.0300, buyer_longitude or 105.8500
+    )
+
+def quote_shipping(db: Session, req: ShippingQuoteRequest) -> list:
+    """The fee per shop that checkout will charge for these products."""
+    shops = db.query(Shop).join(Product, Product.shop_id == Shop.id).filter(
+        Product.id.in_(req.product_ids)
+    ).distinct().all()
+    quotes = []
+    for shop in shops:
+        distance_km = distance_to_shop(shop, req.buyer_latitude, req.buyer_longitude)
+        quotes.append({
+            "shop_id": shop.id,
+            "distance_km": distance_km,
+            "shipping_fee": calculate_shipping_fee(distance_km)
+        })
+    return quotes
 
 def process_checkout(db: Session, buyer: User, req: CheckoutRequest):
     if not req.items:
@@ -54,12 +80,8 @@ def process_checkout(db: Session, buyer: User, req: CheckoutRequest):
         subtotal = sum(it["quantity"] * it["unit_price"] for it in shop_items)
 
         # Distance & Shipping Fee calculation
-        distance_km = calculate_haversine_distance(
-            shop.latitude or 21.0285, shop.longitude or 105.8542,
-            req.buyer_latitude or 21.0300, req.buyer_longitude or 105.8500
-        )
-        shipping_fee = 15000.0 + max(0.0, distance_km * 2000.0)
-        shipping_fee = round(shipping_fee, -2) # Round to nearest 100 VND
+        distance_km = distance_to_shop(shop, req.buyer_latitude, req.buyer_longitude)
+        shipping_fee = calculate_shipping_fee(distance_km)
         final_amount = subtotal + shipping_fee
 
         # Initial status based on payment method

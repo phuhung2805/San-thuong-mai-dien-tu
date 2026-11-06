@@ -6,6 +6,7 @@ from app.models import User, Order, Package, Shop, UserRole, OrderStatusHistory
 from app.schemas import QRVerificationRequest, OrderResponse
 from app.modules.auth.dependencies import require_role
 from app.modules.buyer.service import process_buyer_verification
+from app.modules.discovery.router import parse_images_list
 
 router = APIRouter(prefix="/api/buyer", tags=["Module 4: Buyer Safe Verification"])
 
@@ -41,6 +42,7 @@ def get_buyer_orders(
                     "id": it.id,
                     "product_id": it.product_id,
                     "product_name": it.product.name if it.product else f"Sản phẩm #{it.product_id}",
+                    "image": next(iter(parse_images_list(it.product.images)), None) if it.product else None,
                     "quantity": it.quantity,
                     "unit_price": it.unit_price
                 } for it in ord.items

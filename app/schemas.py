@@ -81,12 +81,15 @@ class ProductResponse(BaseModel):
     name: str
     description: Optional[str] = None
     price: float
+    original_price: Optional[float] = None
+    discount_percent: int = 0
     stock_quantity: int
     sold_count: int = 0
     category: str
     images: Optional[str] = None
     images_list: List[str] = []
     shop_name: Optional[str] = None
+    shop_location: Optional[str] = None
     distance_km: Optional[float] = None
     avg_rating: float = 0.0
     review_count: int = 0
@@ -107,6 +110,11 @@ class CheckoutRequest(BaseModel):
     buyer_latitude: Optional[float] = 21.0300
     buyer_longitude: Optional[float] = 105.8500
     payment_method: str = "WALLET_ESCROW"  # COD, WALLET_ESCROW, VNPAY_ESCROW, MOMO_ESCROW
+
+class ShippingQuoteRequest(BaseModel):
+    product_ids: List[int]
+    buyer_latitude: Optional[float] = 21.0300
+    buyer_longitude: Optional[float] = 105.8500
 
 class OrderItemResponse(BaseModel):
     id: int
@@ -285,12 +293,15 @@ class ProductDetailResponse(BaseModel):
     name: str
     description: Optional[str] = None
     price: float
+    original_price: Optional[float] = None
+    discount_percent: int = 0
     stock_quantity: int
     sold_count: int = 0
     category: str
     images: Optional[str] = None
     images_list: List[str] = []
     shop_info: Optional[ShopDetail] = None
+    shop_location: Optional[str] = None
     distance_km: Optional[float] = None
     average_rating: float = 0.0
     review_count: int = 0
@@ -317,11 +328,13 @@ class AdminDashboardStats(BaseModel):
     total_gmv: float
     total_commission: float
     net_seller_payout: float
+    total_escrow_holding: float = 0.0
     active_sellers: int
     active_shippers: int
     total_orders: int
     total_packages: int
     safe_delivery_rate: float
     dispute_count: int
+    open_dispute_count: int = 0
     flagged_fraud_count: int
     status_distribution: dict = {}

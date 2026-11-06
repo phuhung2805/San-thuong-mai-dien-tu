@@ -1,13 +1,15 @@
 import datetime
+import hmac
 import json
 import base64
 from sqlalchemy.orm import Session
 from fastapi import HTTPException
 from app.models import (
     Package, Order, Shop, User, PackageStatus, OrderStatus, AuditLog,
-    EscrowWallet, EscrowStatus, OrderStatusHistory, WalletTransaction, Product
+    EscrowWallet, EscrowStatus, OrderStatusHistory, Product
 )
 from app.security import verify_package_token
+from app.modules.escrow.service import credit_shop_payout
 
 def process_buyer_verification(db: Session, buyer: User, qr_token: str, notes: str = None):
     # 1. Parse token payload
@@ -53,6 +55,17 @@ def process_buyer_verification(db: Session, buyer: User, qr_token: str, notes: s
     if not package:
         raise HTTPException(status_code=404, detail="Package record missing")
 
+    # A valid signature is not enough: it must be the label issued for this exact order.
+    if order.shop_id != shop_id or not hmac.compare_digest(package.qr_code_data, qr_token):
+        db.add(AuditLog(
+            event_type="TAMPER_DETECTED",
+            order_id=order_id,
+            user_id=buyer.id,
+            details="Buyer verification FAILED! Token does not match the label issued for this order"
+        ))
+        db.commit()
+        raise HTTPException(status_code=400, detail="CẢNH BÁO AN TOÀN: Tem QR không phải tem đã cấp cho đơn hàng này!")
+
     if package.status == PackageStatus.DELIVERED and order.status == OrderStatus.DELIVERED_VERIFIED:
         return {
             "success": True,
@@ -81,8 +94,13 @@ def process_buyer_verification(db: Session, buyer: User, qr_token: str, notes: s
     # 4. Handshake 2: Verify Delivery Authenticity
     now = datetime.datetime.utcnow()
     old_status = order.status
-    package.status = PackageStatus.DELIVERED
-    package.verified_at = now
+    # Conditional update: of several simultaneous scans, only one can take the package.
+    claimed = db.query(Package).filter(
+        Package.id == package.id, Package.status == PackageStatus.PICKED_UP
+    ).update({Package.status: PackageStatus.DELIVERED, Package.verified_at: now}, synchronize_session=False)
+    if not claimed:
+        db.rollback()
+        raise HTTPException(status_code=409, detail="Kiện hàng vừa được xác thực bởi một yêu cầu khác")
     order.status = OrderStatus.DELIVERED_VERIFIED
 
     # Update item sold counts
@@ -97,30 +115,15 @@ def process_buyer_verification(db: Session, buyer: User, qr_token: str, notes: s
     payout_amount = 0.0
 
     if escrow and escrow.status == EscrowStatus.HELD:
-        # Calculate platform commission and net seller payout
-        commission_rate = shop.commission_rate or 0.05
-        commission_fee = round(escrow.amount * commission_rate, 2)
-        net_payout = round(escrow.amount - commission_fee, 2)
-        
-        escrow.commission_fee = commission_fee
-        escrow.net_payout = net_payout
-        escrow.status = EscrowStatus.RELEASED
-        
-        # Credit seller wallet
-        shop.wallet_balance += net_payout
-        escrow_released = True
-        payout_amount = net_payout
-
-        # Record WalletTransaction ledger for Shop (Module 6)
-        tx = WalletTransaction(
-            shop_id=shop.id,
-            order_id=order.id,
-            amount=net_payout,
-            transaction_type="PAYOUT_RELEASE",
-            balance_after=shop.wallet_balance,
-            description=f"Giải ngân tiền hàng Đơn #{order.id} sau khi Khách quét QR xác thực thành công (Tổng: {escrow.amount:,.0f}đ - 5% phí sàn: {commission_fee:,.0f}đ)"
+        escrow_released = credit_shop_payout(
+            db, escrow, shop,
+            f"Giải ngân tiền hàng Đơn #{order.id} sau khi Khách quét QR xác thực thành công"
         )
-        db.add(tx)
+
+    if escrow_released:
+        payout_amount = escrow.net_payout
+        commission_fee = escrow.commission_fee
+        net_payout = escrow.net_payout
 
         # Log escrow release
         audit_escrow = AuditLog(
@@ -172,7 +175,7 @@ def process_buyer_verification(db: Session, buyer: User, qr_token: str, notes: s
 
     return {
         "success": True,
-        "message": "XÁC THỰC THÀNH CÔNG! Kiện hàng chính hãng từ nhà bán, nguyên vẹn không bị tráo đổi. Tiền ký quỹ đã được giải ngân an toàn cho Shop.",
+        "message": "XÁC THỰC THÀNH CÔNG! Tem hợp lệ, đúng đơn hàng và đúng Shop đã gửi. Tiền đã được chuyển cho Shop. Nếu hàng bên trong có vấn đề, hãy gửi khiếu nại kèm video mở hộp.",
         "package_id": package.id,
         "order_id": order.id,
         "status": package.status,

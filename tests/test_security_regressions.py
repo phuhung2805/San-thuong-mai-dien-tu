@@ -279,3 +279,45 @@ def test_admin_endpoints_keep_wallet_consistent(auth):
     # Funds already refunded can no longer be released to the shop.
     assert client.post(f"/api/escrow/order/{order_id}/release", headers=auth["admin"]).status_code == 409
     assert wallet(auth) == pytest.approx(start)
+
+
+# ----------------- Order privacy and state -----------------
+
+def test_only_parties_to_an_order_can_read_it(auth, stranger):
+    order_id = new_order(auth)
+    for path in (f"/api/orders/{order_id}", f"/api/orders/{order_id}/history"):
+        assert client.get(path, headers=stranger).status_code == 403
+        assert client.get(path, headers=auth["other_shop"]).status_code == 403
+        assert client.get(path, headers=auth["shipper"]).status_code == 403  # Not assigned yet.
+        for party in ("buyer", "shop", "admin"):
+            assert client.get(path, headers=auth[party]).status_code == 200
+
+
+def test_delivered_order_cannot_be_reported_as_failed(auth):
+    order_id = delivered_order(auth)
+    package_id = client.get(f"/api/buyer/orders", headers=auth["buyer"]).json()
+    package_id = next(o for o in package_id if o["id"] == order_id)["package"]["id"]
+    res = client.post("/api/shipper/delivery-failed", json={"package_id": package_id, "reason": "x", "notes": "y"},
+                      headers=auth["shipper"])
+    assert res.status_code == 400
+
+
+def test_audit_log_is_append_only(auth):
+    from app.models import AuditLog
+    delivered_order(auth)
+    with SessionLocal() as db:
+        entry = db.query(AuditLog).first()
+        entry.details = "edited"
+        with pytest.raises(ValueError):
+            db.commit()
+        db.rollback()
+        db.delete(db.query(AuditLog).first())
+        with pytest.raises(ValueError):
+            db.commit()
+
+
+def test_admin_metrics_expose_every_figure_the_dashboard_shows(auth):
+    metrics = client.get("/api/admin/metrics", headers=auth["admin"]).json()
+    for key in ("total_gmv", "total_commission", "net_seller_payout", "total_escrow_holding",
+                "safe_delivery_rate", "open_dispute_count", "status_distribution"):
+        assert key in metrics, key

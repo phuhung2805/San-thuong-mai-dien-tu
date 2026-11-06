@@ -176,7 +176,8 @@ async function viewWaybill(orderId) {
     document.getElementById('wb-buyer-name').innerText = data.recipient.name;
     document.getElementById('wb-buyer-phone').innerText = data.recipient.masked_phone;
     document.getElementById('wb-buyer-addr').innerText = data.recipient.masked_address;
-    document.getElementById('wb-amount').innerText = formatCurrency(data.final_amount);
+    // Only cash-on-delivery orders have anything for the shipper to collect.
+    document.getElementById('wb-amount').innerText = formatCurrency(data.is_cod ? data.final_amount : 0);
     
     currentWaybillToken = data.anti_tamper_qr ? data.anti_tamper_qr.qr_token : null;
     if (data.anti_tamper_qr && data.anti_tamper_qr.qr_image_base64) {

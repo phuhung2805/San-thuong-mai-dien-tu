@@ -1,0 +1,25 @@
+{
+  "name": "AnTâm Tài Xế",
+  "short_name": "AnTâm Tài Xế",
+  "description": "Quét tem lấy hàng, xem đơn giao và chỉ đường cho tài xế",
+  "start_url": "/shipper",
+  "scope": "/shipper",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/static/icons/shipper-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/icons/shipper-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

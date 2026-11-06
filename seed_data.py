@@ -9,7 +9,7 @@ try:
 except Exception:
     pass
 
-from app.database import engine, SessionLocal, Base
+from app.database import engine, SessionLocal, Base, apply_demo_discounts
 from app.models import (
     User, Shop, Product, Order, OrderItem, Package, EscrowWallet,
     OrderStatus, PackageStatus, EscrowStatus, UserRole, PaymentMethod,
@@ -31,12 +31,10 @@ PHOTO_POOLS = {
         "https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=500&q=80",
         "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=500&q=80",
         "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=500&q=80",
-        "https://images.unsplash.com/photo-1609081219090-a6d8173087ec?auto=format&fit=crop&w=500&q=80",
         "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=500&q=80",
         "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=500&q=80"
     ],
     "Thời trang nam & nữ": [
-        "https://images.unsplash.com/photo-1625910513413-5bb1a4b86869?auto=format&fit=crop&w=500&q=80",
         "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=500&q=80",
         "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80",
         "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=500&q=80",
@@ -52,7 +50,6 @@ PHOTO_POOLS = {
     "Nhà cửa & Đời sống": [
         "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=500&q=80",
         "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=500&q=80",
-        "https://images.unsplash.com/photo-1580481077167-334360e227a8?auto=format&fit=crop&w=500&q=80",
         "https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?auto=format&fit=crop&w=500&q=80",
         "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=500&q=80",
         "https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=500&q=80",
@@ -68,9 +65,7 @@ PHOTO_POOLS = {
         "https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=500&q=80",
         "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=500&q=80",
         "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=500&q=80",
-        "https://images.unsplash.com/photo-1608248597359-33824f9f75a6?auto=format&fit=crop&w=500&q=80",
         "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=500&q=80",
-        "https://images.unsplash.com/photo-1512290900672-1f487e45e90d?auto=format&fit=crop&w=500&q=80",
         "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=500&q=80",
         "https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?auto=format&fit=crop&w=500&q=80"
     ],
@@ -80,7 +75,6 @@ PHOTO_POOLS = {
         "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=500&q=80",
         "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=500&q=80",
         "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=500&q=80",
-        "https://images.unsplash.com/photo-1532012164546-f432f2e37273?auto=format&fit=crop&w=500&q=80",
         "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=500&q=80",
         "https://images.unsplash.com/photo-1585776245991-cf89dd7fc73a?auto=format&fit=crop&w=500&q=80",
         "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=500&q=80",
@@ -550,7 +544,7 @@ def seed():
         stock_quantity=4,  # <= 5 to trigger Low Stock Alert!
         sold_count=95,
         category="Thời trang nam & nữ",
-        images='["https://images.unsplash.com/photo-1625910513413-5bb1a4b86869?auto=format&fit=crop&w=500&q=80"]',
+        images='["https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=500&q=80"]',
         rating=4.7
     )
 
@@ -772,6 +766,10 @@ def seed():
 
     db.commit()
     db.close()
+
+    with engine.begin() as connection:
+        apply_demo_discounts(connection)
+
     print("=================================================================")
     print(f" Seed Data Created Successfully with {len(catalog_models) + 5} Products!")
     print(" 5 Categories: Điện tử & Công nghệ, Thời trang nam & nữ, Nhà cửa & Đời sống, Mỹ phẩm & Chăm sóc cá nhân, Sách & Văn phòng phẩm")

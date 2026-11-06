@@ -5,21 +5,31 @@ import json
 
 def credit_shop_payout(db: Session, escrow: EscrowWallet, shop: Shop, description: str) -> bool:
     """
-    Pays a shop out of escrow, at most once per order. Does not commit.
-    Returns False if the payout had already happened.
+    Pays a shop out of escrow, at most once per order, even under concurrent requests.
+    Does not commit. Returns False if the payout had already happened.
     """
-    if escrow.status == EscrowStatus.RELEASED:
-        return False
-    if escrow.status == EscrowStatus.REFUNDED:
-        raise HTTPException(status_code=409, detail="Tiền ký quỹ đã hoàn cho người mua, không thể giải ngân cho Shop")
-
     commission = round(escrow.amount * (shop.commission_rate or 0.05), 2)
     payout = round(escrow.amount - commission, 2)
 
-    escrow.commission_fee = commission
-    escrow.net_payout = payout
-    escrow.status = EscrowStatus.RELEASED
-    shop.wallet_balance += payout
+    claimed = db.query(EscrowWallet).filter(
+        EscrowWallet.id == escrow.id,
+        EscrowWallet.status.notin_([EscrowStatus.RELEASED, EscrowStatus.REFUNDED])
+    ).update({
+        EscrowWallet.status: EscrowStatus.RELEASED,
+        EscrowWallet.commission_fee: commission,
+        EscrowWallet.net_payout: payout
+    }, synchronize_session=False)
+    db.refresh(escrow)
+
+    if not claimed:
+        if escrow.status == EscrowStatus.REFUNDED:
+            raise HTTPException(status_code=409, detail="Tiền ký quỹ đã hoàn cho người mua, không thể giải ngân cho Shop")
+        return False
+
+    db.query(Shop).filter(Shop.id == shop.id).update(
+        {Shop.wallet_balance: Shop.wallet_balance + payout}, synchronize_session=False
+    )
+    db.refresh(shop)
 
     db.add(WalletTransaction(
         shop_id=shop.id,
@@ -36,12 +46,21 @@ def mark_refunded(db: Session, escrow: EscrowWallet, shop: Shop, description: st
     Marks escrow refunded, taking back the payout if the shop was already paid.
     The balance may go negative: the shop then owes the platform. Does not commit.
     """
-    if escrow.status == EscrowStatus.REFUNDED:
-        return
+    was_released = db.query(EscrowWallet).filter(
+        EscrowWallet.id == escrow.id, EscrowWallet.status == EscrowStatus.RELEASED
+    ).update({EscrowWallet.status: EscrowStatus.REFUNDED}, synchronize_session=False)
 
-    if escrow.status == EscrowStatus.RELEASED and shop:
+    db.query(EscrowWallet).filter(
+        EscrowWallet.id == escrow.id, EscrowWallet.status != EscrowStatus.REFUNDED
+    ).update({EscrowWallet.status: EscrowStatus.REFUNDED}, synchronize_session=False)
+    db.refresh(escrow)
+
+    if was_released and shop:
         clawback = escrow.net_payout or 0.0
-        shop.wallet_balance -= clawback
+        db.query(Shop).filter(Shop.id == shop.id).update(
+            {Shop.wallet_balance: Shop.wallet_balance - clawback}, synchronize_session=False
+        )
+        db.refresh(shop)
         db.add(WalletTransaction(
             shop_id=shop.id,
             order_id=escrow.order_id,
@@ -50,8 +69,6 @@ def mark_refunded(db: Session, escrow: EscrowWallet, shop: Shop, description: st
             balance_after=shop.wallet_balance,
             description=description
         ))
-
-    escrow.status = EscrowStatus.REFUNDED
 
 def release_escrow_funds(db: Session, order_id: int, admin_user_id: int = None):
     """

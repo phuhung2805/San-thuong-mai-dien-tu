@@ -4,11 +4,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import HTMLResponse, FileResponse
 from app.config import settings
-from app.database import engine, Base
+from app.database import engine, Base, ensure_product_columns
 import app.models  # Ensure all models are registered
 
 # Create database tables
 Base.metadata.create_all(bind=engine)
+ensure_product_columns(engine)
 
 # Import module routers
 from app.modules.auth.router import router as auth_router
@@ -39,7 +40,7 @@ app = FastAPI(
 # CORS setup
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=settings.CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -135,6 +136,15 @@ async def serve_shipper_login():
     if os.path.exists(shipper_login_file):
         return FileResponse(shipper_login_file)
     return HTMLResponse("<h1>Đăng Nhập Tài Xế FastShip</h1>")
+
+@app.get("/shipper-sw.js", include_in_schema=False)
+async def serve_shipper_service_worker():
+    # Served from the root because a worker under /static could not control /shipper.
+    return FileResponse(
+        os.path.join(static_dir, "shipper-sw.js"),
+        media_type="application/javascript",
+        headers={"Service-Worker-Allowed": "/shipper"}
+    )
 
 @app.get("/shipper", response_class=HTMLResponse)
 async def serve_shipper_dashboard(request: Request):

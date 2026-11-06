@@ -2,12 +2,34 @@ from typing import List
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from app.database import get_db
-from app.models import User, Order, UserRole, OrderStatusHistory
-from app.schemas import CheckoutRequest, CancelOrderRequest, OrderStatusHistoryResponse
+from app.models import User, Order, Package, UserRole, OrderStatusHistory
+from app.schemas import CheckoutRequest, CancelOrderRequest, OrderStatusHistoryResponse, ShippingQuoteRequest
 from app.modules.auth.dependencies import require_role, get_current_user
-from app.modules.order.service import process_checkout, cancel_order_and_refund
+from app.modules.order.service import process_checkout, cancel_order_and_refund, quote_shipping
 
 router = APIRouter(prefix="/api/orders", tags=["Module 5: Cart & Multi-Vendor Split"])
+
+def get_order_for_user(db: Session, order_id: int, user: User) -> Order:
+    """The order, if this user is its buyer, its shop, its assigned shipper or an Admin."""
+    order = db.query(Order).filter(Order.id == order_id).first()
+    if not order:
+        raise HTTPException(status_code=404, detail="Order not found")
+
+    allowed = user.role == UserRole.ADMIN or order.buyer_id == user.id
+    if user.role == UserRole.SHOP:
+        allowed = any(shop.id == order.shop_id for shop in user.shops)
+    elif user.role == UserRole.SHIPPER:
+        allowed = db.query(Package).filter(
+            Package.order_id == order.id, Package.shipper_id == user.id
+        ).first() is not None
+    if not allowed:
+        raise HTTPException(status_code=403, detail="Bạn không có quyền xem đơn hàng này")
+    return order
+
+@router.post("/shipping-quote")
+def get_shipping_quote(req: ShippingQuoteRequest, db: Session = Depends(get_db)):
+    """Shipping fee per shop, so the cart shows the same amount checkout charges."""
+    return quote_shipping(db, req)
 
 @router.post("/checkout")
 def checkout_cart(
@@ -31,10 +53,8 @@ def get_order_details(
     current_user: User = Depends(require_role([UserRole.BUYER, UserRole.SHOP, UserRole.SHIPPER, UserRole.ADMIN])),
     db: Session = Depends(get_db)
 ):
-    order = db.query(Order).filter(Order.id == order_id).first()
-    if not order:
-        raise HTTPException(status_code=404, detail="Order not found")
-        
+    order = get_order_for_user(db, order_id, current_user)
+
     history = db.query(OrderStatusHistory).filter(OrderStatusHistory.order_id == order.id).order_by(OrderStatusHistory.created_at.asc()).all()
 
     return {
@@ -91,5 +111,6 @@ def get_order_history(
     """
     Module 5: Returns the complete state machine lifecycle audit trail for an order.
     """
+    get_order_for_user(db, order_id, current_user)
     history = db.query(OrderStatusHistory).filter(OrderStatusHistory.order_id == order_id).order_by(OrderStatusHistory.created_at.asc()).all()
     return history

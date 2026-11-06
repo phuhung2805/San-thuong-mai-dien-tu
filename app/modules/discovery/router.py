@@ -1,4 +1,5 @@
 import json
+import re
 from typing import List, Optional
 from fastapi import APIRouter, Depends, Query, HTTPException, Response
 from sqlalchemy.orm import Session, joinedload
@@ -22,6 +23,17 @@ def parse_images_list(raw_images: Optional[str]) -> List[str]:
         except Exception:
             pass
     return [url.strip() for url in raw.split(",") if url.strip()]
+
+def discount_percent(product: Product) -> int:
+    if not product.original_price or product.original_price <= product.price:
+        return 0
+    return round((1 - product.price / product.original_price) * 100)
+
+def shop_location(address: Optional[str]) -> Optional[str]:
+    """The province or city: the last part of the address, without its administrative prefix."""
+    if not address:
+        return None
+    return re.sub(r"^(Tỉnh|TP\.|Thành phố)\s*", "", address.split(",")[-1].strip())
 
 @router.get("/categories")
 def get_all_categories(db: Session = Depends(get_db)):
@@ -61,11 +73,13 @@ def search_and_discover_products(
     response: Response,
     q: Optional[str] = Query(None, description="Search keyword"),
     category: Optional[str] = Query(None, description="Category filter"),
+    shop_id: Optional[int] = Query(None, description="Only products from this shop"),
+    on_sale: bool = Query(False, description="Only discounted products that are in stock"),
     min_price: Optional[float] = Query(None, description="Min price"),
     max_price: Optional[float] = Query(None, description="Max price"),
     buyer_lat: Optional[float] = Query(None, description="Buyer latitude for geo-sorting"),
     buyer_lon: Optional[float] = Query(None, description="Buyer longitude for geo-sorting"),
-    sort_by: Optional[str] = Query("distance", description="distance, price_asc, price_desc, sold_desc, rating_desc"),
+    sort_by: Optional[str] = Query("distance", description="distance, price_asc, price_desc, sold_desc, rating_desc, discount_desc"),
     page: Optional[int] = Query(None, ge=1, description="Page number (1-based)"),
     limit: Optional[int] = Query(None, ge=1, le=500, description="Items per page"),
     db: Session = Depends(get_db)
@@ -87,6 +101,8 @@ def search_and_discover_products(
                 Product.category.ilike(f"%{category}%")
             )
         )
+    if shop_id is not None:
+        query = query.filter(Product.shop_id == shop_id)
     if min_price is not None:
         query = query.filter(Product.price >= min_price)
     if max_price is not None:
@@ -126,20 +142,28 @@ def search_and_discover_products(
             name=p.name,
             description=p.description,
             price=p.price,
+            original_price=p.original_price,
+            discount_percent=discount_percent(p),
             stock_quantity=p.stock_quantity,
             sold_count=p.sold_count or 0,
             category=p.category,
             images=p.images,
             images_list=images_list,
             shop_name=shop.shop_name if shop else None,
+            shop_location=shop_location(shop.address) if shop else None,
             distance_km=dist,
             avg_rating=avg_rating,
             review_count=review_count,
             low_stock_warning=(p.stock_quantity <= 5)
         ))
 
+    if on_sale:
+        results = [r for r in results if r.discount_percent > 0 and r.stock_quantity > 0]
+
     # Sort results
-    if sort_by == "distance" and buyer_lat is not None:
+    if sort_by == "discount_desc":
+        results.sort(key=lambda x: (x.discount_percent, x.sold_count), reverse=True)
+    elif sort_by == "distance" and buyer_lat is not None:
         results.sort(key=lambda x: (x.distance_km if x.distance_km is not None else 99999))
     elif sort_by == "price_asc":
         results.sort(key=lambda x: x.price)
@@ -221,6 +245,27 @@ def generate_privacy_waybill(
         }
     }
 
+@router.get("/shops/{shop_id}")
+def get_public_shop_profile(shop_id: int, db: Session = Depends(get_db)):
+    """Public shop page header. Must never include wallet balance or the HMAC secret."""
+    shop = db.query(Shop).filter(Shop.id == shop_id).first()
+    if not shop:
+        raise HTTPException(status_code=404, detail="Gian hàng không tồn tại")
+
+    product_count, total_sold = db.query(
+        func.count(Product.id), func.coalesce(func.sum(Product.sold_count), 0)
+    ).filter(Product.shop_id == shop_id).one()
+    avg_rating = db.query(func.avg(Product.rating)).filter(Product.shop_id == shop_id).scalar()
+
+    return {
+        "id": shop.id,
+        "shop_name": shop.shop_name,
+        "location": shop_location(shop.address),
+        "product_count": product_count,
+        "total_sold": int(total_sold),
+        "avg_rating": round(float(avg_rating), 1) if avg_rating else 0.0
+    }
+
 @router.get("/products/{product_id}", response_model=ProductDetailResponse)
 def get_product_detail(
     product_id: int,
@@ -275,8 +320,7 @@ def get_product_detail(
             address=shop.address,
             latitude=shop.latitude,
             longitude=shop.longitude,
-            commission_rate=shop.commission_rate,
-            wallet_balance=shop.wallet_balance
+            commission_rate=shop.commission_rate
         )
 
     images_list = parse_images_list(product.images)
@@ -289,6 +333,9 @@ def get_product_detail(
         name=product.name,
         description=product.description,
         price=product.price,
+        original_price=product.original_price,
+        discount_percent=discount_percent(product),
+        shop_location=shop_location(shop.address) if shop else None,
         stock_quantity=product.stock_quantity,
         sold_count=product.sold_count or 0,
         category=product.category,

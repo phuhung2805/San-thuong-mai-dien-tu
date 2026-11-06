@@ -75,6 +75,37 @@ function formatCurrency(val) {
   return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(val);
 }
 
+const PACKAGE_STATUS_TO_FILTER = {
+  CREATED: 'READY_PICKUP',
+  PICKED_UP: 'IN_TRANSIT',
+  DELIVERED: 'DELIVERED',
+  DELIVERY_FAILED: 'FAILED'
+};
+
+function toPackageView(p) {
+  return {
+    id: p.package_id,
+    order_id: p.order_id,
+    status: PACKAGE_STATUS_TO_FILTER[p.package_status] || p.package_status,
+    shop_name: p.shop_name,
+    shop_address: p.shop_address,
+    shipping_address: p.delivery_address,
+    masked_phone: p.masked_phone,
+    failed_reason: p.failed_reason,
+    cod_amount: p.payment_method === 'COD' ? p.final_amount : 0
+  };
+}
+
+function escapeText(value) {
+  const div = document.createElement('div');
+  div.textContent = value == null ? '' : String(value);
+  return div.innerHTML.replace(/"/g, '&quot;');
+}
+
+function directionsUrl(address) {
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address || '')}`;
+}
+
 async function loadShipperPackages() {
   try {
     const res = await fetch('/api/shipper/packages', {
@@ -87,7 +118,7 @@ async function loadShipperPackages() {
       }
       throw new Error("Không thể tải danh sách vận đơn");
     }
-    cachedPackages = await res.json();
+    cachedPackages = (await res.json()).map(toPackageView);
     renderShipperPackages();
   } catch (err) {
     showToast(err.message, 'error');
@@ -100,9 +131,9 @@ function filterShipperStatus(status) {
     const btn = document.getElementById(`shipper-filter-${s}`);
     if (btn) {
       if (s === status) {
-        btn.className = "px-3 py-1.5 rounded-xl font-bold bg-emerald-600 text-white shadow";
+        btn.className = "shrink-0 whitespace-nowrap px-3 py-1.5 rounded-xl font-bold bg-emerald-600 text-white shadow";
       } else {
-        btn.className = "px-3 py-1.5 rounded-xl font-semibold bg-white border text-slate-700 hover:bg-slate-100";
+        btn.className = "shrink-0 whitespace-nowrap px-3 py-1.5 rounded-xl font-semibold bg-white border text-slate-700 hover:bg-slate-100";
       }
     }
   });
@@ -138,30 +169,36 @@ function renderShipperPackages() {
       badge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800">❌ Giao Thất Bại</span>`;
     }
 
+    const destination = p.status === 'READY_PICKUP' ? p.shop_address : p.shipping_address;
     card.innerHTML = `
-      <div class="space-y-1">
-        <div class="flex items-center gap-2">
+      <div class="space-y-1 w-full">
+        <div class="flex items-center justify-between gap-2">
           <span class="font-extrabold text-slate-900 text-sm">Kiện #${p.id} (Đơn #${p.order_id})</span>
           ${badge}
         </div>
-        <div class="text-slate-600">Kho xuất: <b>${p.shop_address || 'Kho Shop'}</b></div>
-        <div class="text-slate-600">Địa chỉ giao: <b>${p.shipping_address || 'Địa chỉ khách'}</b> (SĐT: <b class="font-mono text-indigo-700">${p.buyer_phone || ''}</b>)</div>
-        <div class="text-slate-500 text-[11px]">Tiền thu COD: <b class="text-rose-600 font-bold">${formatCurrency(p.cod_amount || 0)}</b></div>
+        <div class="text-slate-600">Lấy tại: <b>${escapeText(p.shop_name)}</b> • ${escapeText(p.shop_address)}</div>
+        <div class="text-slate-600">Giao đến: <b>${escapeText(p.shipping_address)}</b> (SĐT: <b class="font-mono">${escapeText(p.masked_phone)}</b>)</div>
+        <div class="text-slate-500">${p.cod_amount ? `Thu hộ COD: <b class="text-rose-600">${formatCurrency(p.cod_amount)}</b>` : 'Đã thanh toán qua ký quỹ, không thu tiền'}</div>
+        ${p.failed_reason ? `<div class="text-rose-600 font-semibold">Lý do thất bại: ${escapeText(p.failed_reason)}</div>` : ''}
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="grid grid-cols-2 md:flex items-center gap-2 w-full md:w-auto shrink-0">
+        ${['READY_PICKUP', 'IN_TRANSIT'].includes(p.status) ? `
+          <a href="${directionsUrl(destination)}" target="_blank" rel="noopener" class="px-3.5 py-3 md:py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-xl flex items-center justify-center gap-1.5">
+            <i data-lucide="navigation" class="w-3.5 h-3.5"></i> Chỉ đường
+          </a>
+        ` : ''}
         ${p.status === 'READY_PICKUP' ? `
-          <button onclick="openShipperScannerModal()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow flex items-center gap-1.5 transition">
-            <i data-lucide="scan" class="w-3.5 h-3.5"></i> Quét Lấy Hàng (Handshake 1)
+          <button onclick="openShipperScannerModal()" class="px-3.5 py-3 md:py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl flex items-center justify-center gap-1.5">
+            <i data-lucide="scan" class="w-3.5 h-3.5"></i> Quét lấy hàng
           </button>
         ` : ''}
-
         ${p.status === 'IN_TRANSIT' ? `
-          <button onclick="openFailDeliveryModal(${p.id})" class="px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold rounded-xl border border-rose-200 transition">
-            Báo Thất Bại
+          <button onclick="openFailDeliveryModal(${p.id})" class="px-3.5 py-3 md:py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold rounded-xl border border-rose-200">
+            Báo thất bại
           </button>
-          <div class="p-2 bg-indigo-50 border border-indigo-200 rounded-xl text-[11px] text-indigo-800 font-semibold">
-            Chờ khách quét QR nhận hàng
+          <div class="col-span-2 p-2 bg-emerald-50 border border-emerald-200 rounded-xl text-[11px] text-emerald-800 font-semibold text-center">
+            Chờ khách quét tem nhận hàng
           </div>
         ` : ''}
       </div>
@@ -226,8 +263,13 @@ function startNewScannerInstance(cameraId) {
 
 function stopScanner() {
   if (html5QrScanner) {
-    html5QrScanner.stop().catch(() => {});
+    const scanner = html5QrScanner;
     html5QrScanner = null;
+    try {
+      scanner.stop().catch(() => {});
+    } catch (e) {
+      // stop() throws synchronously if the camera never started.
+    }
   }
   isTorchOn = false;
 }
@@ -337,4 +379,8 @@ async function submitFailDelivery() {
   } catch (err) {
     showToast(err.message, "error");
   }
+}
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/shipper-sw.js', { scope: '/shipper' }).catch(() => {});
 }

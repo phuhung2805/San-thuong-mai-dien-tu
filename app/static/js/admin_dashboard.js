@@ -50,6 +50,23 @@ function formatCurrency(val) {
   return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(val);
 }
 
+// Details are stored as JSON; show them as text rather than escaped JSON.
+function readableAuditDetails(details) {
+  if (!details) return '';
+  let text = details;
+  try {
+    const parsed = JSON.parse(details);
+    if (parsed && typeof parsed === 'object') {
+      text = Object.entries(parsed).filter(([, v]) => v !== null).map(([k, v]) => `${k}: ${v}`).join(' • ');
+    }
+  } catch (e) {
+    // Not JSON: show it as written.
+  }
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
 async function loadAdminData() {
   try {
     const res = await fetch('/api/admin/metrics', {
@@ -64,9 +81,9 @@ async function loadAdminData() {
     }
     const data = await res.json();
     document.getElementById('admin-gmv').innerText = formatCurrency(data.total_gmv);
-    document.getElementById('admin-commission').innerText = formatCurrency(data.total_commission_collected);
-    document.getElementById('admin-dispute-count').innerText = data.active_disputes_count;
-    document.getElementById('admin-safe-rate').innerText = `${data.safe_qr_delivery_rate}%`;
+    document.getElementById('admin-commission').innerText = formatCurrency(data.total_commission);
+    document.getElementById('admin-dispute-count').innerText = data.open_dispute_count;
+    document.getElementById('admin-safe-rate').innerText = `${data.safe_delivery_rate}%`;
 
     renderAdminCharts(data);
     await loadAdminDisputes();
@@ -91,8 +108,8 @@ function renderAdminCharts(data) {
           data: [
             data.total_gmv,
             data.total_escrow_holding,
-            data.total_released_to_shops,
-            data.total_commission_collected
+            data.net_seller_payout,
+            data.total_commission
           ],
           backgroundColor: [
             'rgba(15, 23, 42, 0.85)',
@@ -122,7 +139,7 @@ function renderAdminCharts(data) {
   const ctxStatus = document.getElementById('statusChart');
   if (ctxStatus) {
     if (statusChartInstance) statusChartInstance.destroy();
-    const brk = data.order_status_breakdown || {};
+    const brk = data.status_distribution || {};
     statusChartInstance = new Chart(ctxStatus, {
       type: 'doughnut',
       data: {
@@ -256,7 +273,7 @@ async function loadAdminAuditLogs() {
       row.innerHTML = `
         <div class="flex items-center gap-2">
           <span class="font-mono text-indigo-700 font-bold bg-indigo-50 px-1.5 py-0.2 rounded">${l.event_type}</span>
-          <span class="text-slate-600 truncate max-w-[400px]">${l.details || ''}</span>
+          <span class="text-slate-600 truncate max-w-[400px]">${readableAuditDetails(l.details)}</span>
         </div>
         <span class="text-slate-400 font-mono text-[10px] shrink-0">${new Date(l.created_at).toLocaleTimeString('vi-VN')}</span>
       `;

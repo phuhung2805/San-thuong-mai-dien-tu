@@ -158,7 +158,7 @@ def get_shop_orders(
             "masked_phone": ord.masked_phone,
             "payment_method": ord.payment_method,
             "created_at": ord.created_at.isoformat(),
-            "items": [{"id": it.id, "product_id": it.product_id, "quantity": it.quantity, "unit_price": it.unit_price} for it in ord.items],
+            "items": [{"id": it.id, "product_id": it.product_id, "product_name": it.product.name if it.product else None, "quantity": it.quantity, "unit_price": it.unit_price} for it in ord.items],
             "package": {
                 "id": pkg.id,
                 "status": pkg.status,

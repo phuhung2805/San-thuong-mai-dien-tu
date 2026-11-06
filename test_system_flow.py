@@ -239,11 +239,16 @@ def test_full_e2e_security_and_escrow_flow():
     print(f">>> Pre-pickup cancellation and automated refund verified for Order #{order_shop2_id}!")
 
     print("\n--- [Step 15: Module 3 - Shipper Delivery Failure Reporting] ---")
-    # Using package from Order #1 (which was PACKED, assign and fail)
-    res = client.post("/api/shipper/handshake-pickup", json={"qr_token": pack_res["qr_code_data"]}, headers=shipper_headers)
+    # A fresh order, because Order #1 was already delivered in Step 7
+    res = client.post("/api/orders/checkout", json=checkout_payload, headers=buyer_headers)
+    assert res.status_code == 200, res.text
+    fail_order_id = res.json()["orders"][0]["order_id"]
+    fail_pack = client.post(f"/api/shop/orders/{fail_order_id}/pack", headers=shop_headers).json()
+    res = client.post("/api/shipper/handshake-pickup", json={"qr_token": fail_pack["qr_code_data"]}, headers=shipper_headers)
+    assert res.status_code == 200, res.text
     # Report delivery failure
     res = client.post("/api/shipper/delivery-failed", json={
-        "package_id": pack_res["package_id"],
+        "package_id": fail_pack["package_id"],
         "reason": "Không liên lạc được với khách hàng sau 3 cuộc gọi",
         "notes": "Khách khóa máy, sẽ giao lại vào ngày mai"
     }, headers=shipper_headers)
