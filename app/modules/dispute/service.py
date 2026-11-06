@@ -4,9 +4,10 @@ from sqlalchemy.orm import Session
 from fastapi import HTTPException
 from app.models import (
     Dispute, Order, Package, EscrowWallet, User, OrderStatus,
-    EscrowStatus, DisputeStatus, AuditLog, OrderStatusHistory, WalletTransaction
+    EscrowStatus, DisputeStatus, AuditLog, OrderStatusHistory
 )
 from app.schemas import DisputeCreate, DisputeResolveRequest
+from app.modules.escrow.service import credit_shop_payout, mark_refunded
 
 def calculate_user_fraud_score(db: Session, user_id: int) -> int:
     """
@@ -45,6 +46,20 @@ def file_dispute(db: Session, reporter: User, req: DisputeCreate):
     order = db.query(Order).filter(Order.id == req.order_id).first()
     if not order:
         raise HTTPException(status_code=404, detail="Order not found")
+
+    # Filing freezes escrow, so only the buyer of this order may do it.
+    if order.buyer_id != reporter.id:
+        raise HTTPException(status_code=403, detail="Bạn không có quyền khiếu nại đơn hàng này")
+
+    if order.status == OrderStatus.CANCELLED:
+        raise HTTPException(status_code=400, detail="Đơn hàng đã hủy, không thể khiếu nại")
+
+    open_dispute = db.query(Dispute).filter(
+        Dispute.order_id == order.id,
+        Dispute.status.in_([DisputeStatus.OPEN, DisputeStatus.INVESTIGATING])
+    ).first()
+    if open_dispute:
+        raise HTTPException(status_code=409, detail="Đơn hàng này đã có khiếu nại đang được xử lý")
 
     package = db.query(Package).filter(Package.order_id == order.id).first()
 
@@ -108,15 +123,24 @@ def resolve_dispute(db: Session, dispute_id: int, admin_user: User, req: Dispute
     if not dispute:
         raise HTTPException(status_code=404, detail="Dispute not found")
 
+    # A verdict moves money, so it can only be given once.
+    if dispute.status not in [DisputeStatus.OPEN, DisputeStatus.INVESTIGATING]:
+        raise HTTPException(status_code=409, detail="Khiếu nại này đã được phân xử")
+
+    if req.action not in ["REFUND_BUYER", "RELEASE_TO_SHOP", "REJECT_DISPUTE", "FLAG_FRAUD"]:
+        raise HTTPException(status_code=400, detail=f"Hành động không hợp lệ: {req.action}")
+
     order = db.query(Order).filter(Order.id == dispute.order_id).first()
     escrow = db.query(EscrowWallet).filter(EscrowWallet.order_id == order.id).first() if order else None
+    shop = order.shop if order else None
+    clawback_note = f"Thu hồi tiền đã giải ngân Đơn #{dispute.order_id} theo phán quyết khiếu nại #{dispute.id}"
 
     dispute.status = req.status
     dispute.resolved_at = datetime.datetime.utcnow()
 
     if req.action == "REFUND_BUYER":
         if escrow:
-            escrow.status = EscrowStatus.REFUNDED
+            mark_refunded(db, escrow, shop, clawback_note)
         if order:
             old_status = order.status
             order.status = OrderStatus.CANCELLED
@@ -132,23 +156,11 @@ def resolve_dispute(db: Session, dispute_id: int, admin_user: User, req: Dispute
     elif req.action in ["RELEASE_TO_SHOP", "REJECT_DISPUTE"]:
         dispute.status = DisputeStatus.RESOLVED if req.action == "RELEASE_TO_SHOP" else DisputeStatus.REJECTED
         if escrow and order and order.shop:
-            commission = round(escrow.amount * (order.shop.commission_rate or 0.05), 2)
-            payout = round(escrow.amount - commission, 2)
-            escrow.status = EscrowStatus.RELEASED
-            escrow.commission_fee = commission
-            escrow.net_payout = payout
-            order.shop.wallet_balance += payout
-
-            # Ledger entry
-            tx = WalletTransaction(
-                shop_id=order.shop.id,
-                order_id=order.id,
-                amount=payout,
-                transaction_type="PAYOUT_RELEASE",
-                balance_after=order.shop.wallet_balance,
-                description=f"Giải ngân ký quỹ Đơn #{order.id} sau khi Admin giải quyết khiếu nại ({req.admin_notes or 'Bác bỏ khiếu nại'})"
+            # No second payout if the buyer's scan had already released the funds.
+            credit_shop_payout(
+                db, escrow, order.shop,
+                f"Giải ngân ký quỹ Đơn #{order.id} sau khi Admin giải quyết khiếu nại ({req.admin_notes or 'Bác bỏ khiếu nại'})"
             )
-            db.add(tx)
 
             old_status = order.status
             order.status = OrderStatus.COMPLETED
@@ -166,7 +178,7 @@ def resolve_dispute(db: Session, dispute_id: int, admin_user: User, req: Dispute
         if order and order.shop and order.shop.owner:
             order.shop.owner.fraud_score = min(100, order.shop.owner.fraud_score + 40)
         if escrow:
-            escrow.status = EscrowStatus.REFUNDED
+            mark_refunded(db, escrow, shop, clawback_note)
         if order:
             old_status = order.status
             order.status = OrderStatus.CANCELLED

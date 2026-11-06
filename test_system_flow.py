@@ -81,7 +81,7 @@ def test_full_e2e_security_and_escrow_flow():
     print(f">>> Dynamic QR generated with HMAC-SHA256 token! Order status: {pack_res['status']}")
 
     print("\n--- [Step 5: Module 7 - Privacy Masked Waybill Check] ---")
-    res = client.get(f"/api/discovery/waybill/{order_shop1_id}")
+    res = client.get(f"/api/discovery/waybill/{order_shop1_id}", headers=shop_headers)
     assert res.status_code == 200
     waybill = res.json()
     assert "****" in waybill["recipient"]["masked_phone"]
@@ -185,7 +185,12 @@ def test_full_e2e_security_and_escrow_flow():
     # Forgot password simulated flow
     res = client.post("/api/auth/forgot-password", json={"email": "buyer@customer.vn"})
     assert res.status_code == 200
-    reset_tok = res.json()["reset_token"]
+    assert "reset_token" not in res.json()
+    # The token reaches the user out of band, so read it from the database here
+    from app.database import SessionLocal
+    from app.models import User
+    with SessionLocal() as db:
+        reset_tok = db.query(User).filter(User.email == "buyer@customer.vn").first().reset_token
     assert reset_tok is not None
     # Reset password with token
     res = client.post("/api/auth/reset-password", json={

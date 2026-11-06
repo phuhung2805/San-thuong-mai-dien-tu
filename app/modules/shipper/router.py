@@ -51,8 +51,6 @@ def get_shipper_packages(
                 "failed_reason": pkg.failed_reason,
                 "final_amount": order.final_amount,
                 "payment_method": order.payment_method,
-                "qr_code_data": pkg.qr_code_data,
-                "qr_image_base64": pkg.qr_image_base64,
                 "created_at": pkg.created_at.isoformat(),
                 "verified_at": pkg.verified_at.isoformat() if pkg.verified_at else None
             })
@@ -84,8 +82,6 @@ def get_available_packages_for_pickup(
                 "masked_phone": order.masked_phone,
                 "final_amount": order.final_amount,
                 "payment_method": order.payment_method,
-                "qr_code_data": pkg.qr_code_data,
-                "qr_image_base64": pkg.qr_image_base64,
                 "created_at": pkg.created_at.isoformat()
             })
     return results
@@ -120,7 +116,6 @@ def get_shipper_active_deliveries(
                 "failed_reason": pkg.failed_reason,
                 "final_amount": order.final_amount,
                 "payment_method": order.payment_method,
-                "qr_code_data": pkg.qr_code_data,
                 "created_at": pkg.created_at.isoformat(),
                 "verified_at": pkg.verified_at.isoformat() if pkg.verified_at else None
             })

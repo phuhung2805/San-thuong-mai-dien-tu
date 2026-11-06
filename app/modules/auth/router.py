@@ -1,4 +1,5 @@
 import time
+import logging
 import secrets
 import datetime
 from collections import defaultdict
@@ -14,6 +15,14 @@ from app.security import hash_password, verify_password, create_access_token
 from app.modules.auth.dependencies import get_current_user, require_role
 
 router = APIRouter(prefix="/api/auth", tags=["Module 1: Identity & RBAC"])
+
+logger = logging.getLogger(__name__)
+
+# Same reply whether or not the email exists, and never containing the token.
+FORGOT_PASSWORD_RESPONSE = {
+    "success": True,
+    "message": "Nếu email tồn tại trong hệ thống, mã khôi phục mật khẩu đã được gửi."
+}
 
 # In-memory Rate Limiting tracker: email/IP -> list of failed attempt timestamps
 FAILED_LOGIN_ATTEMPTS = defaultdict(list)
@@ -48,6 +57,10 @@ def register_user(req: UserRegister, response: Response, db: Session = Depends(g
     
     if req.role not in UserRole.ALL:
         raise HTTPException(status_code=400, detail=f"Invalid role. Must be one of: {', '.join(UserRole.ALL)}")
+
+    # Admin accounts are provisioned out of band, never through public signup.
+    if req.role == UserRole.ADMIN:
+        raise HTTPException(status_code=403, detail="Không thể tự đăng ký tài khoản quản trị viên")
     
     new_user = User(
         email=req.email.lower(),
@@ -156,12 +169,7 @@ def forgot_password_request(
 ):
     user = db.query(User).filter(User.email == req.email.lower()).first()
     if not user:
-        # Avoid leaking user existence or return safe message
-        return {
-            "success": True,
-            "message": "Nếu email tồn tại trong hệ thống, mã khôi phục mật khẩu đã được tạo.",
-            "reset_token": None
-        }
+        return FORGOT_PASSWORD_RESPONSE
 
     token = secrets.token_urlsafe(32)
     user.reset_token = token
@@ -177,12 +185,10 @@ def forgot_password_request(
     db.add(audit)
     db.commit()
 
-    return {
-        "success": True,
-        "message": "Mã token khôi phục mật khẩu đã được tạo (hiệu lực trong 15 phút):",
-        "reset_token": token,
-        "email": user.email
-    }
+    # No mail service in this prototype: the server log stands in for the email.
+    logger.warning("[SIMULATED EMAIL] Password reset token for %s: %s", user.email, token)
+
+    return FORGOT_PASSWORD_RESPONSE
 
 @router.post("/reset-password")
 def reset_password_submit(

@@ -4,7 +4,8 @@ from fastapi import APIRouter, Depends, Query, HTTPException, Response
 from sqlalchemy.orm import Session, joinedload
 from sqlalchemy import or_, func
 from app.database import get_db
-from app.models import Product, Shop, Order, Package, Review
+from app.models import Product, Shop, Order, Package, Review, User, UserRole
+from app.modules.auth.dependencies import get_current_user
 from app.schemas import ProductResponse, ProductDetailResponse, ShopDetail, ReviewResponse
 from app.modules.order.service import calculate_haversine_distance
 from app.modules.discovery.privacy import mask_phone_number, mask_street_address
@@ -166,7 +167,11 @@ def search_and_discover_products(
     return results
 
 @router.get("/waybill/{order_id}")
-def generate_privacy_waybill(order_id: int, db: Session = Depends(get_db)):
+def generate_privacy_waybill(
+    order_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
     """
     Module 7: Standard A6 Shipping Label / Waybill with dynamic Anti-Tamper QR code
     and automatic masking on phone numbers and residential addresses.
@@ -176,6 +181,12 @@ def generate_privacy_waybill(order_id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail="Order not found")
 
     shop = db.query(Shop).filter(Shop.id == order.shop_id).first()
+
+    # The waybill carries the QR token, so only the shop that prints it (or Admin) may read it.
+    is_owner = current_user.role == UserRole.SHOP and shop is not None and shop.owner_id == current_user.id
+    if current_user.role != UserRole.ADMIN and not is_owner:
+        raise HTTPException(status_code=403, detail="Bạn không có quyền xem tem vận đơn này")
+
     package = db.query(Package).filter(Package.order_id == order.id).first()
 
     return {

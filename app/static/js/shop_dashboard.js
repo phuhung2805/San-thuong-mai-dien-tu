@@ -148,9 +148,24 @@ async function packShopOrder(orderId) {
   }
 }
 
+let currentWaybillToken = null;
+
+// For trying the flow without a camera: paste this into the shipper or buyer scanner.
+async function copyWaybillToken() {
+  if (!currentWaybillToken) return showToast("Đơn này chưa có mã QR", "error");
+  try {
+    await navigator.clipboard.writeText(currentWaybillToken);
+    showToast("Đã sao chép mã token trên tem", "success");
+  } catch (err) {
+    showToast("Không sao chép được mã token", "error");
+  }
+}
+
 async function viewWaybill(orderId) {
   try {
-    const res = await fetch(`/api/discovery/waybill/${orderId}`);
+    const res = await fetch(`/api/discovery/waybill/${orderId}`, {
+      headers: { 'Authorization': `Bearer ${SHOP_TOKEN}` }
+    });
     if (!res.ok) throw new Error("Không thể tải tem vận đơn");
     const data = await res.json();
 
@@ -163,6 +178,7 @@ async function viewWaybill(orderId) {
     document.getElementById('wb-buyer-addr').innerText = data.recipient.masked_address;
     document.getElementById('wb-amount').innerText = formatCurrency(data.final_amount);
     
+    currentWaybillToken = data.anti_tamper_qr ? data.anti_tamper_qr.qr_token : null;
     if (data.anti_tamper_qr && data.anti_tamper_qr.qr_image_base64) {
       document.getElementById('wb-qr-img').src = data.anti_tamper_qr.qr_image_base64;
       document.getElementById('wb-hash').innerText = `HMAC Hash: ${data.anti_tamper_qr.security_hash || 'SHA256'}`;

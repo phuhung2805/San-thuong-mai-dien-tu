@@ -71,6 +71,13 @@ def process_buyer_verification(db: Session, buyer: User, qr_token: str, notes: s
             detail=f"Kiện hàng chưa ở trạng thái đang giao (Trạng thái hiện tại: {package.status})"
         )
 
+    # A disputed or cancelled order is frozen: scanning must not move it back to delivered.
+    if order.status != OrderStatus.IN_TRANSIT:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Đơn hàng không ở trạng thái đang giao (Trạng thái hiện tại: {order.status})"
+        )
+
     # 4. Handshake 2: Verify Delivery Authenticity
     now = datetime.datetime.utcnow()
     old_status = order.status

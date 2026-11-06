@@ -49,8 +49,6 @@ def get_buyer_orders(
                 "id": pkg.id,
                 "status": pkg.status,
                 "failed_reason": pkg.failed_reason,
-                "qr_code_data": pkg.qr_code_data,
-                "qr_image_base64": pkg.qr_image_base64,
                 "created_at": pkg.created_at.isoformat(),
                 "verified_at": pkg.verified_at.isoformat() if pkg.verified_at else None
             } if pkg else None,

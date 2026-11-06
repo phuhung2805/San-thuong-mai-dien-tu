@@ -1160,7 +1160,7 @@ async function loadBuyerOrders() {
         <!-- Action Bar for Buyer -->
         <div class="pt-2 flex flex-wrap items-center justify-end gap-2 border-t">
           ${ord.status === 'IN_TRANSIT' ? `
-            <button onclick="triggerDirectVerification(${ord.id}, '${ord.package ? ord.package.qr_code_data : ''}')" 
+            <button onclick="openBuyerScannerModal()" 
                     class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow">
               <i data-lucide="qr-code" class="w-4 h-4"></i> Xác Thực Nhận Hàng & Giải Ngân Tiền Cho Shop
             </button>
@@ -1440,7 +1440,9 @@ async function packOrder(orderId) {
 
 async function viewWaybill(orderId) {
   try {
-    const res = await fetch(`/api/discovery/waybill/${orderId}`);
+    const res = await fetch(`/api/discovery/waybill/${orderId}`, {
+      headers: { 'Authorization': `Bearer ${STATE.token}` }
+    });
     if (!res.ok) throw new Error("Không thể tải thông tin vận đơn");
     const wb = await res.json();
 
@@ -1622,7 +1624,7 @@ async function filterShipperStatus(statusFilter) {
           <span class="font-bold text-slate-900">Tiền COD/Ký Quỹ: ${formatCurrency(pkg.final_amount)}</span>
           <div class="flex items-center gap-2">
             ${pkg.package_status === 'CREATED' ? `
-              <button onclick="triggerDirectShipperPickup('${pkg.qr_code_data}')" 
+              <button onclick="openShipperScannerModal()" 
                       class="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold flex items-center gap-1 shadow">
                 <i data-lucide="scan" class="w-3.5 h-3.5"></i> Quét Nhận Hàng (Handshake 1)
               </button>
@@ -2055,20 +2057,6 @@ async function onQRScanned(qrToken) {
   }
 }
 
-async function triggerDirectShipperPickup(qrToken) {
-  playSuccessBeep();
-  await submitShipperPickup(qrToken);
-}
-
-async function triggerDirectVerification(orderId, qrToken) {
-  if (qrToken) {
-    playSuccessBeep();
-    await submitBuyerVerification(qrToken);
-  } else {
-    openBuyerScannerModal();
-  }
-}
-
 async function submitShipperPickup(qrToken) {
   try {
     const res = await fetch('/api/shipper/handshake-pickup', {
@@ -2114,15 +2102,6 @@ async function submitBuyerVerification(qrToken) {
     loadBuyerOrders();
   } catch (err) {
     alert("❌ CẢNH BÁO AN TOÀN:\n\n" + err.message);
-  }
-}
-
-function fillSampleQRToken() {
-  if (STATE.cachedOrders.length > 0 && STATE.cachedOrders[0].package) {
-    document.getElementById('manual-qr-input').value = STATE.cachedOrders[0].package.qr_code_data;
-    showToast("Đã điền token từ đơn hàng test gần nhất", "success");
-  } else {
-    showToast("Chưa có đơn hàng mẫu nào", "info");
   }
 }
 

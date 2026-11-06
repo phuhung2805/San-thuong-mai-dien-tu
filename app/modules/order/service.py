@@ -165,6 +165,9 @@ def cancel_order_and_refund(db: Session, order_id: int, user: User, reason: str 
     if order.status == OrderStatus.CANCELLED:
         return {"success": True, "message": "Đơn hàng đã ở trạng thái hủy trước đó"}
 
+    if order.status == OrderStatus.DISPUTED:
+        raise HTTPException(status_code=400, detail="Đơn hàng đang khiếu nại, chờ Admin phân xử nên không thể hủy!")
+
     old_status = order.status
     order.status = OrderStatus.CANCELLED
 
