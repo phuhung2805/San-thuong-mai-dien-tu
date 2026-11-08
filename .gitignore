@@ -7,3 +7,14 @@ __pycache__/
 .secret_key
 .coverage
 ~$*
+
+# Ban nhap bao cao / anh chup / script tao bao cao (giu tren may, khong dua len repo)
+Bao_Cao_Do_An_TMDT.pptx
+Bao_Cao_Do_An_TMDT_Bao_Mat.docx
+Bao_Cao_Do_An_TMDT_Bao_Mat_backup.docx
+*_rendered.png
+/image[0-9].png
+create_academic_report.py
+update_academic_report.py
+create_presentation.py
+generate_report_assets.py
