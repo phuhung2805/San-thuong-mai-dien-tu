@@ -1,0 +1,3816 @@
+[
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/1",
+  "title": "Essence Mascara Lash Princess",
+  "brand": "Essence",
+  "category": "beauty",
+  "description": "The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this long-lasting and cruelty-free formula.",
+  "price_usd": 9.99,
+  "discount_percent": 10.48,
+  "rating": 2.56,
+  "stock": 99,
+  "tags": [
+   "beauty",
+   "mascara"
+  ],
+  "images": [
+   "/static/catalog/dj-1-essence-mascara-lash-princess-0.jpg",
+   "/static/catalog/dj-1-essence-mascara-lash-princess-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/2",
+  "title": "Eyeshadow Palette with Mirror",
+  "brand": "Glamour Beauty",
+  "category": "beauty",
+  "description": "The Eyeshadow Palette with Mirror offers a versatile range of eyeshadow shades for creating stunning eye looks. With a built-in mirror, it's convenient for on-the-go makeup application.",
+  "price_usd": 19.99,
+  "discount_percent": 18.19,
+  "rating": 2.86,
+  "stock": 34,
+  "tags": [
+   "beauty",
+   "eyeshadow"
+  ],
+  "images": [
+   "/static/catalog/dj-2-eyeshadow-palette-with-mirror-0.jpg",
+   "/static/catalog/dj-2-eyeshadow-palette-with-mirror-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/3",
+  "title": "Powder Canister",
+  "brand": "Velvet Touch",
+  "category": "beauty",
+  "description": "The Powder Canister is a finely milled setting powder designed to set makeup and control shine. With a lightweight and translucent formula, it provides a smooth and matte finish.",
+  "price_usd": 14.99,
+  "discount_percent": 9.84,
+  "rating": 4.64,
+  "stock": 89,
+  "tags": [
+   "beauty",
+   "face powder"
+  ],
+  "images": [
+   "/static/catalog/dj-3-powder-canister-0.jpg",
+   "/static/catalog/dj-3-powder-canister-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/4",
+  "title": "Red Lipstick",
+  "brand": "Chic Cosmetics",
+  "category": "beauty",
+  "description": "The Red Lipstick is a classic and bold choice for adding a pop of color to your lips. With a creamy and pigmented formula, it provides a vibrant and long-lasting finish.",
+  "price_usd": 12.99,
+  "discount_percent": 12.16,
+  "rating": 4.36,
+  "stock": 91,
+  "tags": [
+   "beauty",
+   "lipstick"
+  ],
+  "images": [
+   "/static/catalog/dj-4-red-lipstick-0.jpg",
+   "/static/catalog/dj-4-red-lipstick-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/5",
+  "title": "Red Nail Polish",
+  "brand": "Nail Couture",
+  "category": "beauty",
+  "description": "The Red Nail Polish offers a rich and glossy red hue for vibrant and polished nails. With a quick-drying formula, it provides a salon-quality finish at home.",
+  "price_usd": 8.99,
+  "discount_percent": 11.44,
+  "rating": 4.32,
+  "stock": 79,
+  "tags": [
+   "beauty",
+   "nail polish"
+  ],
+  "images": [
+   "/static/catalog/dj-5-red-nail-polish-0.jpg",
+   "/static/catalog/dj-5-red-nail-polish-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/6",
+  "title": "Calvin Klein CK One",
+  "brand": "Calvin Klein",
+  "category": "fragrances",
+  "description": "CK One by Calvin Klein is a classic unisex fragrance, known for its fresh and clean scent. It's a versatile fragrance suitable for everyday wear.",
+  "price_usd": 49.99,
+  "discount_percent": 1.89,
+  "rating": 4.37,
+  "stock": 29,
+  "tags": [
+   "fragrances",
+   "perfumes"
+  ],
+  "images": [
+   "/static/catalog/dj-6-calvin-klein-ck-one-0.jpg",
+   "/static/catalog/dj-6-calvin-klein-ck-one-1.jpg",
+   "/static/catalog/dj-6-calvin-klein-ck-one-2.jpg",
+   "/static/catalog/dj-6-calvin-klein-ck-one-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/7",
+  "title": "Chanel Coco Noir Eau De",
+  "brand": "Chanel",
+  "category": "fragrances",
+  "description": "Coco Noir by Chanel is an elegant and mysterious fragrance, featuring notes of grapefruit, rose, and sandalwood. Perfect for evening occasions.",
+  "price_usd": 129.99,
+  "discount_percent": 16.51,
+  "rating": 4.26,
+  "stock": 58,
+  "tags": [
+   "fragrances",
+   "perfumes"
+  ],
+  "images": [
+   "/static/catalog/dj-7-chanel-coco-noir-eau-de-0.jpg",
+   "/static/catalog/dj-7-chanel-coco-noir-eau-de-1.jpg",
+   "/static/catalog/dj-7-chanel-coco-noir-eau-de-2.jpg",
+   "/static/catalog/dj-7-chanel-coco-noir-eau-de-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/8",
+  "title": "Dior J'adore",
+  "brand": "Dior",
+  "category": "fragrances",
+  "description": "J'adore by Dior is a luxurious and floral fragrance, known for its blend of ylang-ylang, rose, and jasmine. It embodies femininity and sophistication.",
+  "price_usd": 89.99,
+  "discount_percent": 14.72,
+  "rating": 3.8,
+  "stock": 98,
+  "tags": [
+   "fragrances",
+   "perfumes"
+  ],
+  "images": [
+   "/static/catalog/dj-8-dior-j-adore-0.jpg",
+   "/static/catalog/dj-8-dior-j-adore-1.jpg",
+   "/static/catalog/dj-8-dior-j-adore-2.jpg",
+   "/static/catalog/dj-8-dior-j-adore-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/9",
+  "title": "Dolce Shine Eau de",
+  "brand": "Dolce & Gabbana",
+  "category": "fragrances",
+  "description": "Dolce Shine by Dolce & Gabbana is a vibrant and fruity fragrance, featuring notes of mango, jasmine, and blonde woods. It's a joyful and youthful scent.",
+  "price_usd": 69.99,
+  "discount_percent": 0.62,
+  "rating": 3.96,
+  "stock": 4,
+  "tags": [
+   "fragrances",
+   "perfumes"
+  ],
+  "images": [
+   "/static/catalog/dj-9-dolce-shine-eau-de-0.jpg",
+   "/static/catalog/dj-9-dolce-shine-eau-de-1.jpg",
+   "/static/catalog/dj-9-dolce-shine-eau-de-2.jpg",
+   "/static/catalog/dj-9-dolce-shine-eau-de-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/10",
+  "title": "Gucci Bloom Eau de",
+  "brand": "Gucci",
+  "category": "fragrances",
+  "description": "Gucci Bloom by Gucci is a floral and captivating fragrance, with notes of tuberose, jasmine, and Rangoon creeper. It's a modern and romantic scent.",
+  "price_usd": 79.99,
+  "discount_percent": 14.39,
+  "rating": 2.74,
+  "stock": 91,
+  "tags": [
+   "fragrances",
+   "perfumes"
+  ],
+  "images": [
+   "/static/catalog/dj-10-gucci-bloom-eau-de-0.jpg",
+   "/static/catalog/dj-10-gucci-bloom-eau-de-1.jpg",
+   "/static/catalog/dj-10-gucci-bloom-eau-de-2.jpg",
+   "/static/catalog/dj-10-gucci-bloom-eau-de-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/11",
+  "title": "Annibale Colombo Bed",
+  "brand": "Annibale Colombo",
+  "category": "furniture",
+  "description": "The Annibale Colombo Bed is a luxurious and elegant bed frame, crafted with high-quality materials for a comfortable and stylish bedroom.",
+  "price_usd": 1899.99,
+  "discount_percent": 8.57,
+  "rating": 4.77,
+  "stock": 88,
+  "tags": [
+   "furniture",
+   "beds"
+  ],
+  "images": [
+   "/static/catalog/dj-11-annibale-colombo-bed-0.jpg",
+   "/static/catalog/dj-11-annibale-colombo-bed-1.jpg",
+   "/static/catalog/dj-11-annibale-colombo-bed-2.jpg",
+   "/static/catalog/dj-11-annibale-colombo-bed-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/12",
+  "title": "Annibale Colombo Sofa",
+  "brand": "Annibale Colombo",
+  "category": "furniture",
+  "description": "The Annibale Colombo Sofa is a sophisticated and comfortable seating option, featuring exquisite design and premium upholstery for your living room.",
+  "price_usd": 2499.99,
+  "discount_percent": 14.4,
+  "rating": 3.92,
+  "stock": 60,
+  "tags": [
+   "furniture",
+   "sofas"
+  ],
+  "images": [
+   "/static/catalog/dj-12-annibale-colombo-sofa-0.jpg",
+   "/static/catalog/dj-12-annibale-colombo-sofa-1.jpg",
+   "/static/catalog/dj-12-annibale-colombo-sofa-2.jpg",
+   "/static/catalog/dj-12-annibale-colombo-sofa-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/13",
+  "title": "Bedside Table African Cherry",
+  "brand": "Furniture Co.",
+  "category": "furniture",
+  "description": "The Bedside Table in African Cherry is a stylish and functional addition to your bedroom, providing convenient storage space and a touch of elegance.",
+  "price_usd": 299.99,
+  "discount_percent": 19.09,
+  "rating": 2.87,
+  "stock": 64,
+  "tags": [
+   "furniture",
+   "bedside tables"
+  ],
+  "images": [
+   "/static/catalog/dj-13-bedside-table-african-cherry-0.jpg",
+   "/static/catalog/dj-13-bedside-table-african-cherry-1.jpg",
+   "/static/catalog/dj-13-bedside-table-african-cherry-2.jpg",
+   "/static/catalog/dj-13-bedside-table-african-cherry-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/14",
+  "title": "Knoll Saarinen Executive Conference Chair",
+  "brand": "Knoll",
+  "category": "furniture",
+  "description": "The Knoll Saarinen Executive Conference Chair is a modern and ergonomic chair, perfect for your office or conference room with its timeless design.",
+  "price_usd": 499.99,
+  "discount_percent": 2.01,
+  "rating": 4.88,
+  "stock": 26,
+  "tags": [
+   "furniture",
+   "office chairs"
+  ],
+  "images": [
+   "/static/catalog/dj-14-knoll-saarinen-executive-conference-chair-0.jpg",
+   "/static/catalog/dj-14-knoll-saarinen-executive-conference-chair-1.jpg",
+   "/static/catalog/dj-14-knoll-saarinen-executive-conference-chair-2.jpg",
+   "/static/catalog/dj-14-knoll-saarinen-executive-conference-chair-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/15",
+  "title": "Wooden Bathroom Sink With Mirror",
+  "brand": "Bath Trends",
+  "category": "furniture",
+  "description": "The Wooden Bathroom Sink with Mirror is a unique and stylish addition to your bathroom, featuring a wooden sink countertop and a matching mirror.",
+  "price_usd": 799.99,
+  "discount_percent": 8.8,
+  "rating": 3.59,
+  "stock": 7,
+  "tags": [
+   "furniture",
+   "bathroom"
+  ],
+  "images": [
+   "/static/catalog/dj-15-wooden-bathroom-sink-with-mirror-0.jpg",
+   "/static/catalog/dj-15-wooden-bathroom-sink-with-mirror-1.jpg",
+   "/static/catalog/dj-15-wooden-bathroom-sink-with-mirror-2.jpg",
+   "/static/catalog/dj-15-wooden-bathroom-sink-with-mirror-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/16",
+  "title": "Apple",
+  "brand": null,
+  "category": "groceries",
+  "description": "Fresh and crisp apples, perfect for snacking or incorporating into various recipes.",
+  "price_usd": 1.99,
+  "discount_percent": 12.62,
+  "rating": 4.19,
+  "stock": 8,
+  "tags": [
+   "fruits"
+  ],
+  "images": [
+   "/static/catalog/dj-16-apple-0.jpg",
+   "/static/catalog/dj-16-apple-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/17",
+  "title": "Beef Steak",
+  "brand": null,
+  "category": "groceries",
+  "description": "High-quality beef steak, great for grilling or cooking to your preferred level of doneness.",
+  "price_usd": 12.99,
+  "discount_percent": 9.61,
+  "rating": 4.47,
+  "stock": 86,
+  "tags": [
+   "meat"
+  ],
+  "images": [
+   "/static/catalog/dj-17-beef-steak-0.jpg",
+   "/static/catalog/dj-17-beef-steak-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/18",
+  "title": "Cat Food",
+  "brand": null,
+  "category": "groceries",
+  "description": "Nutritious cat food formulated to meet the dietary needs of your feline friend.",
+  "price_usd": 8.99,
+  "discount_percent": 9.58,
+  "rating": 3.13,
+  "stock": 46,
+  "tags": [
+   "pet supplies",
+   "cat food"
+  ],
+  "images": [
+   "/static/catalog/dj-18-cat-food-0.jpg",
+   "/static/catalog/dj-18-cat-food-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/19",
+  "title": "Chicken Meat",
+  "brand": null,
+  "category": "groceries",
+  "description": "Fresh and tender chicken meat, suitable for various culinary preparations.",
+  "price_usd": 9.99,
+  "discount_percent": 13.7,
+  "rating": 3.19,
+  "stock": 97,
+  "tags": [
+   "meat"
+  ],
+  "images": [
+   "/static/catalog/dj-19-chicken-meat-0.jpg",
+   "/static/catalog/dj-19-chicken-meat-1.jpg",
+   "/static/catalog/dj-19-chicken-meat-2.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/20",
+  "title": "Cooking Oil",
+  "brand": null,
+  "category": "groceries",
+  "description": "Versatile cooking oil suitable for frying, sautéing, and various culinary applications.",
+  "price_usd": 4.99,
+  "discount_percent": 9.33,
+  "rating": 4.8,
+  "stock": 10,
+  "tags": [
+   "cooking essentials"
+  ],
+  "images": [
+   "/static/catalog/dj-20-cooking-oil-0.jpg",
+   "/static/catalog/dj-20-cooking-oil-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/21",
+  "title": "Cucumber",
+  "brand": null,
+  "category": "groceries",
+  "description": "Crisp and hydrating cucumbers, ideal for salads, snacks, or as a refreshing side.",
+  "price_usd": 1.49,
+  "discount_percent": 0.16,
+  "rating": 4.07,
+  "stock": 84,
+  "tags": [
+   "vegetables"
+  ],
+  "images": [
+   "/static/catalog/dj-21-cucumber-0.jpg",
+   "/static/catalog/dj-21-cucumber-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/22",
+  "title": "Dog Food",
+  "brand": null,
+  "category": "groceries",
+  "description": "Specially formulated dog food designed to provide essential nutrients for your canine companion.",
+  "price_usd": 10.99,
+  "discount_percent": 10.27,
+  "rating": 4.55,
+  "stock": 71,
+  "tags": [
+   "pet supplies",
+   "dog food"
+  ],
+  "images": [
+   "/static/catalog/dj-22-dog-food-0.jpg",
+   "/static/catalog/dj-22-dog-food-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/23",
+  "title": "Eggs",
+  "brand": null,
+  "category": "groceries",
+  "description": "Fresh eggs, a versatile ingredient for baking, cooking, or breakfast.",
+  "price_usd": 2.99,
+  "discount_percent": 11.05,
+  "rating": 2.53,
+  "stock": 9,
+  "tags": [
+   "dairy"
+  ],
+  "images": [
+   "/static/catalog/dj-23-eggs-0.jpg",
+   "/static/catalog/dj-23-eggs-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/24",
+  "title": "Fish Steak",
+  "brand": null,
+  "category": "groceries",
+  "description": "Quality fish steak, suitable for grilling, baking, or pan-searing.",
+  "price_usd": 14.99,
+  "discount_percent": 4.23,
+  "rating": 3.78,
+  "stock": 74,
+  "tags": [
+   "seafood"
+  ],
+  "images": [
+   "/static/catalog/dj-24-fish-steak-0.jpg",
+   "/static/catalog/dj-24-fish-steak-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/25",
+  "title": "Green Bell Pepper",
+  "brand": null,
+  "category": "groceries",
+  "description": "Fresh and vibrant green bell pepper, perfect for adding color and flavor to your dishes.",
+  "price_usd": 1.29,
+  "discount_percent": 0.16,
+  "rating": 3.25,
+  "stock": 33,
+  "tags": [
+   "vegetables"
+  ],
+  "images": [
+   "/static/catalog/dj-25-green-bell-pepper-0.jpg",
+   "/static/catalog/dj-25-green-bell-pepper-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/26",
+  "title": "Green Chili Pepper",
+  "brand": null,
+  "category": "groceries",
+  "description": "Spicy green chili pepper, ideal for adding heat to your favorite recipes.",
+  "price_usd": 0.99,
+  "discount_percent": 1,
+  "rating": 3.66,
+  "stock": 3,
+  "tags": [
+   "vegetables"
+  ],
+  "images": [
+   "/static/catalog/dj-26-green-chili-pepper-0.jpg",
+   "/static/catalog/dj-26-green-chili-pepper-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/27",
+  "title": "Honey Jar",
+  "brand": null,
+  "category": "groceries",
+  "description": "Pure and natural honey in a convenient jar, perfect for sweetening beverages or drizzling over food.",
+  "price_usd": 6.99,
+  "discount_percent": 14.4,
+  "rating": 3.97,
+  "stock": 34,
+  "tags": [
+   "condiments"
+  ],
+  "images": [
+   "/static/catalog/dj-27-honey-jar-0.jpg",
+   "/static/catalog/dj-27-honey-jar-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/28",
+  "title": "Ice Cream",
+  "brand": null,
+  "category": "groceries",
+  "description": "Creamy and delicious ice cream, available in various flavors for a delightful treat.",
+  "price_usd": 5.49,
+  "discount_percent": 8.69,
+  "rating": 3.39,
+  "stock": 27,
+  "tags": [
+   "desserts"
+  ],
+  "images": [
+   "/static/catalog/dj-28-ice-cream-0.jpg",
+   "/static/catalog/dj-28-ice-cream-1.jpg",
+   "/static/catalog/dj-28-ice-cream-2.jpg",
+   "/static/catalog/dj-28-ice-cream-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/29",
+  "title": "Juice",
+  "brand": null,
+  "category": "groceries",
+  "description": "Refreshing fruit juice, packed with vitamins and great for staying hydrated.",
+  "price_usd": 3.99,
+  "discount_percent": 12.06,
+  "rating": 3.94,
+  "stock": 50,
+  "tags": [
+   "beverages"
+  ],
+  "images": [
+   "/static/catalog/dj-29-juice-0.jpg",
+   "/static/catalog/dj-29-juice-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/30",
+  "title": "Kiwi",
+  "brand": null,
+  "category": "groceries",
+  "description": "Nutrient-rich kiwi, perfect for snacking or adding a tropical twist to your dishes.",
+  "price_usd": 2.49,
+  "discount_percent": 15.22,
+  "rating": 4.93,
+  "stock": 99,
+  "tags": [
+   "fruits"
+  ],
+  "images": [
+   "/static/catalog/dj-30-kiwi-0.jpg",
+   "/static/catalog/dj-30-kiwi-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/31",
+  "title": "Lemon",
+  "brand": null,
+  "category": "groceries",
+  "description": "Zesty and tangy lemons, versatile for cooking, baking, or making refreshing beverages.",
+  "price_usd": 0.79,
+  "discount_percent": 9.7,
+  "rating": 3.53,
+  "stock": 31,
+  "tags": [
+   "fruits"
+  ],
+  "images": [
+   "/static/catalog/dj-31-lemon-0.jpg",
+   "/static/catalog/dj-31-lemon-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/32",
+  "title": "Milk",
+  "brand": null,
+  "category": "groceries",
+  "description": "Fresh and nutritious milk, a staple for various recipes and daily consumption.",
+  "price_usd": 3.49,
+  "discount_percent": 13.74,
+  "rating": 2.61,
+  "stock": 27,
+  "tags": [
+   "dairy"
+  ],
+  "images": [
+   "/static/catalog/dj-32-milk-0.jpg",
+   "/static/catalog/dj-32-milk-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/33",
+  "title": "Mulberry",
+  "brand": null,
+  "category": "groceries",
+  "description": "Sweet and juicy mulberries, perfect for snacking or adding to desserts and cereals.",
+  "price_usd": 4.99,
+  "discount_percent": 12.87,
+  "rating": 4.95,
+  "stock": 99,
+  "tags": [
+   "fruits"
+  ],
+  "images": [
+   "/static/catalog/dj-33-mulberry-0.jpg",
+   "/static/catalog/dj-33-mulberry-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/34",
+  "title": "Nescafe Coffee",
+  "brand": null,
+  "category": "groceries",
+  "description": "Quality coffee from Nescafe, available in various blends for a rich and satisfying cup.",
+  "price_usd": 7.99,
+  "discount_percent": 1.59,
+  "rating": 4.82,
+  "stock": 57,
+  "tags": [
+   "beverages",
+   "coffee"
+  ],
+  "images": [
+   "/static/catalog/dj-34-nescafe-coffee-0.jpg",
+   "/static/catalog/dj-34-nescafe-coffee-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/35",
+  "title": "Potatoes",
+  "brand": null,
+  "category": "groceries",
+  "description": "Versatile and starchy potatoes, great for roasting, mashing, or as a side dish.",
+  "price_usd": 2.29,
+  "discount_percent": 5.38,
+  "rating": 4.81,
+  "stock": 13,
+  "tags": [
+   "vegetables"
+  ],
+  "images": [
+   "/static/catalog/dj-35-potatoes-0.jpg",
+   "/static/catalog/dj-35-potatoes-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/36",
+  "title": "Protein Powder",
+  "brand": null,
+  "category": "groceries",
+  "description": "Nutrient-packed protein powder, ideal for supplementing your diet with essential proteins.",
+  "price_usd": 19.99,
+  "discount_percent": 7.59,
+  "rating": 4.18,
+  "stock": 80,
+  "tags": [
+   "health supplements"
+  ],
+  "images": [
+   "/static/catalog/dj-36-protein-powder-0.jpg",
+   "/static/catalog/dj-36-protein-powder-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/37",
+  "title": "Red Onions",
+  "brand": null,
+  "category": "groceries",
+  "description": "Flavorful and aromatic red onions, perfect for adding depth to your savory dishes.",
+  "price_usd": 1.99,
+  "discount_percent": 9.9,
+  "rating": 4.2,
+  "stock": 82,
+  "tags": [
+   "vegetables"
+  ],
+  "images": [
+   "/static/catalog/dj-37-red-onions-0.jpg",
+   "/static/catalog/dj-37-red-onions-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/38",
+  "title": "Rice",
+  "brand": null,
+  "category": "groceries",
+  "description": "High-quality rice, a staple for various cuisines and a versatile base for many dishes.",
+  "price_usd": 5.99,
+  "discount_percent": 9.29,
+  "rating": 3.18,
+  "stock": 59,
+  "tags": [
+   "grains"
+  ],
+  "images": [
+   "/static/catalog/dj-38-rice-0.jpg",
+   "/static/catalog/dj-38-rice-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/39",
+  "title": "Soft Drinks",
+  "brand": null,
+  "category": "groceries",
+  "description": "Assorted soft drinks in various flavors, perfect for refreshing beverages.",
+  "price_usd": 1.99,
+  "discount_percent": 17.48,
+  "rating": 4.75,
+  "stock": 53,
+  "tags": [
+   "beverages"
+  ],
+  "images": [
+   "/static/catalog/dj-39-soft-drinks-0.jpg",
+   "/static/catalog/dj-39-soft-drinks-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/40",
+  "title": "Strawberry",
+  "brand": null,
+  "category": "groceries",
+  "description": "Sweet and succulent strawberries, great for snacking, desserts, or blending into smoothies.",
+  "price_usd": 3.99,
+  "discount_percent": 1.12,
+  "rating": 3.08,
+  "stock": 46,
+  "tags": [
+   "fruits"
+  ],
+  "images": [
+   "/static/catalog/dj-40-strawberry-0.jpg",
+   "/static/catalog/dj-40-strawberry-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/41",
+  "title": "Tissue Paper Box",
+  "brand": null,
+  "category": "groceries",
+  "description": "Convenient tissue paper box for everyday use, providing soft and absorbent tissues.",
+  "price_usd": 2.49,
+  "discount_percent": 13.28,
+  "rating": 2.69,
+  "stock": 86,
+  "tags": [
+   "household essentials"
+  ],
+  "images": [
+   "/static/catalog/dj-41-tissue-paper-box-0.jpg",
+   "/static/catalog/dj-41-tissue-paper-box-1.jpg",
+   "/static/catalog/dj-41-tissue-paper-box-2.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/42",
+  "title": "Water",
+  "brand": null,
+  "category": "groceries",
+  "description": "Pure and refreshing bottled water, essential for staying hydrated throughout the day.",
+  "price_usd": 0.99,
+  "discount_percent": 14.92,
+  "rating": 4.96,
+  "stock": 53,
+  "tags": [
+   "beverages"
+  ],
+  "images": [
+   "/static/catalog/dj-42-water-0.jpg",
+   "/static/catalog/dj-42-water-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/43",
+  "title": "Decoration Swing",
+  "brand": null,
+  "category": "home-decoration",
+  "description": "The Decoration Swing is a charming addition to your home decor. Crafted with intricate details, it adds a touch of elegance and whimsy to any room.",
+  "price_usd": 59.99,
+  "discount_percent": 10.41,
+  "rating": 3.16,
+  "stock": 47,
+  "tags": [
+   "home decor",
+   "swing"
+  ],
+  "images": [
+   "/static/catalog/dj-43-decoration-swing-0.jpg",
+   "/static/catalog/dj-43-decoration-swing-1.jpg",
+   "/static/catalog/dj-43-decoration-swing-2.jpg",
+   "/static/catalog/dj-43-decoration-swing-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/44",
+  "title": "Family Tree Photo Frame",
+  "brand": null,
+  "category": "home-decoration",
+  "description": "The Family Tree Photo Frame is a sentimental and stylish way to display your cherished family memories. With multiple photo slots, it tells the story of your loved ones.",
+  "price_usd": 29.99,
+  "discount_percent": 14.87,
+  "rating": 4.53,
+  "stock": 77,
+  "tags": [
+   "home decor",
+   "photo frame"
+  ],
+  "images": [
+   "/static/catalog/dj-44-family-tree-photo-frame-0.jpg",
+   "/static/catalog/dj-44-family-tree-photo-frame-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/45",
+  "title": "House Showpiece Plant",
+  "brand": null,
+  "category": "home-decoration",
+  "description": "The House Showpiece Plant is an artificial plant that brings a touch of nature to your home without the need for maintenance. It adds greenery and style to any space.",
+  "price_usd": 39.99,
+  "discount_percent": 7.46,
+  "rating": 4.67,
+  "stock": 28,
+  "tags": [
+   "home decor",
+   "artificial plants"
+  ],
+  "images": [
+   "/static/catalog/dj-45-house-showpiece-plant-0.jpg",
+   "/static/catalog/dj-45-house-showpiece-plant-1.jpg",
+   "/static/catalog/dj-45-house-showpiece-plant-2.jpg",
+   "/static/catalog/dj-45-house-showpiece-plant-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/46",
+  "title": "Plant Pot",
+  "brand": null,
+  "category": "home-decoration",
+  "description": "The Plant Pot is a stylish container for your favorite plants. With a sleek design, it complements your indoor or outdoor garden, adding a modern touch to your plant display.",
+  "price_usd": 14.99,
+  "discount_percent": 6.84,
+  "rating": 3.01,
+  "stock": 59,
+  "tags": [
+   "home decor",
+   "plant accessories"
+  ],
+  "images": [
+   "/static/catalog/dj-46-plant-pot-0.jpg",
+   "/static/catalog/dj-46-plant-pot-1.jpg",
+   "/static/catalog/dj-46-plant-pot-2.jpg",
+   "/static/catalog/dj-46-plant-pot-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/47",
+  "title": "Table Lamp",
+  "brand": null,
+  "category": "home-decoration",
+  "description": "The Table Lamp is a functional and decorative lighting solution for your living space. With a modern design, it provides both ambient and task lighting, enhancing the atmosphere.",
+  "price_usd": 49.99,
+  "discount_percent": 7.09,
+  "rating": 3.55,
+  "stock": 9,
+  "tags": [
+   "home decor",
+   "lighting"
+  ],
+  "images": [
+   "/static/catalog/dj-47-table-lamp-0.jpg",
+   "/static/catalog/dj-47-table-lamp-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/48",
+  "title": "Bamboo Spatula",
+  "brand": null,
+  "category": "kitchen-accessories",
+  "description": "The Bamboo Spatula is a versatile kitchen tool made from eco-friendly bamboo. Ideal for flipping, stirring, and serving various dishes.",
+  "price_usd": 7.99,
+  "discount_percent": 2.84,
+  "rating": 3.27,
+  "stock": 37,
+  "tags": [
+   "kitchen tools",
+   "utensils"
+  ],
+  "images": [
+   "/static/catalog/dj-48-bamboo-spatula-0.jpg",
+   "/static/catalog/dj-48-bamboo-spatula-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/49",
+  "title": "Black Aluminium Cup",
+  "brand": null,
+  "category": "kitchen-accessories",
+  "description": "The Black Aluminium Cup is a stylish and durable cup suitable for both hot and cold beverages. Its sleek black design adds a modern touch to your drinkware collection.",
+  "price_usd": 5.99,
+  "discount_percent": 15.65,
+  "rating": 4.46,
+  "stock": 75,
+  "tags": [
+   "drinkware",
+   "cups"
+  ],
+  "images": [
+   "/static/catalog/dj-49-black-aluminium-cup-0.jpg",
+   "/static/catalog/dj-49-black-aluminium-cup-1.jpg",
+   "/static/catalog/dj-49-black-aluminium-cup-2.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/50",
+  "title": "Black Whisk",
+  "brand": null,
+  "category": "kitchen-accessories",
+  "description": "The Black Whisk is a kitchen essential for whisking and beating ingredients. Its ergonomic handle and sleek design make it a practical and stylish tool.",
+  "price_usd": 9.99,
+  "discount_percent": 10.24,
+  "rating": 3.9,
+  "stock": 73,
+  "tags": [
+   "kitchen tools",
+   "utensils"
+  ],
+  "images": [
+   "/static/catalog/dj-50-black-whisk-0.jpg",
+   "/static/catalog/dj-50-black-whisk-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/51",
+  "title": "Boxed Blender",
+  "brand": null,
+  "category": "kitchen-accessories",
+  "description": "The Boxed Blender is a powerful and compact blender perfect for smoothies, shakes, and more. Its convenient design and multiple functions make it a versatile kitchen appliance.",
+  "price_usd": 39.99,
+  "discount_percent": 7.26,
+  "rating": 4.56,
+  "stock": 9,
+  "tags": [
+   "kitchen appliances",
+   "blenders"
+  ],
+  "images": [
+   "/static/catalog/dj-51-boxed-blender-0.jpg",
+   "/static/catalog/dj-51-boxed-blender-1.jpg",
+   "/static/catalog/dj-51-boxed-blender-2.jpg",
+   "/static/catalog/dj-51-boxed-blender-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/52",
+  "title": "Carbon Steel Wok",
+  "brand": null,
+  "category": "kitchen-accessories",
+  "description": "The Carbon Steel Wok is a versatile cooking pan suitable for stir-frying, sautéing, and deep frying. Its sturdy construction ensures even heat distribution for delicious meals.",
+  "price_usd": 29.99,
+  "discount_percent": 6.53,
+  "rating": 4.05,
+  "stock": 40,
+  "tags": [
+   "cookware",
+   "woks"
+  ],
+  "images": [
+   "/static/catalog/dj-52-carbon-steel-wok-0.jpg",
+   "/static/catalog/dj-52-carbon-steel-wok-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/53",
+  "title": "Chopping Board",
+  "brand": null,
+  "category": "kitchen-accessories",
+  "description": "The Chopping Board is an essential kitchen accessory for food preparation. Made from durable material, it provides a safe and hygienic surface for cutting and chopping.",
+  "price_usd": 12.99,
+  "discount_percent": 8.03,
+  "rating": 3.7,
+  "stock": 14,
+  "tags": [
+   "kitchen tools",
+   "cutting boards"
+  ],
+  "images": [
+   "/static/catalog/dj-53-chopping-board-0.jpg",
+   "/static/catalog/dj-53-chopping-board-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/54",
+  "title": "Citrus Squeezer Yellow",
+  "brand": null,
+  "category": "kitchen-accessories",
+  "description": "The Citrus Squeezer in Yellow is a handy tool for extracting juice from citrus fruits. Its vibrant color adds a cheerful touch to your kitchen gadgets.",
+  "price_usd": 8.99,
+  "discount_percent": 12.1,
+  "rating": 4.63,
+  "stock": 22,
+  "tags": [
+   "kitchen tools",
+   "juicers"
+  ],
+  "images": [
+   "/static/catalog/dj-54-citrus-squeezer-yellow-0.jpg",
+   "/static/catalog/dj-54-citrus-squeezer-yellow-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/55",
+  "title": "Egg Slicer",
+  "brand": null,
+  "category": "kitchen-accessories",
+  "description": "The Egg Slicer is a convenient tool for slicing boiled eggs evenly. It's perfect for salads, sandwiches, and other dishes where sliced eggs are desired.",
+  "price_usd": 6.99,
+  "discount_percent": 14.76,
+  "rating": 3.09,
+  "stock": 40,
+  "tags": [
+   "kitchen tools",
+   "slicers"
+  ],
+  "images": [
+   "/static/catalog/dj-55-egg-slicer-0.jpg",
+   "/static/catalog/dj-55-egg-slicer-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/56",
+  "title": "Electric Stove",
+  "brand": null,
+  "category": "kitchen-accessories",
+  "description": "The Electric Stove provides a portable and efficient cooking solution. Ideal for small kitchens or as an additional cooking surface for various culinary needs.",
+  "price_usd": 49.99,
+  "discount_percent": 14.04,
+  "rating": 4.11,
+  "stock": 21,
+  "tags": [
+   "kitchen appliances",
+   "cooktops"
+  ],
+  "images": [
+   "/static/catalog/dj-56-electric-stove-0.jpg",
+   "/static/catalog/dj-56-electric-stove-1.jpg",
+   "/static/catalog/dj-56-electric-stove-2.jpg",
+   "/static/catalog/dj-56-electric-stove-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/57",
+  "title": "Fine Mesh Strainer",
+  "brand": null,
+  "category": "kitchen-accessories",
+  "description": "The Fine Mesh Strainer is a versatile tool for straining liquids and sifting dry ingredients. Its fine mesh ensures efficient filtering for smooth cooking and baking.",
+  "price_usd": 9.99,
+  "discount_percent": 3.5,
+  "rating": 3.04,
+  "stock": 85,
+  "tags": [
+   "kitchen tools",
+   "strainers"
+  ],
+  "images": [
+   "/static/catalog/dj-57-fine-mesh-strainer-0.jpg",
+   "/static/catalog/dj-57-fine-mesh-strainer-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/58",
+  "title": "Fork",
+  "brand": null,
+  "category": "kitchen-accessories",
+  "description": "The Fork is a classic utensil for various dining and serving purposes. Its durable and ergonomic design makes it a reliable choice for everyday use.",
+  "price_usd": 3.99,
+  "discount_percent": 8.07,
+  "rating": 3.11,
+  "stock": 7,
+  "tags": [
+   "kitchen tools",
+   "utensils"
+  ],
+  "images": [
+   "/static/catalog/dj-58-fork-0.jpg",
+   "/static/catalog/dj-58-fork-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/59",
+  "title": "Glass",
+  "brand": null,
+  "category": "kitchen-accessories",
+  "description": "The Glass is a versatile and elegant drinking vessel suitable for a variety of beverages. Its clear design allows you to enjoy the colors and textures of your drinks.",
+  "price_usd": 4.99,
+  "discount_percent": 7.92,
+  "rating": 4.02,
+  "stock": 46,
+  "tags": [
+   "drinkware",
+   "glasses"
+  ],
+  "images": [
+   "/static/catalog/dj-59-glass-0.jpg",
+   "/static/catalog/dj-59-glass-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/60",
+  "title": "Grater Black",
+  "brand": null,
+  "category": "kitchen-accessories",
+  "description": "The Grater in Black is a handy kitchen tool for grating cheese, vegetables, and more. Its sleek design and sharp blades make food preparation efficient and easy.",
+  "price_usd": 10.99,
+  "discount_percent": 3.56,
+  "rating": 3.21,
+  "stock": 84,
+  "tags": [
+   "kitchen tools",
+   "graters"
+  ],
+  "images": [
+   "/static/catalog/dj-60-grater-black-0.jpg",
+   "/static/catalog/dj-60-grater-black-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/61",
+  "title": "Hand Blender",
+  "brand": null,
+  "category": "kitchen-accessories",
+  "description": "The Hand Blender is a versatile kitchen appliance for blending, pureeing, and mixing. Its compact design and powerful motor make it a convenient tool for various recipes.",
+  "price_usd": 34.99,
+  "discount_percent": 17.02,
+  "rating": 3.86,
+  "stock": 84,
+  "tags": [
+   "kitchen appliances",
+   "blenders"
+  ],
+  "images": [
+   "/static/catalog/dj-61-hand-blender-0.jpg",
+   "/static/catalog/dj-61-hand-blender-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/62",
+  "title": "Ice Cube Tray",
+  "brand": null,
+  "category": "kitchen-accessories",
+  "description": "The Ice Cube Tray is a practical accessory for making ice cubes in various shapes. Perfect for keeping your drinks cool and adding a fun element to your beverages.",
+  "price_usd": 5.99,
+  "discount_percent": 0.63,
+  "rating": 4.71,
+  "stock": 13,
+  "tags": [
+   "kitchen tools",
+   "ice cube trays"
+  ],
+  "images": [
+   "/static/catalog/dj-62-ice-cube-tray-0.jpg",
+   "/static/catalog/dj-62-ice-cube-tray-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/63",
+  "title": "Kitchen Sieve",
+  "brand": null,
+  "category": "kitchen-accessories",
+  "description": "The Kitchen Sieve is a versatile tool for sifting and straining dry and wet ingredients. Its fine mesh design ensures smooth results in your cooking and baking.",
+  "price_usd": 7.99,
+  "discount_percent": 18.91,
+  "rating": 3.09,
+  "stock": 68,
+  "tags": [
+   "kitchen tools",
+   "strainers"
+  ],
+  "images": [
+   "/static/catalog/dj-63-kitchen-sieve-0.jpg",
+   "/static/catalog/dj-63-kitchen-sieve-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/64",
+  "title": "Knife",
+  "brand": null,
+  "category": "kitchen-accessories",
+  "description": "The Knife is an essential kitchen tool for chopping, slicing, and dicing. Its sharp blade and ergonomic handle make it a reliable choice for food preparation.",
+  "price_usd": 14.99,
+  "discount_percent": 18.86,
+  "rating": 3.26,
+  "stock": 7,
+  "tags": [
+   "kitchen tools",
+   "cutlery"
+  ],
+  "images": [
+   "/static/catalog/dj-64-knife-0.jpg",
+   "/static/catalog/dj-64-knife-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/65",
+  "title": "Lunch Box",
+  "brand": null,
+  "category": "kitchen-accessories",
+  "description": "The Lunch Box is a convenient and portable container for packing and carrying your meals. With compartments for different foods, it's perfect for on-the-go dining.",
+  "price_usd": 12.99,
+  "discount_percent": 10.34,
+  "rating": 4.93,
+  "stock": 94,
+  "tags": [
+   "kitchen tools",
+   "storage"
+  ],
+  "images": [
+   "/static/catalog/dj-65-lunch-box-0.jpg",
+   "/static/catalog/dj-65-lunch-box-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/66",
+  "title": "Microwave Oven",
+  "brand": null,
+  "category": "kitchen-accessories",
+  "description": "The Microwave Oven is a versatile kitchen appliance for quick and efficient cooking, reheating, and defrosting. Its compact size makes it suitable for various kitchen setups.",
+  "price_usd": 89.99,
+  "discount_percent": 12.13,
+  "rating": 4.82,
+  "stock": 59,
+  "tags": [
+   "kitchen appliances",
+   "microwaves"
+  ],
+  "images": [
+   "/static/catalog/dj-66-microwave-oven-0.jpg",
+   "/static/catalog/dj-66-microwave-oven-1.jpg",
+   "/static/catalog/dj-66-microwave-oven-2.jpg",
+   "/static/catalog/dj-66-microwave-oven-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/67",
+  "title": "Mug Tree Stand",
+  "brand": null,
+  "category": "kitchen-accessories",
+  "description": "The Mug Tree Stand is a stylish and space-saving solution for organizing your mugs. Keep your favorite mugs easily accessible and neatly displayed in your kitchen.",
+  "price_usd": 15.99,
+  "discount_percent": 9.25,
+  "rating": 2.64,
+  "stock": 88,
+  "tags": [
+   "kitchen tools",
+   "organization"
+  ],
+  "images": [
+   "/static/catalog/dj-67-mug-tree-stand-0.jpg",
+   "/static/catalog/dj-67-mug-tree-stand-1.jpg",
+   "/static/catalog/dj-67-mug-tree-stand-2.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/68",
+  "title": "Pan",
+  "brand": null,
+  "category": "kitchen-accessories",
+  "description": "The Pan is a versatile and essential cookware item for frying, sautéing, and cooking various dishes. Its non-stick coating ensures easy food release and cleanup.",
+  "price_usd": 24.99,
+  "discount_percent": 3,
+  "rating": 2.79,
+  "stock": 90,
+  "tags": [
+   "cookware",
+   "pans"
+  ],
+  "images": [
+   "/static/catalog/dj-68-pan-0.jpg",
+   "/static/catalog/dj-68-pan-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/69",
+  "title": "Plate",
+  "brand": null,
+  "category": "kitchen-accessories",
+  "description": "The Plate is a classic and essential dishware item for serving meals. Its durable and stylish design makes it suitable for everyday use or special occasions.",
+  "price_usd": 3.99,
+  "discount_percent": 7.31,
+  "rating": 3.65,
+  "stock": 66,
+  "tags": [
+   "dinnerware",
+   "plates"
+  ],
+  "images": [
+   "/static/catalog/dj-69-plate-0.jpg",
+   "/static/catalog/dj-69-plate-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/70",
+  "title": "Red Tongs",
+  "brand": null,
+  "category": "kitchen-accessories",
+  "description": "The Red Tongs are versatile kitchen tongs suitable for various cooking and serving tasks. Their vibrant color adds a pop of excitement to your kitchen utensils.",
+  "price_usd": 6.99,
+  "discount_percent": 14.52,
+  "rating": 4.42,
+  "stock": 82,
+  "tags": [
+   "kitchen tools",
+   "tongs"
+  ],
+  "images": [
+   "/static/catalog/dj-70-red-tongs-0.jpg",
+   "/static/catalog/dj-70-red-tongs-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/71",
+  "title": "Silver Pot With Glass Cap",
+  "brand": null,
+  "category": "kitchen-accessories",
+  "description": "The Silver Pot with Glass Cap is a stylish and functional cookware item for boiling, simmering, and preparing delicious meals. Its glass cap allows you to monitor cooking progress.",
+  "price_usd": 39.99,
+  "discount_percent": 5.7,
+  "rating": 3.22,
+  "stock": 40,
+  "tags": [
+   "cookware",
+   "pots"
+  ],
+  "images": [
+   "/static/catalog/dj-71-silver-pot-with-glass-cap-0.jpg",
+   "/static/catalog/dj-71-silver-pot-with-glass-cap-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/72",
+  "title": "Slotted Turner",
+  "brand": null,
+  "category": "kitchen-accessories",
+  "description": "The Slotted Turner is a kitchen utensil designed for flipping and turning food items. Its slotted design allows excess liquid to drain, making it ideal for frying and sautéing.",
+  "price_usd": 8.99,
+  "discount_percent": 13.35,
+  "rating": 3.4,
+  "stock": 88,
+  "tags": [
+   "kitchen tools",
+   "turners"
+  ],
+  "images": [
+   "/static/catalog/dj-72-slotted-turner-0.jpg",
+   "/static/catalog/dj-72-slotted-turner-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/73",
+  "title": "Spice Rack",
+  "brand": null,
+  "category": "kitchen-accessories",
+  "description": "The Spice Rack is a convenient organizer for your spices and seasonings. Keep your kitchen essentials within reach and neatly arranged with this stylish spice rack.",
+  "price_usd": 19.99,
+  "discount_percent": 12.09,
+  "rating": 4.87,
+  "stock": 79,
+  "tags": [
+   "kitchen tools",
+   "organization"
+  ],
+  "images": [
+   "/static/catalog/dj-73-spice-rack-0.jpg",
+   "/static/catalog/dj-73-spice-rack-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/74",
+  "title": "Spoon",
+  "brand": null,
+  "category": "kitchen-accessories",
+  "description": "The Spoon is a versatile kitchen utensil for stirring, serving, and tasting. Its ergonomic design and durable construction make it an essential tool for every kitchen.",
+  "price_usd": 4.99,
+  "discount_percent": 1.53,
+  "rating": 4.03,
+  "stock": 59,
+  "tags": [
+   "kitchen tools",
+   "utensils"
+  ],
+  "images": [
+   "/static/catalog/dj-74-spoon-0.jpg",
+   "/static/catalog/dj-74-spoon-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/75",
+  "title": "Tray",
+  "brand": null,
+  "category": "kitchen-accessories",
+  "description": "The Tray is a functional and decorative item for serving snacks, appetizers, or drinks. Its stylish design makes it a versatile accessory for entertaining guests.",
+  "price_usd": 16.99,
+  "discount_percent": 7.48,
+  "rating": 4.62,
+  "stock": 71,
+  "tags": [
+   "serveware",
+   "trays"
+  ],
+  "images": [
+   "/static/catalog/dj-75-tray-0.jpg",
+   "/static/catalog/dj-75-tray-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/76",
+  "title": "Wooden Rolling Pin",
+  "brand": null,
+  "category": "kitchen-accessories",
+  "description": "The Wooden Rolling Pin is a classic kitchen tool for rolling out dough for baking. Its smooth surface and sturdy handles make it easy to achieve uniform thickness.",
+  "price_usd": 11.99,
+  "discount_percent": 9.75,
+  "rating": 2.92,
+  "stock": 80,
+  "tags": [
+   "kitchen tools",
+   "baking"
+  ],
+  "images": [
+   "/static/catalog/dj-76-wooden-rolling-pin-0.jpg",
+   "/static/catalog/dj-76-wooden-rolling-pin-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/77",
+  "title": "Yellow Peeler",
+  "brand": null,
+  "category": "kitchen-accessories",
+  "description": "The Yellow Peeler is a handy tool for peeling fruits and vegetables with ease. Its bright yellow color adds a cheerful touch to your kitchen gadgets.",
+  "price_usd": 5.99,
+  "discount_percent": 12.48,
+  "rating": 4.24,
+  "stock": 35,
+  "tags": [
+   "kitchen tools",
+   "peelers"
+  ],
+  "images": [
+   "/static/catalog/dj-77-yellow-peeler-0.jpg",
+   "/static/catalog/dj-77-yellow-peeler-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/78",
+  "title": "Apple MacBook Pro 14 Inch Space Grey",
+  "brand": "Apple",
+  "category": "laptops",
+  "description": "The MacBook Pro 14 Inch in Space Grey is a powerful and sleek laptop, featuring Apple's M1 Pro chip for exceptional performance and a stunning Retina display.",
+  "price_usd": 1999.99,
+  "discount_percent": 4.69,
+  "rating": 3.65,
+  "stock": 24,
+  "tags": [
+   "laptops",
+   "apple"
+  ],
+  "images": [
+   "/static/catalog/dj-78-apple-macbook-pro-14-inch-space-grey-0.jpg",
+   "/static/catalog/dj-78-apple-macbook-pro-14-inch-space-grey-1.jpg",
+   "/static/catalog/dj-78-apple-macbook-pro-14-inch-space-grey-2.jpg",
+   "/static/catalog/dj-78-apple-macbook-pro-14-inch-space-grey-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/79",
+  "title": "Asus Zenbook Pro Dual Screen Laptop",
+  "brand": "Asus",
+  "category": "laptops",
+  "description": "The Asus Zenbook Pro Dual Screen Laptop is a high-performance device with dual screens, providing productivity and versatility for creative professionals.",
+  "price_usd": 1799.99,
+  "discount_percent": 11.14,
+  "rating": 3.95,
+  "stock": 45,
+  "tags": [
+   "laptops"
+  ],
+  "images": [
+   "/static/catalog/dj-79-asus-zenbook-pro-dual-screen-laptop-0.jpg",
+   "/static/catalog/dj-79-asus-zenbook-pro-dual-screen-laptop-1.jpg",
+   "/static/catalog/dj-79-asus-zenbook-pro-dual-screen-laptop-2.jpg",
+   "/static/catalog/dj-79-asus-zenbook-pro-dual-screen-laptop-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/80",
+  "title": "Huawei Matebook X Pro",
+  "brand": "Huawei",
+  "category": "laptops",
+  "description": "The Huawei Matebook X Pro is a slim and stylish laptop with a high-resolution touchscreen display, offering a premium experience for users on the go.",
+  "price_usd": 1399.99,
+  "discount_percent": 9.38,
+  "rating": 4.98,
+  "stock": 75,
+  "tags": [
+   "laptops"
+  ],
+  "images": [
+   "/static/catalog/dj-80-huawei-matebook-x-pro-0.jpg",
+   "/static/catalog/dj-80-huawei-matebook-x-pro-1.jpg",
+   "/static/catalog/dj-80-huawei-matebook-x-pro-2.jpg",
+   "/static/catalog/dj-80-huawei-matebook-x-pro-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/81",
+  "title": "Lenovo Yoga 920",
+  "brand": "Lenovo",
+  "category": "laptops",
+  "description": "The Lenovo Yoga 920 is a 2-in-1 convertible laptop with a flexible hinge, allowing you to use it as a laptop or tablet, offering versatility and portability.",
+  "price_usd": 1099.99,
+  "discount_percent": 6.55,
+  "rating": 2.86,
+  "stock": 40,
+  "tags": [
+   "laptops"
+  ],
+  "images": [
+   "/static/catalog/dj-81-lenovo-yoga-920-0.jpg",
+   "/static/catalog/dj-81-lenovo-yoga-920-1.jpg",
+   "/static/catalog/dj-81-lenovo-yoga-920-2.jpg",
+   "/static/catalog/dj-81-lenovo-yoga-920-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/82",
+  "title": "New DELL XPS 13 9300 Laptop",
+  "brand": "Dell",
+  "category": "laptops",
+  "description": "The New DELL XPS 13 9300 Laptop is a compact and powerful device, featuring a virtually borderless InfinityEdge display and high-end performance for various tasks.",
+  "price_usd": 1499.99,
+  "discount_percent": 11.89,
+  "rating": 2.67,
+  "stock": 74,
+  "tags": [
+   "laptops"
+  ],
+  "images": [
+   "/static/catalog/dj-82-new-dell-xps-13-9300-laptop-0.jpg",
+   "/static/catalog/dj-82-new-dell-xps-13-9300-laptop-1.jpg",
+   "/static/catalog/dj-82-new-dell-xps-13-9300-laptop-2.jpg",
+   "/static/catalog/dj-82-new-dell-xps-13-9300-laptop-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/83",
+  "title": "Blue & Black Check Shirt",
+  "brand": "Fashion Trends",
+  "category": "mens-shirts",
+  "description": "The Blue & Black Check Shirt is a stylish and comfortable men's shirt featuring a classic check pattern. Made from high-quality fabric, it's suitable for both casual and semi-formal occasions.",
+  "price_usd": 29.99,
+  "discount_percent": 15.35,
+  "rating": 3.64,
+  "stock": 38,
+  "tags": [
+   "clothing",
+   "men's shirts"
+  ],
+  "images": [
+   "/static/catalog/dj-83-blue-black-check-shirt-0.jpg",
+   "/static/catalog/dj-83-blue-black-check-shirt-1.jpg",
+   "/static/catalog/dj-83-blue-black-check-shirt-2.jpg",
+   "/static/catalog/dj-83-blue-black-check-shirt-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/84",
+  "title": "Gigabyte Aorus Men Tshirt",
+  "brand": "Gigabyte",
+  "category": "mens-shirts",
+  "description": "The Gigabyte Aorus Men Tshirt is a cool and casual shirt for gaming enthusiasts. With the Aorus logo and sleek design, it's perfect for expressing your gaming style.",
+  "price_usd": 24.99,
+  "discount_percent": 0.94,
+  "rating": 3.18,
+  "stock": 90,
+  "tags": [
+   "clothing",
+   "men's t-shirts"
+  ],
+  "images": [
+   "/static/catalog/dj-84-gigabyte-aorus-men-tshirt-0.jpg",
+   "/static/catalog/dj-84-gigabyte-aorus-men-tshirt-1.jpg",
+   "/static/catalog/dj-84-gigabyte-aorus-men-tshirt-2.jpg",
+   "/static/catalog/dj-84-gigabyte-aorus-men-tshirt-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/85",
+  "title": "Man Plaid Shirt",
+  "brand": "Classic Wear",
+  "category": "mens-shirts",
+  "description": "The Man Plaid Shirt is a timeless and versatile men's shirt with a classic plaid pattern. Its comfortable fit and casual style make it a wardrobe essential for various occasions.",
+  "price_usd": 34.99,
+  "discount_percent": 19.5,
+  "rating": 3.46,
+  "stock": 82,
+  "tags": [
+   "clothing",
+   "men's shirts"
+  ],
+  "images": [
+   "/static/catalog/dj-85-man-plaid-shirt-0.jpg",
+   "/static/catalog/dj-85-man-plaid-shirt-1.jpg",
+   "/static/catalog/dj-85-man-plaid-shirt-2.jpg",
+   "/static/catalog/dj-85-man-plaid-shirt-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/86",
+  "title": "Man Short Sleeve Shirt",
+  "brand": "Casual Comfort",
+  "category": "mens-shirts",
+  "description": "The Man Short Sleeve Shirt is a breezy and stylish option for warm days. With a comfortable fit and short sleeves, it's perfect for a laid-back yet polished look.",
+  "price_usd": 19.99,
+  "discount_percent": 6.83,
+  "rating": 2.9,
+  "stock": 2,
+  "tags": [
+   "clothing",
+   "men's shirts"
+  ],
+  "images": [
+   "/static/catalog/dj-86-man-short-sleeve-shirt-0.jpg",
+   "/static/catalog/dj-86-man-short-sleeve-shirt-1.jpg",
+   "/static/catalog/dj-86-man-short-sleeve-shirt-2.jpg",
+   "/static/catalog/dj-86-man-short-sleeve-shirt-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/87",
+  "title": "Men Check Shirt",
+  "brand": "Urban Chic",
+  "category": "mens-shirts",
+  "description": "The Men Check Shirt is a classic and versatile shirt featuring a stylish check pattern. Suitable for various occasions, it adds a smart and polished touch to your wardrobe.",
+  "price_usd": 27.99,
+  "discount_percent": 11.38,
+  "rating": 2.72,
+  "stock": 95,
+  "tags": [
+   "clothing",
+   "men's shirts"
+  ],
+  "images": [
+   "/static/catalog/dj-87-men-check-shirt-0.jpg",
+   "/static/catalog/dj-87-men-check-shirt-1.jpg",
+   "/static/catalog/dj-87-men-check-shirt-2.jpg",
+   "/static/catalog/dj-87-men-check-shirt-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/88",
+  "title": "Nike Air Jordan 1 Red And Black",
+  "brand": "Nike",
+  "category": "mens-shoes",
+  "description": "The Nike Air Jordan 1 in Red and Black is an iconic basketball sneaker known for its stylish design and high-performance features, making it a favorite among sneaker enthusiasts and athletes.",
+  "price_usd": 149.99,
+  "discount_percent": 4.12,
+  "rating": 4.77,
+  "stock": 7,
+  "tags": [
+   "footwear",
+   "athletic shoes"
+  ],
+  "images": [
+   "/static/catalog/dj-88-nike-air-jordan-1-red-and-black-0.jpg",
+   "/static/catalog/dj-88-nike-air-jordan-1-red-and-black-1.jpg",
+   "/static/catalog/dj-88-nike-air-jordan-1-red-and-black-2.jpg",
+   "/static/catalog/dj-88-nike-air-jordan-1-red-and-black-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/89",
+  "title": "Nike Baseball Cleats",
+  "brand": "Nike",
+  "category": "mens-shoes",
+  "description": "Nike Baseball Cleats are designed for maximum traction and performance on the baseball field. They provide stability and support for players during games and practices.",
+  "price_usd": 79.99,
+  "discount_percent": 18.04,
+  "rating": 3.88,
+  "stock": 12,
+  "tags": [
+   "footwear",
+   "sports cleats"
+  ],
+  "images": [
+   "/static/catalog/dj-89-nike-baseball-cleats-0.jpg",
+   "/static/catalog/dj-89-nike-baseball-cleats-1.jpg",
+   "/static/catalog/dj-89-nike-baseball-cleats-2.jpg",
+   "/static/catalog/dj-89-nike-baseball-cleats-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/90",
+  "title": "Puma Future Rider Trainers",
+  "brand": "Puma",
+  "category": "mens-shoes",
+  "description": "The Puma Future Rider Trainers offer a blend of retro style and modern comfort. Perfect for casual wear, these trainers provide a fashionable and comfortable option for everyday use.",
+  "price_usd": 89.99,
+  "discount_percent": 4.2,
+  "rating": 4.9,
+  "stock": 90,
+  "tags": [
+   "footwear",
+   "casual shoes"
+  ],
+  "images": [
+   "/static/catalog/dj-90-puma-future-rider-trainers-0.jpg",
+   "/static/catalog/dj-90-puma-future-rider-trainers-1.jpg",
+   "/static/catalog/dj-90-puma-future-rider-trainers-2.jpg",
+   "/static/catalog/dj-90-puma-future-rider-trainers-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/91",
+  "title": "Sports Sneakers Off White & Red",
+  "brand": "Off White",
+  "category": "mens-shoes",
+  "description": "The Sports Sneakers in Off White and Red combine style and functionality, making them a fashionable choice for sports enthusiasts. The red and off-white color combination adds a bold and energetic touch.",
+  "price_usd": 119.99,
+  "discount_percent": 4.97,
+  "rating": 4.77,
+  "stock": 17,
+  "tags": [
+   "footwear",
+   "athletic shoes"
+  ],
+  "images": [
+   "/static/catalog/dj-91-sports-sneakers-off-white-red-0.jpg",
+   "/static/catalog/dj-91-sports-sneakers-off-white-red-1.jpg",
+   "/static/catalog/dj-91-sports-sneakers-off-white-red-2.jpg",
+   "/static/catalog/dj-91-sports-sneakers-off-white-red-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/92",
+  "title": "Sports Sneakers Off White Red",
+  "brand": "Off White",
+  "category": "mens-shoes",
+  "description": "Another variant of the Sports Sneakers in Off White Red, featuring a unique design. These sneakers offer style and comfort for casual occasions.",
+  "price_usd": 109.99,
+  "discount_percent": 0.04,
+  "rating": 4.69,
+  "stock": 62,
+  "tags": [
+   "footwear",
+   "casual shoes"
+  ],
+  "images": [
+   "/static/catalog/dj-92-sports-sneakers-off-white-red-0.jpg",
+   "/static/catalog/dj-92-sports-sneakers-off-white-red-1.jpg",
+   "/static/catalog/dj-92-sports-sneakers-off-white-red-2.jpg",
+   "/static/catalog/dj-92-sports-sneakers-off-white-red-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/93",
+  "title": "Brown Leather Belt Watch",
+  "brand": "Fashion Timepieces",
+  "category": "mens-watches",
+  "description": "The Brown Leather Belt Watch is a stylish timepiece with a classic design. Featuring a genuine leather strap and a sleek dial, it adds a touch of sophistication to your look.",
+  "price_usd": 89.99,
+  "discount_percent": 5.99,
+  "rating": 4.19,
+  "stock": 32,
+  "tags": [
+   "watches",
+   "leather watches"
+  ],
+  "images": [
+   "/static/catalog/dj-93-brown-leather-belt-watch-0.jpg",
+   "/static/catalog/dj-93-brown-leather-belt-watch-1.jpg",
+   "/static/catalog/dj-93-brown-leather-belt-watch-2.jpg",
+   "/static/catalog/dj-93-brown-leather-belt-watch-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/94",
+  "title": "Longines Master Collection",
+  "brand": "Longines",
+  "category": "mens-watches",
+  "description": "The Longines Master Collection is an elegant and refined watch known for its precision and craftsmanship. With a timeless design, it's a symbol of luxury and sophistication.",
+  "price_usd": 1499.99,
+  "discount_percent": 17.24,
+  "rating": 3.87,
+  "stock": 100,
+  "tags": [
+   "watches",
+   "luxury watches"
+  ],
+  "images": [
+   "/static/catalog/dj-94-longines-master-collection-0.jpg",
+   "/static/catalog/dj-94-longines-master-collection-1.jpg",
+   "/static/catalog/dj-94-longines-master-collection-2.jpg",
+   "/static/catalog/dj-94-longines-master-collection-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/95",
+  "title": "Rolex Cellini Date Black Dial",
+  "brand": "Rolex",
+  "category": "mens-watches",
+  "description": "The Rolex Cellini Date with Black Dial is a classic and prestigious watch. With a black dial and date complication, it exudes sophistication and is a symbol of Rolex's heritage.",
+  "price_usd": 8999.99,
+  "discount_percent": 8.88,
+  "rating": 4.97,
+  "stock": 40,
+  "tags": [
+   "watches",
+   "luxury watches"
+  ],
+  "images": [
+   "/static/catalog/dj-95-rolex-cellini-date-black-dial-0.jpg",
+   "/static/catalog/dj-95-rolex-cellini-date-black-dial-1.jpg",
+   "/static/catalog/dj-95-rolex-cellini-date-black-dial-2.jpg",
+   "/static/catalog/dj-95-rolex-cellini-date-black-dial-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/96",
+  "title": "Rolex Cellini Moonphase",
+  "brand": "Rolex",
+  "category": "mens-watches",
+  "description": "The Rolex Cellini Moonphase is a masterpiece of horology, featuring a moon phase complication and exquisite design. It reflects Rolex's commitment to precision and elegance.",
+  "price_usd": 12999.99,
+  "discount_percent": 17.52,
+  "rating": 2.58,
+  "stock": 36,
+  "tags": [
+   "watches",
+   "luxury watches"
+  ],
+  "images": [
+   "/static/catalog/dj-96-rolex-cellini-moonphase-0.jpg",
+   "/static/catalog/dj-96-rolex-cellini-moonphase-1.jpg",
+   "/static/catalog/dj-96-rolex-cellini-moonphase-2.jpg",
+   "/static/catalog/dj-96-rolex-cellini-moonphase-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/97",
+  "title": "Rolex Datejust",
+  "brand": "Rolex",
+  "category": "mens-watches",
+  "description": "The Rolex Datejust is an iconic and versatile timepiece with a date window. Known for its timeless design and reliability, it's a symbol of Rolex's watchmaking excellence.",
+  "price_usd": 10999.99,
+  "discount_percent": 3.73,
+  "rating": 3.66,
+  "stock": 86,
+  "tags": [
+   "watches",
+   "luxury watches"
+  ],
+  "images": [
+   "/static/catalog/dj-97-rolex-datejust-0.jpg",
+   "/static/catalog/dj-97-rolex-datejust-1.jpg",
+   "/static/catalog/dj-97-rolex-datejust-2.jpg",
+   "/static/catalog/dj-97-rolex-datejust-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/98",
+  "title": "Rolex Submariner Watch",
+  "brand": "Rolex",
+  "category": "mens-watches",
+  "description": "The Rolex Submariner is a legendary dive watch with a rich history. Known for its durability and water resistance, it's a symbol of adventure and exploration.",
+  "price_usd": 13999.99,
+  "discount_percent": 5.05,
+  "rating": 2.69,
+  "stock": 55,
+  "tags": [
+   "watches",
+   "luxury watches"
+  ],
+  "images": [
+   "/static/catalog/dj-98-rolex-submariner-watch-0.jpg",
+   "/static/catalog/dj-98-rolex-submariner-watch-1.jpg",
+   "/static/catalog/dj-98-rolex-submariner-watch-2.jpg",
+   "/static/catalog/dj-98-rolex-submariner-watch-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/99",
+  "title": "Amazon Echo Plus",
+  "brand": "Amazon",
+  "category": "mobile-accessories",
+  "description": "The Amazon Echo Plus is a smart speaker with built-in Alexa voice control. It features premium sound quality and serves as a hub for controlling smart home devices.",
+  "price_usd": 99.99,
+  "discount_percent": 12.07,
+  "rating": 4.99,
+  "stock": 61,
+  "tags": [
+   "electronics",
+   "smart speakers"
+  ],
+  "images": [
+   "/static/catalog/dj-99-amazon-echo-plus-0.jpg",
+   "/static/catalog/dj-99-amazon-echo-plus-1.jpg",
+   "/static/catalog/dj-99-amazon-echo-plus-2.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/100",
+  "title": "Apple Airpods",
+  "brand": "Apple",
+  "category": "mobile-accessories",
+  "description": "The Apple Airpods offer a seamless wireless audio experience. With easy pairing, high-quality sound, and Siri integration, they are perfect for on-the-go listening.",
+  "price_usd": 129.99,
+  "discount_percent": 15.54,
+  "rating": 4.15,
+  "stock": 67,
+  "tags": [
+   "electronics",
+   "wireless earphones"
+  ],
+  "images": [
+   "/static/catalog/dj-100-apple-airpods-0.jpg",
+   "/static/catalog/dj-100-apple-airpods-1.jpg",
+   "/static/catalog/dj-100-apple-airpods-2.jpg",
+   "/static/catalog/dj-100-apple-airpods-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/101",
+  "title": "Apple AirPods Max Silver",
+  "brand": "Apple",
+  "category": "mobile-accessories",
+  "description": "The Apple AirPods Max in Silver are premium over-ear headphones with high-fidelity audio, adaptive EQ, and active noise cancellation. Experience immersive sound in style.",
+  "price_usd": 549.99,
+  "discount_percent": 13.67,
+  "rating": 3.47,
+  "stock": 59,
+  "tags": [
+   "electronics",
+   "over-ear headphones"
+  ],
+  "images": [
+   "/static/catalog/dj-101-apple-airpods-max-silver-0.jpg",
+   "/static/catalog/dj-101-apple-airpods-max-silver-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/102",
+  "title": "Apple Airpower Wireless Charger",
+  "brand": "Apple",
+  "category": "mobile-accessories",
+  "description": "The Apple AirPower Wireless Charger provides a convenient way to charge your compatible Apple devices wirelessly. Simply place your devices on the charging mat for effortless charging.",
+  "price_usd": 79.99,
+  "discount_percent": 4.48,
+  "rating": 3.68,
+  "stock": 1,
+  "tags": [
+   "electronics",
+   "wireless chargers"
+  ],
+  "images": [
+   "/static/catalog/dj-102-apple-airpower-wireless-charger-0.jpg",
+   "/static/catalog/dj-102-apple-airpower-wireless-charger-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/103",
+  "title": "Apple HomePod Mini Cosmic Grey",
+  "brand": "Apple",
+  "category": "mobile-accessories",
+  "description": "The Apple HomePod Mini in Cosmic Grey is a compact smart speaker that delivers impressive audio and integrates seamlessly with the Apple ecosystem for a smart home experience.",
+  "price_usd": 99.99,
+  "discount_percent": 18.1,
+  "rating": 4.62,
+  "stock": 27,
+  "tags": [
+   "electronics",
+   "smart speakers"
+  ],
+  "images": [
+   "/static/catalog/dj-103-apple-homepod-mini-cosmic-grey-0.jpg",
+   "/static/catalog/dj-103-apple-homepod-mini-cosmic-grey-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/104",
+  "title": "Apple iPhone Charger",
+  "brand": "Apple",
+  "category": "mobile-accessories",
+  "description": "The Apple iPhone Charger is a high-quality charger designed for fast and efficient charging of your iPhone. Ensure your device stays powered up and ready to go.",
+  "price_usd": 19.99,
+  "discount_percent": 18.52,
+  "rating": 4.15,
+  "stock": 31,
+  "tags": [
+   "electronics",
+   "chargers"
+  ],
+  "images": [
+   "/static/catalog/dj-104-apple-iphone-charger-0.jpg",
+   "/static/catalog/dj-104-apple-iphone-charger-1.jpg",
+   "/static/catalog/dj-104-apple-iphone-charger-2.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/105",
+  "title": "Apple MagSafe Battery Pack",
+  "brand": "Apple",
+  "category": "mobile-accessories",
+  "description": "The Apple MagSafe Battery Pack is a portable and convenient way to add extra battery life to your MagSafe-compatible iPhone. Attach it magnetically for a secure connection.",
+  "price_usd": 99.99,
+  "discount_percent": 17.17,
+  "rating": 3.62,
+  "stock": 1,
+  "tags": [
+   "electronics",
+   "power banks"
+  ],
+  "images": [
+   "/static/catalog/dj-105-apple-magsafe-battery-pack-0.jpg",
+   "/static/catalog/dj-105-apple-magsafe-battery-pack-1.jpg",
+   "/static/catalog/dj-105-apple-magsafe-battery-pack-2.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/106",
+  "title": "Apple Watch Series 4 Gold",
+  "brand": "Apple",
+  "category": "mobile-accessories",
+  "description": "The Apple Watch Series 4 in Gold is a stylish and advanced smartwatch with features like heart rate monitoring, fitness tracking, and a beautiful Retina display.",
+  "price_usd": 349.99,
+  "discount_percent": 12.02,
+  "rating": 2.74,
+  "stock": 33,
+  "tags": [
+   "electronics",
+   "smartwatches"
+  ],
+  "images": [
+   "/static/catalog/dj-106-apple-watch-series-4-gold-0.jpg",
+   "/static/catalog/dj-106-apple-watch-series-4-gold-1.jpg",
+   "/static/catalog/dj-106-apple-watch-series-4-gold-2.jpg",
+   "/static/catalog/dj-106-apple-watch-series-4-gold-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/107",
+  "title": "Beats Flex Wireless Earphones",
+  "brand": "Beats",
+  "category": "mobile-accessories",
+  "description": "The Beats Flex Wireless Earphones offer a comfortable and versatile audio experience. With magnetic earbuds and up to 12 hours of battery life, they are ideal for everyday use.",
+  "price_usd": 49.99,
+  "discount_percent": 5.73,
+  "rating": 4.24,
+  "stock": 50,
+  "tags": [
+   "electronics",
+   "wireless earphones"
+  ],
+  "images": [
+   "/static/catalog/dj-107-beats-flex-wireless-earphones-0.jpg",
+   "/static/catalog/dj-107-beats-flex-wireless-earphones-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/108",
+  "title": "iPhone 12 Silicone Case with MagSafe Plum",
+  "brand": "Apple",
+  "category": "mobile-accessories",
+  "description": "The iPhone 12 Silicone Case with MagSafe in Plum is a stylish and protective case designed for the iPhone 12. It features MagSafe technology for easy attachment of accessories.",
+  "price_usd": 29.99,
+  "discount_percent": 13.85,
+  "rating": 3.62,
+  "stock": 69,
+  "tags": [
+   "electronics",
+   "phone accessories"
+  ],
+  "images": [
+   "/static/catalog/dj-108-iphone-12-silicone-case-with-magsafe-plum-0.jpg",
+   "/static/catalog/dj-108-iphone-12-silicone-case-with-magsafe-plum-1.jpg",
+   "/static/catalog/dj-108-iphone-12-silicone-case-with-magsafe-plum-2.jpg",
+   "/static/catalog/dj-108-iphone-12-silicone-case-with-magsafe-plum-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/109",
+  "title": "Monopod",
+  "brand": "TechGear",
+  "category": "mobile-accessories",
+  "description": "The Monopod is a versatile camera accessory for stable and adjustable shooting. Perfect for capturing selfies, group photos, and videos with ease.",
+  "price_usd": 19.99,
+  "discount_percent": 8.58,
+  "rating": 4.43,
+  "stock": 48,
+  "tags": [
+   "electronics",
+   "camera accessories"
+  ],
+  "images": [
+   "/static/catalog/dj-109-monopod-0.jpg",
+   "/static/catalog/dj-109-monopod-1.jpg",
+   "/static/catalog/dj-109-monopod-2.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/110",
+  "title": "Selfie Lamp with iPhone",
+  "brand": "GadgetMaster",
+  "category": "mobile-accessories",
+  "description": "The Selfie Lamp with iPhone is a portable and adjustable LED light designed to enhance your selfies and video calls. Attach it to your iPhone for well-lit photos.",
+  "price_usd": 14.99,
+  "discount_percent": 19.4,
+  "rating": 3.55,
+  "stock": 58,
+  "tags": [
+   "electronics",
+   "selfie accessories"
+  ],
+  "images": [
+   "/static/catalog/dj-110-selfie-lamp-with-iphone-0.jpg",
+   "/static/catalog/dj-110-selfie-lamp-with-iphone-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/111",
+  "title": "Selfie Stick Monopod",
+  "brand": "SnapTech",
+  "category": "mobile-accessories",
+  "description": "The Selfie Stick Monopod is a extendable and foldable device for capturing the perfect selfie or group photo. Compatible with smartphones and cameras.",
+  "price_usd": 12.99,
+  "discount_percent": 19.12,
+  "rating": 3.88,
+  "stock": 11,
+  "tags": [
+   "electronics",
+   "selfie accessories"
+  ],
+  "images": [
+   "/static/catalog/dj-111-selfie-stick-monopod-0.jpg",
+   "/static/catalog/dj-111-selfie-stick-monopod-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/112",
+  "title": "TV Studio Camera Pedestal",
+  "brand": "ProVision",
+  "category": "mobile-accessories",
+  "description": "The TV Studio Camera Pedestal is a professional-grade camera support system for smooth and precise camera movements in a studio setting. Ideal for broadcast and production.",
+  "price_usd": 499.99,
+  "discount_percent": 8.31,
+  "rating": 2.78,
+  "stock": 15,
+  "tags": [
+   "electronics",
+   "camera accessories"
+  ],
+  "images": [
+   "/static/catalog/dj-112-tv-studio-camera-pedestal-0.jpg",
+   "/static/catalog/dj-112-tv-studio-camera-pedestal-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/118",
+  "title": "Attitude Super Leaves Hand Soap",
+  "brand": "Attitude",
+  "category": "skin-care",
+  "description": "Attitude Super Leaves Hand Soap is a natural and nourishing hand soap enriched with the goodness of super leaves. It cleanses and moisturizes your hands, leaving them feeling fresh and soft.",
+  "price_usd": 8.99,
+  "discount_percent": 18.49,
+  "rating": 3.19,
+  "stock": 94,
+  "tags": [
+   "personal care",
+   "hand soap"
+  ],
+  "images": [
+   "/static/catalog/dj-118-attitude-super-leaves-hand-soap-0.jpg",
+   "/static/catalog/dj-118-attitude-super-leaves-hand-soap-1.jpg",
+   "/static/catalog/dj-118-attitude-super-leaves-hand-soap-2.jpg",
+   "/static/catalog/dj-118-attitude-super-leaves-hand-soap-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/119",
+  "title": "Olay Ultra Moisture Shea Butter Body Wash",
+  "brand": "Olay",
+  "category": "skin-care",
+  "description": "Olay Ultra Moisture Shea Butter Body Wash is a luxurious body wash that hydrates and nourishes your skin with the moisturizing power of shea butter. Enjoy a rich lather and silky-smooth skin.",
+  "price_usd": 12.99,
+  "discount_percent": 16.39,
+  "rating": 4.51,
+  "stock": 34,
+  "tags": [
+   "personal care",
+   "body wash"
+  ],
+  "images": [
+   "/static/catalog/dj-119-olay-ultra-moisture-shea-butter-body-wash-0.jpg",
+   "/static/catalog/dj-119-olay-ultra-moisture-shea-butter-body-wash-1.jpg",
+   "/static/catalog/dj-119-olay-ultra-moisture-shea-butter-body-wash-2.jpg",
+   "/static/catalog/dj-119-olay-ultra-moisture-shea-butter-body-wash-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/120",
+  "title": "Vaseline Men Body and Face Lotion",
+  "brand": "Vaseline",
+  "category": "skin-care",
+  "description": "Vaseline Men Body and Face Lotion is a specially formulated lotion designed to provide long-lasting moisture to men's skin. It absorbs quickly and helps keep the skin hydrated and healthy.",
+  "price_usd": 9.99,
+  "discount_percent": 13.39,
+  "rating": 3.16,
+  "stock": 95,
+  "tags": [
+   "personal care",
+   "body lotion"
+  ],
+  "images": [
+   "/static/catalog/dj-120-vaseline-men-body-and-face-lotion-0.jpg",
+   "/static/catalog/dj-120-vaseline-men-body-and-face-lotion-1.jpg",
+   "/static/catalog/dj-120-vaseline-men-body-and-face-lotion-2.jpg",
+   "/static/catalog/dj-120-vaseline-men-body-and-face-lotion-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/121",
+  "title": "iPhone 5s",
+  "brand": "Apple",
+  "category": "smartphones",
+  "description": "The iPhone 5s is a classic smartphone known for its compact design and advanced features during its release. While it's an older model, it still provides a reliable user experience.",
+  "price_usd": 199.99,
+  "discount_percent": 12.91,
+  "rating": 2.83,
+  "stock": 25,
+  "tags": [
+   "smartphones",
+   "apple"
+  ],
+  "images": [
+   "/static/catalog/dj-121-iphone-5s-0.jpg",
+   "/static/catalog/dj-121-iphone-5s-1.jpg",
+   "/static/catalog/dj-121-iphone-5s-2.jpg",
+   "/static/catalog/dj-121-iphone-5s-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/122",
+  "title": "iPhone 6",
+  "brand": "Apple",
+  "category": "smartphones",
+  "description": "The iPhone 6 is a stylish and capable smartphone with a larger display and improved performance. It introduced new features and design elements, making it a popular choice in its time.",
+  "price_usd": 299.99,
+  "discount_percent": 6.69,
+  "rating": 3.41,
+  "stock": 60,
+  "tags": [
+   "smartphones",
+   "apple"
+  ],
+  "images": [
+   "/static/catalog/dj-122-iphone-6-0.jpg",
+   "/static/catalog/dj-122-iphone-6-1.jpg",
+   "/static/catalog/dj-122-iphone-6-2.jpg",
+   "/static/catalog/dj-122-iphone-6-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/123",
+  "title": "iPhone 13 Pro",
+  "brand": "Apple",
+  "category": "smartphones",
+  "description": "The iPhone 13 Pro is a cutting-edge smartphone with a powerful camera system, high-performance chip, and stunning display. It offers advanced features for users who demand top-notch technology.",
+  "price_usd": 1099.99,
+  "discount_percent": 9.37,
+  "rating": 4.12,
+  "stock": 56,
+  "tags": [
+   "smartphones",
+   "apple"
+  ],
+  "images": [
+   "/static/catalog/dj-123-iphone-13-pro-0.jpg",
+   "/static/catalog/dj-123-iphone-13-pro-1.jpg",
+   "/static/catalog/dj-123-iphone-13-pro-2.jpg",
+   "/static/catalog/dj-123-iphone-13-pro-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/124",
+  "title": "iPhone X",
+  "brand": "Apple",
+  "category": "smartphones",
+  "description": "The iPhone X is a flagship smartphone featuring a bezel-less OLED display, facial recognition technology (Face ID), and impressive performance. It represents a milestone in iPhone design and innovation.",
+  "price_usd": 899.99,
+  "discount_percent": 19.59,
+  "rating": 2.51,
+  "stock": 37,
+  "tags": [
+   "smartphones",
+   "apple"
+  ],
+  "images": [
+   "/static/catalog/dj-124-iphone-x-0.jpg",
+   "/static/catalog/dj-124-iphone-x-1.jpg",
+   "/static/catalog/dj-124-iphone-x-2.jpg",
+   "/static/catalog/dj-124-iphone-x-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/125",
+  "title": "Oppo A57",
+  "brand": "Oppo",
+  "category": "smartphones",
+  "description": "The Oppo A57 is a mid-range smartphone known for its sleek design and capable features. It offers a balance of performance and affordability, making it a popular choice.",
+  "price_usd": 249.99,
+  "discount_percent": 2.43,
+  "rating": 3.94,
+  "stock": 19,
+  "tags": [
+   "smartphones",
+   "oppo"
+  ],
+  "images": [
+   "/static/catalog/dj-125-oppo-a57-0.jpg",
+   "/static/catalog/dj-125-oppo-a57-1.jpg",
+   "/static/catalog/dj-125-oppo-a57-2.jpg",
+   "/static/catalog/dj-125-oppo-a57-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/126",
+  "title": "Oppo F19 Pro Plus",
+  "brand": "Oppo",
+  "category": "smartphones",
+  "description": "The Oppo F19 Pro Plus is a feature-rich smartphone with a focus on camera capabilities. It boasts advanced photography features and a powerful performance for a premium user experience.",
+  "price_usd": 399.99,
+  "discount_percent": 18.64,
+  "rating": 3.51,
+  "stock": 78,
+  "tags": [
+   "smartphones",
+   "oppo"
+  ],
+  "images": [
+   "/static/catalog/dj-126-oppo-f19-pro-plus-0.jpg",
+   "/static/catalog/dj-126-oppo-f19-pro-plus-1.jpg",
+   "/static/catalog/dj-126-oppo-f19-pro-plus-2.jpg",
+   "/static/catalog/dj-126-oppo-f19-pro-plus-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/127",
+  "title": "Oppo K1",
+  "brand": "Oppo",
+  "category": "smartphones",
+  "description": "The Oppo K1 series offers a range of smartphones with various features and specifications. Known for their stylish design and reliable performance, the Oppo K1 series caters to diverse user preferences.",
+  "price_usd": 299.99,
+  "discount_percent": 18.29,
+  "rating": 4.25,
+  "stock": 55,
+  "tags": [
+   "smartphones",
+   "oppo"
+  ],
+  "images": [
+   "/static/catalog/dj-127-oppo-k1-0.jpg",
+   "/static/catalog/dj-127-oppo-k1-1.jpg",
+   "/static/catalog/dj-127-oppo-k1-2.jpg",
+   "/static/catalog/dj-127-oppo-k1-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/128",
+  "title": "Realme C35",
+  "brand": "Realme",
+  "category": "smartphones",
+  "description": "The Realme C35 is a budget-friendly smartphone with a focus on providing essential features for everyday use. It offers a reliable performance and user-friendly experience.",
+  "price_usd": 149.99,
+  "discount_percent": 15.3,
+  "rating": 4.2,
+  "stock": 48,
+  "tags": [
+   "smartphones",
+   "realme"
+  ],
+  "images": [
+   "/static/catalog/dj-128-realme-c35-0.jpg",
+   "/static/catalog/dj-128-realme-c35-1.jpg",
+   "/static/catalog/dj-128-realme-c35-2.jpg",
+   "/static/catalog/dj-128-realme-c35-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/129",
+  "title": "Realme X",
+  "brand": "Realme",
+  "category": "smartphones",
+  "description": "The Realme X is a mid-range smartphone known for its sleek design and impressive display. It offers a good balance of performance and camera capabilities for users seeking a quality device.",
+  "price_usd": 299.99,
+  "discount_percent": 6.95,
+  "rating": 3.7,
+  "stock": 12,
+  "tags": [
+   "smartphones",
+   "realme"
+  ],
+  "images": [
+   "/static/catalog/dj-129-realme-x-0.jpg",
+   "/static/catalog/dj-129-realme-x-1.jpg",
+   "/static/catalog/dj-129-realme-x-2.jpg",
+   "/static/catalog/dj-129-realme-x-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/130",
+  "title": "Realme XT",
+  "brand": "Realme",
+  "category": "smartphones",
+  "description": "The Realme XT is a feature-rich smartphone with a focus on camera technology. It comes equipped with advanced camera sensors, delivering high-quality photos and videos for photography enthusiasts.",
+  "price_usd": 349.99,
+  "discount_percent": 11.51,
+  "rating": 4.58,
+  "stock": 80,
+  "tags": [
+   "smartphones",
+   "realme"
+  ],
+  "images": [
+   "/static/catalog/dj-130-realme-xt-0.jpg",
+   "/static/catalog/dj-130-realme-xt-1.jpg",
+   "/static/catalog/dj-130-realme-xt-2.jpg",
+   "/static/catalog/dj-130-realme-xt-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/131",
+  "title": "Samsung Galaxy S7",
+  "brand": "Samsung",
+  "category": "smartphones",
+  "description": "The Samsung Galaxy S7 is a flagship smartphone known for its sleek design and advanced features. It features a high-resolution display, powerful camera, and robust performance.",
+  "price_usd": 299.99,
+  "discount_percent": 19.55,
+  "rating": 3.3,
+  "stock": 67,
+  "tags": [
+   "smartphones",
+   "samsung galaxy"
+  ],
+  "images": [
+   "/static/catalog/dj-131-samsung-galaxy-s7-0.jpg",
+   "/static/catalog/dj-131-samsung-galaxy-s7-1.jpg",
+   "/static/catalog/dj-131-samsung-galaxy-s7-2.jpg",
+   "/static/catalog/dj-131-samsung-galaxy-s7-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/132",
+  "title": "Samsung Galaxy S8",
+  "brand": "Samsung",
+  "category": "smartphones",
+  "description": "The Samsung Galaxy S8 is a premium smartphone with an Infinity Display, offering a stunning visual experience. It boasts advanced camera capabilities and cutting-edge technology.",
+  "price_usd": 499.99,
+  "discount_percent": 19.45,
+  "rating": 4.4,
+  "stock": 0,
+  "tags": [
+   "smartphones",
+   "samsung galaxy"
+  ],
+  "images": [
+   "/static/catalog/dj-132-samsung-galaxy-s8-0.jpg",
+   "/static/catalog/dj-132-samsung-galaxy-s8-1.jpg",
+   "/static/catalog/dj-132-samsung-galaxy-s8-2.jpg",
+   "/static/catalog/dj-132-samsung-galaxy-s8-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/133",
+  "title": "Samsung Galaxy S10",
+  "brand": "Samsung",
+  "category": "smartphones",
+  "description": "The Samsung Galaxy S10 is a flagship device featuring a dynamic AMOLED display, versatile camera system, and powerful performance. It represents innovation and excellence in smartphone technology.",
+  "price_usd": 699.99,
+  "discount_percent": 5.59,
+  "rating": 3.06,
+  "stock": 19,
+  "tags": [
+   "smartphones",
+   "samsung galaxy"
+  ],
+  "images": [
+   "/static/catalog/dj-133-samsung-galaxy-s10-0.jpg",
+   "/static/catalog/dj-133-samsung-galaxy-s10-1.jpg",
+   "/static/catalog/dj-133-samsung-galaxy-s10-2.jpg",
+   "/static/catalog/dj-133-samsung-galaxy-s10-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/134",
+  "title": "Vivo S1",
+  "brand": "Vivo",
+  "category": "smartphones",
+  "description": "The Vivo S1 is a stylish and mid-range smartphone offering a blend of design and performance. It features a vibrant display, capable camera system, and reliable functionality.",
+  "price_usd": 249.99,
+  "discount_percent": 10.17,
+  "rating": 3.5,
+  "stock": 50,
+  "tags": [
+   "smartphones",
+   "vivo"
+  ],
+  "images": [
+   "/static/catalog/dj-134-vivo-s1-0.jpg",
+   "/static/catalog/dj-134-vivo-s1-1.jpg",
+   "/static/catalog/dj-134-vivo-s1-2.jpg",
+   "/static/catalog/dj-134-vivo-s1-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/135",
+  "title": "Vivo V9",
+  "brand": "Vivo",
+  "category": "smartphones",
+  "description": "The Vivo V9 is a smartphone known for its sleek design and emphasis on capturing high-quality selfies. It features a notch display, dual-camera setup, and a modern design.",
+  "price_usd": 299.99,
+  "discount_percent": 17.67,
+  "rating": 3.6,
+  "stock": 82,
+  "tags": [
+   "smartphones",
+   "vivo"
+  ],
+  "images": [
+   "/static/catalog/dj-135-vivo-v9-0.jpg",
+   "/static/catalog/dj-135-vivo-v9-1.jpg",
+   "/static/catalog/dj-135-vivo-v9-2.jpg",
+   "/static/catalog/dj-135-vivo-v9-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/136",
+  "title": "Vivo X21",
+  "brand": "Vivo",
+  "category": "smartphones",
+  "description": "The Vivo X21 is a premium smartphone with a focus on cutting-edge technology. It features an in-display fingerprint sensor, a high-resolution display, and advanced camera capabilities.",
+  "price_usd": 499.99,
+  "discount_percent": 17.41,
+  "rating": 4.26,
+  "stock": 7,
+  "tags": [
+   "smartphones",
+   "vivo"
+  ],
+  "images": [
+   "/static/catalog/dj-136-vivo-x21-0.jpg",
+   "/static/catalog/dj-136-vivo-x21-1.jpg",
+   "/static/catalog/dj-136-vivo-x21-2.jpg",
+   "/static/catalog/dj-136-vivo-x21-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/137",
+  "title": "American Football",
+  "brand": null,
+  "category": "sports-accessories",
+  "description": "The American Football is a classic ball used in American football games. It is designed for throwing and catching, making it an essential piece of equipment for the sport.",
+  "price_usd": 19.99,
+  "discount_percent": 4.93,
+  "rating": 4.91,
+  "stock": 53,
+  "tags": [
+   "sports equipment",
+   "american football"
+  ],
+  "images": [
+   "/static/catalog/dj-137-american-football-0.jpg",
+   "/static/catalog/dj-137-american-football-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/138",
+  "title": "Baseball Ball",
+  "brand": null,
+  "category": "sports-accessories",
+  "description": "The Baseball Ball is a standard baseball used in baseball games. It features a durable leather cover and is designed for pitching, hitting, and fielding in the game of baseball.",
+  "price_usd": 8.99,
+  "discount_percent": 1.71,
+  "rating": 2.57,
+  "stock": 100,
+  "tags": [
+   "sports equipment",
+   "baseball"
+  ],
+  "images": [
+   "/static/catalog/dj-138-baseball-ball-0.jpg",
+   "/static/catalog/dj-138-baseball-ball-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/139",
+  "title": "Baseball Glove",
+  "brand": null,
+  "category": "sports-accessories",
+  "description": "The Baseball Glove is a protective glove worn by baseball players. It is designed to catch and field the baseball, providing players with comfort and control during the game.",
+  "price_usd": 24.99,
+  "discount_percent": 2.9,
+  "rating": 3.96,
+  "stock": 22,
+  "tags": [
+   "sports equipment",
+   "baseball"
+  ],
+  "images": [
+   "/static/catalog/dj-139-baseball-glove-0.jpg",
+   "/static/catalog/dj-139-baseball-glove-1.jpg",
+   "/static/catalog/dj-139-baseball-glove-2.jpg",
+   "/static/catalog/dj-139-baseball-glove-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/140",
+  "title": "Basketball",
+  "brand": null,
+  "category": "sports-accessories",
+  "description": "The Basketball is a standard ball used in basketball games. It is designed for dribbling, shooting, and passing in the game of basketball, suitable for both indoor and outdoor play.",
+  "price_usd": 14.99,
+  "discount_percent": 7.44,
+  "rating": 4.66,
+  "stock": 75,
+  "tags": [
+   "sports equipment",
+   "basketball"
+  ],
+  "images": [
+   "/static/catalog/dj-140-basketball-0.jpg",
+   "/static/catalog/dj-140-basketball-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/141",
+  "title": "Basketball Rim",
+  "brand": null,
+  "category": "sports-accessories",
+  "description": "The Basketball Rim is a sturdy hoop and net assembly mounted on a basketball backboard. It provides a target for shooting and scoring in the game of basketball.",
+  "price_usd": 39.99,
+  "discount_percent": 7.74,
+  "rating": 4.6,
+  "stock": 43,
+  "tags": [
+   "sports equipment",
+   "basketball"
+  ],
+  "images": [
+   "/static/catalog/dj-141-basketball-rim-0.jpg",
+   "/static/catalog/dj-141-basketball-rim-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/142",
+  "title": "Cricket Ball",
+  "brand": null,
+  "category": "sports-accessories",
+  "description": "The Cricket Ball is a hard leather ball used in the sport of cricket. It is bowled and batted in the game, and its hardness and seam contribute to the dynamics of cricket play.",
+  "price_usd": 12.99,
+  "discount_percent": 8.63,
+  "rating": 3.53,
+  "stock": 30,
+  "tags": [
+   "sports equipment",
+   "cricket"
+  ],
+  "images": [
+   "/static/catalog/dj-142-cricket-ball-0.jpg",
+   "/static/catalog/dj-142-cricket-ball-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/143",
+  "title": "Cricket Bat",
+  "brand": null,
+  "category": "sports-accessories",
+  "description": "The Cricket Bat is an essential piece of cricket equipment used by batsmen to hit the cricket ball. It is made of wood and comes in various sizes and designs.",
+  "price_usd": 29.99,
+  "discount_percent": 3.29,
+  "rating": 3.17,
+  "stock": 98,
+  "tags": [
+   "sports equipment",
+   "cricket"
+  ],
+  "images": [
+   "/static/catalog/dj-143-cricket-bat-0.jpg",
+   "/static/catalog/dj-143-cricket-bat-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/144",
+  "title": "Cricket Helmet",
+  "brand": null,
+  "category": "sports-accessories",
+  "description": "The Cricket Helmet is a protective headgear worn by cricket players, especially batsmen and wicketkeepers. It provides protection against fast bowling and bouncers.",
+  "price_usd": 44.99,
+  "discount_percent": 9.64,
+  "rating": 4.69,
+  "stock": 10,
+  "tags": [
+   "sports equipment",
+   "cricket"
+  ],
+  "images": [
+   "/static/catalog/dj-144-cricket-helmet-0.jpg",
+   "/static/catalog/dj-144-cricket-helmet-1.jpg",
+   "/static/catalog/dj-144-cricket-helmet-2.jpg",
+   "/static/catalog/dj-144-cricket-helmet-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/145",
+  "title": "Cricket Wicket",
+  "brand": null,
+  "category": "sports-accessories",
+  "description": "The Cricket Wicket is a set of three stumps and two bails, forming a wicket used in the sport of cricket. Batsmen aim to protect the wicket while scoring runs.",
+  "price_usd": 29.99,
+  "discount_percent": 16.93,
+  "rating": 4.73,
+  "stock": 25,
+  "tags": [
+   "sports equipment",
+   "cricket"
+  ],
+  "images": [
+   "/static/catalog/dj-145-cricket-wicket-0.jpg",
+   "/static/catalog/dj-145-cricket-wicket-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/146",
+  "title": "Feather Shuttlecock",
+  "brand": null,
+  "category": "sports-accessories",
+  "description": "The Feather Shuttlecock is used in the sport of badminton. It features natural feathers and is designed for high-speed play, providing stability and accuracy during matches.",
+  "price_usd": 5.99,
+  "discount_percent": 2.95,
+  "rating": 2.85,
+  "stock": 95,
+  "tags": [
+   "sports equipment",
+   "badminton"
+  ],
+  "images": [
+   "/static/catalog/dj-146-feather-shuttlecock-0.jpg",
+   "/static/catalog/dj-146-feather-shuttlecock-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/147",
+  "title": "Football",
+  "brand": null,
+  "category": "sports-accessories",
+  "description": "The Football, also known as a soccer ball, is the standard ball used in the sport of football (soccer). It is designed for kicking and passing in the game.",
+  "price_usd": 17.99,
+  "discount_percent": 5.15,
+  "rating": 3.28,
+  "stock": 96,
+  "tags": [
+   "sports equipment",
+   "football"
+  ],
+  "images": [
+   "/static/catalog/dj-147-football-0.jpg",
+   "/static/catalog/dj-147-football-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/148",
+  "title": "Golf Ball",
+  "brand": null,
+  "category": "sports-accessories",
+  "description": "The Golf Ball is a small ball used in the sport of golf. It features dimples on its surface, providing aerodynamic lift and distance when struck by a golf club.",
+  "price_usd": 9.99,
+  "discount_percent": 17.37,
+  "rating": 4.3,
+  "stock": 84,
+  "tags": [
+   "sports equipment",
+   "golf"
+  ],
+  "images": [
+   "/static/catalog/dj-148-golf-ball-0.jpg",
+   "/static/catalog/dj-148-golf-ball-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/149",
+  "title": "Iron Golf",
+  "brand": null,
+  "category": "sports-accessories",
+  "description": "The Iron Golf is a type of golf club designed for various golf shots. It features a solid metal head and is used for approach shots, chipping, and other golfing techniques.",
+  "price_usd": 49.99,
+  "discount_percent": 6.53,
+  "rating": 4.41,
+  "stock": 90,
+  "tags": [
+   "sports equipment",
+   "golf"
+  ],
+  "images": [
+   "/static/catalog/dj-149-iron-golf-0.jpg",
+   "/static/catalog/dj-149-iron-golf-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/150",
+  "title": "Metal Baseball Bat",
+  "brand": null,
+  "category": "sports-accessories",
+  "description": "The Metal Baseball Bat is a durable and lightweight baseball bat made from metal alloys. It is commonly used in baseball games for hitting and batting practice.",
+  "price_usd": 29.99,
+  "discount_percent": 19.51,
+  "rating": 4.66,
+  "stock": 16,
+  "tags": [
+   "sports equipment",
+   "baseball"
+  ],
+  "images": [
+   "/static/catalog/dj-150-metal-baseball-bat-0.jpg",
+   "/static/catalog/dj-150-metal-baseball-bat-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/151",
+  "title": "Tennis Ball",
+  "brand": null,
+  "category": "sports-accessories",
+  "description": "The Tennis Ball is a standard ball used in the sport of tennis. It is designed for bouncing and hitting with tennis rackets during matches or practice sessions.",
+  "price_usd": 6.99,
+  "discount_percent": 11.76,
+  "rating": 4.06,
+  "stock": 28,
+  "tags": [
+   "sports equipment",
+   "tennis"
+  ],
+  "images": [
+   "/static/catalog/dj-151-tennis-ball-0.jpg",
+   "/static/catalog/dj-151-tennis-ball-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/152",
+  "title": "Tennis Racket",
+  "brand": null,
+  "category": "sports-accessories",
+  "description": "The Tennis Racket is an essential piece of equipment used in the sport of tennis. It features a frame with strings and a grip, allowing players to hit the tennis ball.",
+  "price_usd": 49.99,
+  "discount_percent": 19.61,
+  "rating": 4.03,
+  "stock": 6,
+  "tags": [
+   "sports equipment",
+   "tennis"
+  ],
+  "images": [
+   "/static/catalog/dj-152-tennis-racket-0.jpg",
+   "/static/catalog/dj-152-tennis-racket-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/153",
+  "title": "Volleyball",
+  "brand": null,
+  "category": "sports-accessories",
+  "description": "The Volleyball is a standard ball used in the sport of volleyball. It is designed for passing, setting, and spiking over the net during volleyball matches.",
+  "price_usd": 11.99,
+  "discount_percent": 12.25,
+  "rating": 3.84,
+  "stock": 0,
+  "tags": [
+   "sports equipment",
+   "volleyball"
+  ],
+  "images": [
+   "/static/catalog/dj-153-volleyball-0.jpg",
+   "/static/catalog/dj-153-volleyball-1.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/154",
+  "title": "Black Sun Glasses",
+  "brand": "Fashion Shades",
+  "category": "sunglasses",
+  "description": "The Black Sun Glasses are a classic and stylish choice, featuring a sleek black frame and tinted lenses. They provide both UV protection and a fashionable look.",
+  "price_usd": 29.99,
+  "discount_percent": 4.94,
+  "rating": 4.41,
+  "stock": 60,
+  "tags": [
+   "eyewear",
+   "sunglasses"
+  ],
+  "images": [
+   "/static/catalog/dj-154-black-sun-glasses-0.jpg",
+   "/static/catalog/dj-154-black-sun-glasses-1.jpg",
+   "/static/catalog/dj-154-black-sun-glasses-2.jpg",
+   "/static/catalog/dj-154-black-sun-glasses-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/155",
+  "title": "Classic Sun Glasses",
+  "brand": "Fashion Shades",
+  "category": "sunglasses",
+  "description": "The Classic Sun Glasses offer a timeless design with a neutral frame and UV-protected lenses. These sunglasses are versatile and suitable for various occasions.",
+  "price_usd": 24.99,
+  "discount_percent": 4.94,
+  "rating": 3.86,
+  "stock": 1,
+  "tags": [
+   "eyewear",
+   "sunglasses"
+  ],
+  "images": [
+   "/static/catalog/dj-155-classic-sun-glasses-0.jpg",
+   "/static/catalog/dj-155-classic-sun-glasses-1.jpg",
+   "/static/catalog/dj-155-classic-sun-glasses-2.jpg",
+   "/static/catalog/dj-155-classic-sun-glasses-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/156",
+  "title": "Green and Black Glasses",
+  "brand": "Fashion Shades",
+  "category": "sunglasses",
+  "description": "The Green and Black Glasses feature a bold combination of green and black colors, adding a touch of vibrancy to your eyewear collection. They are both stylish and eye-catching.",
+  "price_usd": 34.99,
+  "discount_percent": 1.01,
+  "rating": 4.55,
+  "stock": 24,
+  "tags": [
+   "eyewear",
+   "sunglasses"
+  ],
+  "images": [
+   "/static/catalog/dj-156-green-and-black-glasses-0.jpg",
+   "/static/catalog/dj-156-green-and-black-glasses-1.jpg",
+   "/static/catalog/dj-156-green-and-black-glasses-2.jpg",
+   "/static/catalog/dj-156-green-and-black-glasses-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/157",
+  "title": "Party Glasses",
+  "brand": "Fashion Fun",
+  "category": "sunglasses",
+  "description": "The Party Glasses are designed to add flair to your party outfit. With unique shapes or colorful frames, they're perfect for adding a playful touch to your look during celebrations.",
+  "price_usd": 19.99,
+  "discount_percent": 11.22,
+  "rating": 2.79,
+  "stock": 86,
+  "tags": [
+   "eyewear",
+   "party glasses"
+  ],
+  "images": [
+   "/static/catalog/dj-157-party-glasses-0.jpg",
+   "/static/catalog/dj-157-party-glasses-1.jpg",
+   "/static/catalog/dj-157-party-glasses-2.jpg",
+   "/static/catalog/dj-157-party-glasses-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/158",
+  "title": "Sunglasses",
+  "brand": "Fashion Shades",
+  "category": "sunglasses",
+  "description": "The Sunglasses offer a classic and simple design with a focus on functionality. These sunglasses provide essential UV protection while maintaining a timeless look.",
+  "price_usd": 22.99,
+  "discount_percent": 1.51,
+  "rating": 3.02,
+  "stock": 27,
+  "tags": [
+   "eyewear",
+   "sunglasses"
+  ],
+  "images": [
+   "/static/catalog/dj-158-sunglasses-0.jpg",
+   "/static/catalog/dj-158-sunglasses-1.jpg",
+   "/static/catalog/dj-158-sunglasses-2.jpg",
+   "/static/catalog/dj-158-sunglasses-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/159",
+  "title": "iPad Mini 2021 Starlight",
+  "brand": "Apple",
+  "category": "tablets",
+  "description": "The iPad Mini 2021 in Starlight is a compact and powerful tablet from Apple. Featuring a stunning Retina display, powerful A-series chip, and a sleek design, it offers a premium tablet experience.",
+  "price_usd": 499.99,
+  "discount_percent": 3.64,
+  "rating": 3.18,
+  "stock": 47,
+  "tags": [
+   "electronics",
+   "tablets"
+  ],
+  "images": [
+   "/static/catalog/dj-159-ipad-mini-2021-starlight-0.jpg",
+   "/static/catalog/dj-159-ipad-mini-2021-starlight-1.jpg",
+   "/static/catalog/dj-159-ipad-mini-2021-starlight-2.jpg",
+   "/static/catalog/dj-159-ipad-mini-2021-starlight-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/160",
+  "title": "Samsung Galaxy Tab S8 Plus Grey",
+  "brand": "Samsung",
+  "category": "tablets",
+  "description": "The Samsung Galaxy Tab S8 Plus in Grey is a high-performance Android tablet by Samsung. With a large AMOLED display, powerful processor, and S Pen support, it's ideal for productivity and entertainment.",
+  "price_usd": 599.99,
+  "discount_percent": 13.31,
+  "rating": 4.68,
+  "stock": 62,
+  "tags": [
+   "electronics",
+   "tablets"
+  ],
+  "images": [
+   "/static/catalog/dj-160-samsung-galaxy-tab-s8-plus-grey-0.jpg",
+   "/static/catalog/dj-160-samsung-galaxy-tab-s8-plus-grey-1.jpg",
+   "/static/catalog/dj-160-samsung-galaxy-tab-s8-plus-grey-2.jpg",
+   "/static/catalog/dj-160-samsung-galaxy-tab-s8-plus-grey-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/161",
+  "title": "Samsung Galaxy Tab White",
+  "brand": "Samsung",
+  "category": "tablets",
+  "description": "The Samsung Galaxy Tab in White is a sleek and versatile Android tablet. With a vibrant display, long-lasting battery, and a range of features, it offers a great user experience for various tasks.",
+  "price_usd": 349.99,
+  "discount_percent": 18.2,
+  "rating": 3.72,
+  "stock": 92,
+  "tags": [
+   "electronics",
+   "tablets"
+  ],
+  "images": [
+   "/static/catalog/dj-161-samsung-galaxy-tab-white-0.jpg",
+   "/static/catalog/dj-161-samsung-galaxy-tab-white-1.jpg",
+   "/static/catalog/dj-161-samsung-galaxy-tab-white-2.jpg",
+   "/static/catalog/dj-161-samsung-galaxy-tab-white-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/162",
+  "title": "Blue Frock",
+  "brand": null,
+  "category": "tops",
+  "description": "The Blue Frock is a charming and stylish dress for various occasions. With a vibrant blue color and a comfortable design, it adds a touch of elegance to your wardrobe.",
+  "price_usd": 29.99,
+  "discount_percent": 12.13,
+  "rating": 4.17,
+  "stock": 52,
+  "tags": [
+   "clothing",
+   "dresses"
+  ],
+  "images": [
+   "/static/catalog/dj-162-blue-frock-0.jpg",
+   "/static/catalog/dj-162-blue-frock-1.jpg",
+   "/static/catalog/dj-162-blue-frock-2.jpg",
+   "/static/catalog/dj-162-blue-frock-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/163",
+  "title": "Girl Summer Dress",
+  "brand": null,
+  "category": "tops",
+  "description": "The Girl Summer Dress is a cute and breezy dress designed for warm weather. With playful patterns and lightweight fabric, it's perfect for keeping cool and stylish during the summer.",
+  "price_usd": 19.99,
+  "discount_percent": 19.2,
+  "rating": 4.77,
+  "stock": 43,
+  "tags": [
+   "clothing",
+   "girls' dresses"
+  ],
+  "images": [
+   "/static/catalog/dj-163-girl-summer-dress-0.jpg",
+   "/static/catalog/dj-163-girl-summer-dress-1.jpg",
+   "/static/catalog/dj-163-girl-summer-dress-2.jpg",
+   "/static/catalog/dj-163-girl-summer-dress-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/164",
+  "title": "Gray Dress",
+  "brand": null,
+  "category": "tops",
+  "description": "The Gray Dress is a versatile and chic option for various occasions. With a neutral gray color, it can be dressed up or down, making it a wardrobe staple for any fashion-forward individual.",
+  "price_usd": 34.99,
+  "discount_percent": 14.28,
+  "rating": 2.72,
+  "stock": 55,
+  "tags": [
+   "clothing",
+   "dresses"
+  ],
+  "images": [
+   "/static/catalog/dj-164-gray-dress-0.jpg",
+   "/static/catalog/dj-164-gray-dress-1.jpg",
+   "/static/catalog/dj-164-gray-dress-2.jpg",
+   "/static/catalog/dj-164-gray-dress-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/165",
+  "title": "Short Frock",
+  "brand": null,
+  "category": "tops",
+  "description": "The Short Frock is a playful and trendy dress with a shorter length. Ideal for casual outings or special occasions, it combines style and comfort for a fashionable look.",
+  "price_usd": 24.99,
+  "discount_percent": 13.45,
+  "rating": 3.23,
+  "stock": 22,
+  "tags": [
+   "clothing",
+   "dresses"
+  ],
+  "images": [
+   "/static/catalog/dj-165-short-frock-0.jpg",
+   "/static/catalog/dj-165-short-frock-1.jpg",
+   "/static/catalog/dj-165-short-frock-2.jpg",
+   "/static/catalog/dj-165-short-frock-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/166",
+  "title": "Tartan Dress",
+  "brand": null,
+  "category": "tops",
+  "description": "The Tartan Dress features a classic tartan pattern, bringing a timeless and sophisticated touch to your wardrobe. Perfect for fall and winter, it adds a hint of traditional charm.",
+  "price_usd": 39.99,
+  "discount_percent": 12.95,
+  "rating": 4.05,
+  "stock": 73,
+  "tags": [
+   "clothing",
+   "dresses"
+  ],
+  "images": [
+   "/static/catalog/dj-166-tartan-dress-0.jpg",
+   "/static/catalog/dj-166-tartan-dress-1.jpg",
+   "/static/catalog/dj-166-tartan-dress-2.jpg",
+   "/static/catalog/dj-166-tartan-dress-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/172",
+  "title": "Blue Women's Handbag",
+  "brand": "Fashionista",
+  "category": "womens-bags",
+  "description": "The Blue Women's Handbag is a stylish and spacious accessory for everyday use. With a vibrant blue color and multiple compartments, it combines fashion and functionality.",
+  "price_usd": 49.99,
+  "discount_percent": 17.88,
+  "rating": 2.92,
+  "stock": 76,
+  "tags": [
+   "fashion accessories",
+   "handbags"
+  ],
+  "images": [
+   "/static/catalog/dj-172-blue-women-s-handbag-0.jpg",
+   "/static/catalog/dj-172-blue-women-s-handbag-1.jpg",
+   "/static/catalog/dj-172-blue-women-s-handbag-2.jpg",
+   "/static/catalog/dj-172-blue-women-s-handbag-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/173",
+  "title": "Heshe Women's Leather Bag",
+  "brand": "Heshe",
+  "category": "womens-bags",
+  "description": "The Heshe Women's Leather Bag is a luxurious and high-quality leather bag for the sophisticated woman. With a timeless design and durable craftsmanship, it's a versatile accessory.",
+  "price_usd": 129.99,
+  "discount_percent": 3.87,
+  "rating": 4.92,
+  "stock": 99,
+  "tags": [
+   "fashion accessories",
+   "leather bags"
+  ],
+  "images": [
+   "/static/catalog/dj-173-heshe-women-s-leather-bag-0.jpg",
+   "/static/catalog/dj-173-heshe-women-s-leather-bag-1.jpg",
+   "/static/catalog/dj-173-heshe-women-s-leather-bag-2.jpg",
+   "/static/catalog/dj-173-heshe-women-s-leather-bag-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/174",
+  "title": "Prada Women Bag",
+  "brand": "Prada",
+  "category": "womens-bags",
+  "description": "The Prada Women Bag is an iconic designer bag that exudes elegance and luxury. Crafted with precision and featuring the Prada logo, it's a statement piece for fashion enthusiasts.",
+  "price_usd": 599.99,
+  "discount_percent": 14.09,
+  "rating": 2.71,
+  "stock": 75,
+  "tags": [
+   "fashion accessories",
+   "designer bags"
+  ],
+  "images": [
+   "/static/catalog/dj-174-prada-women-bag-0.jpg",
+   "/static/catalog/dj-174-prada-women-bag-1.jpg",
+   "/static/catalog/dj-174-prada-women-bag-2.jpg",
+   "/static/catalog/dj-174-prada-women-bag-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/175",
+  "title": "White Faux Leather Backpack",
+  "brand": "Urban Chic",
+  "category": "womens-bags",
+  "description": "The White Faux Leather Backpack is a trendy and practical backpack for the modern woman. With a sleek white design and ample storage space, it's perfect for both casual and on-the-go styles.",
+  "price_usd": 39.99,
+  "discount_percent": 15.2,
+  "rating": 3.36,
+  "stock": 39,
+  "tags": [
+   "fashion accessories",
+   "backpacks"
+  ],
+  "images": [
+   "/static/catalog/dj-175-white-faux-leather-backpack-0.jpg",
+   "/static/catalog/dj-175-white-faux-leather-backpack-1.jpg",
+   "/static/catalog/dj-175-white-faux-leather-backpack-2.jpg",
+   "/static/catalog/dj-175-white-faux-leather-backpack-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/176",
+  "title": "Women Handbag Black",
+  "brand": "Elegance Collection",
+  "category": "womens-bags",
+  "description": "The Women Handbag in Black is a classic and versatile accessory that complements various outfits. With a timeless black color and functional design, it's a must-have in every woman's wardrobe.",
+  "price_usd": 59.99,
+  "discount_percent": 11.63,
+  "rating": 2.89,
+  "stock": 11,
+  "tags": [
+   "fashion accessories",
+   "handbags"
+  ],
+  "images": [
+   "/static/catalog/dj-176-women-handbag-black-0.jpg",
+   "/static/catalog/dj-176-women-handbag-black-1.jpg",
+   "/static/catalog/dj-176-women-handbag-black-2.jpg",
+   "/static/catalog/dj-176-women-handbag-black-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/177",
+  "title": "Black Women's Gown",
+  "brand": null,
+  "category": "womens-dresses",
+  "description": "The Black Women's Gown is an elegant and timeless evening gown. With a sleek black design, it's perfect for formal events and special occasions, exuding sophistication and style.",
+  "price_usd": 129.99,
+  "discount_percent": 10.48,
+  "rating": 3.64,
+  "stock": 25,
+  "tags": [
+   "clothing",
+   "gowns"
+  ],
+  "images": [
+   "/static/catalog/dj-177-black-women-s-gown-0.jpg",
+   "/static/catalog/dj-177-black-women-s-gown-1.jpg",
+   "/static/catalog/dj-177-black-women-s-gown-2.jpg",
+   "/static/catalog/dj-177-black-women-s-gown-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/178",
+  "title": "Corset Leather With Skirt",
+  "brand": null,
+  "category": "womens-dresses",
+  "description": "The Corset Leather With Skirt is a bold and edgy ensemble that combines a stylish corset with a matching skirt. Ideal for fashion-forward individuals, it makes a statement at any event.",
+  "price_usd": 89.99,
+  "discount_percent": 16.26,
+  "rating": 3.05,
+  "stock": 30,
+  "tags": [
+   "clothing",
+   "corsets",
+   "skirts"
+  ],
+  "images": [
+   "/static/catalog/dj-178-corset-leather-with-skirt-0.jpg",
+   "/static/catalog/dj-178-corset-leather-with-skirt-1.jpg",
+   "/static/catalog/dj-178-corset-leather-with-skirt-2.jpg",
+   "/static/catalog/dj-178-corset-leather-with-skirt-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/179",
+  "title": "Corset With Black Skirt",
+  "brand": null,
+  "category": "womens-dresses",
+  "description": "The Corset With Black Skirt is a chic and versatile outfit that pairs a fashionable corset with a classic black skirt. It offers a trendy and coordinated look for various occasions.",
+  "price_usd": 79.99,
+  "discount_percent": 15.06,
+  "rating": 4.52,
+  "stock": 33,
+  "tags": [
+   "clothing",
+   "corsets",
+   "skirts"
+  ],
+  "images": [
+   "/static/catalog/dj-179-corset-with-black-skirt-0.jpg",
+   "/static/catalog/dj-179-corset-with-black-skirt-1.jpg",
+   "/static/catalog/dj-179-corset-with-black-skirt-2.jpg",
+   "/static/catalog/dj-179-corset-with-black-skirt-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/180",
+  "title": "Dress Pea",
+  "brand": null,
+  "category": "womens-dresses",
+  "description": "The Dress Pea is a stylish and comfortable dress with a pea pattern. Perfect for casual outings, it adds a playful and fun element to your wardrobe, making it a great choice for day-to-day wear.",
+  "price_usd": 49.99,
+  "discount_percent": 17.68,
+  "rating": 4.88,
+  "stock": 6,
+  "tags": [
+   "clothing",
+   "dresses"
+  ],
+  "images": [
+   "/static/catalog/dj-180-dress-pea-0.jpg",
+   "/static/catalog/dj-180-dress-pea-1.jpg",
+   "/static/catalog/dj-180-dress-pea-2.jpg",
+   "/static/catalog/dj-180-dress-pea-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/181",
+  "title": "Marni Red & Black Suit",
+  "brand": null,
+  "category": "womens-dresses",
+  "description": "The Marni Red & Black Suit is a sophisticated and fashion-forward suit ensemble. With a combination of red and black tones, it showcases a modern design for a bold and confident look.",
+  "price_usd": 179.99,
+  "discount_percent": 19.02,
+  "rating": 4.48,
+  "stock": 62,
+  "tags": [
+   "clothing",
+   "suits"
+  ],
+  "images": [
+   "/static/catalog/dj-181-marni-red-black-suit-0.jpg",
+   "/static/catalog/dj-181-marni-red-black-suit-1.jpg",
+   "/static/catalog/dj-181-marni-red-black-suit-2.jpg",
+   "/static/catalog/dj-181-marni-red-black-suit-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/182",
+  "title": "Green Crystal Earring",
+  "brand": null,
+  "category": "womens-jewellery",
+  "description": "The Green Crystal Earring is a dazzling accessory that features a vibrant green crystal. With a classic design, it adds a touch of elegance to your ensemble, perfect for formal or special occasions.",
+  "price_usd": 29.99,
+  "discount_percent": 15.24,
+  "rating": 3.96,
+  "stock": 54,
+  "tags": [
+   "fashion accessories",
+   "earrings"
+  ],
+  "images": [
+   "/static/catalog/dj-182-green-crystal-earring-0.jpg",
+   "/static/catalog/dj-182-green-crystal-earring-1.jpg",
+   "/static/catalog/dj-182-green-crystal-earring-2.jpg",
+   "/static/catalog/dj-182-green-crystal-earring-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/183",
+  "title": "Green Oval Earring",
+  "brand": null,
+  "category": "womens-jewellery",
+  "description": "The Green Oval Earring is a stylish and versatile accessory with a unique oval shape. Whether for casual or dressy occasions, its green hue and contemporary design make it a standout piece.",
+  "price_usd": 24.99,
+  "discount_percent": 15.18,
+  "rating": 3.57,
+  "stock": 73,
+  "tags": [
+   "fashion accessories",
+   "earrings"
+  ],
+  "images": [
+   "/static/catalog/dj-183-green-oval-earring-0.jpg",
+   "/static/catalog/dj-183-green-oval-earring-1.jpg",
+   "/static/catalog/dj-183-green-oval-earring-2.jpg",
+   "/static/catalog/dj-183-green-oval-earring-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/184",
+  "title": "Tropical Earring",
+  "brand": null,
+  "category": "womens-jewellery",
+  "description": "The Tropical Earring is a fun and playful accessory inspired by tropical elements. Featuring vibrant colors and a lively design, it's perfect for adding a touch of summer to your look.",
+  "price_usd": 19.99,
+  "discount_percent": 0.76,
+  "rating": 4.4,
+  "stock": 1,
+  "tags": [
+   "fashion accessories",
+   "earrings"
+  ],
+  "images": [
+   "/static/catalog/dj-184-tropical-earring-0.jpg",
+   "/static/catalog/dj-184-tropical-earring-1.jpg",
+   "/static/catalog/dj-184-tropical-earring-2.jpg",
+   "/static/catalog/dj-184-tropical-earring-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/185",
+  "title": "Black & Brown Slipper",
+  "brand": "Comfort Trends",
+  "category": "womens-shoes",
+  "description": "The Black & Brown Slipper is a comfortable and stylish choice for casual wear. Featuring a blend of black and brown colors, it adds a touch of sophistication to your relaxation.",
+  "price_usd": 19.99,
+  "discount_percent": 3.33,
+  "rating": 2.53,
+  "stock": 3,
+  "tags": [
+   "footwear",
+   "slippers"
+  ],
+  "images": [
+   "/static/catalog/dj-185-black-brown-slipper-0.jpg",
+   "/static/catalog/dj-185-black-brown-slipper-1.jpg",
+   "/static/catalog/dj-185-black-brown-slipper-2.jpg",
+   "/static/catalog/dj-185-black-brown-slipper-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/186",
+  "title": "Calvin Klein Heel Shoes",
+  "brand": "Calvin Klein",
+  "category": "womens-shoes",
+  "description": "Calvin Klein Heel Shoes are elegant and sophisticated, designed for formal occasions. With a classic design and high-quality materials, they complement your stylish ensemble.",
+  "price_usd": 79.99,
+  "discount_percent": 3.19,
+  "rating": 4.92,
+  "stock": 93,
+  "tags": [
+   "footwear",
+   "heel shoes"
+  ],
+  "images": [
+   "/static/catalog/dj-186-calvin-klein-heel-shoes-0.jpg",
+   "/static/catalog/dj-186-calvin-klein-heel-shoes-1.jpg",
+   "/static/catalog/dj-186-calvin-klein-heel-shoes-2.jpg",
+   "/static/catalog/dj-186-calvin-klein-heel-shoes-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/187",
+  "title": "Golden Shoes Woman",
+  "brand": "Fashion Diva",
+  "category": "womens-shoes",
+  "description": "The Golden Shoes for Women are a glamorous choice for special occasions. Featuring a golden hue and stylish design, they add a touch of luxury to your outfit.",
+  "price_usd": 49.99,
+  "discount_percent": 13.93,
+  "rating": 3.26,
+  "stock": 88,
+  "tags": [
+   "footwear",
+   "women's shoes"
+  ],
+  "images": [
+   "/static/catalog/dj-187-golden-shoes-woman-0.jpg",
+   "/static/catalog/dj-187-golden-shoes-woman-1.jpg",
+   "/static/catalog/dj-187-golden-shoes-woman-2.jpg",
+   "/static/catalog/dj-187-golden-shoes-woman-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/188",
+  "title": "Pampi Shoes",
+  "brand": "Pampi",
+  "category": "womens-shoes",
+  "description": "Pampi Shoes offer a blend of comfort and style for everyday use. With a versatile design, they are suitable for various casual occasions, providing a trendy and relaxed look.",
+  "price_usd": 29.99,
+  "discount_percent": 14.14,
+  "rating": 3.05,
+  "stock": 49,
+  "tags": [
+   "footwear",
+   "casual shoes"
+  ],
+  "images": [
+   "/static/catalog/dj-188-pampi-shoes-0.jpg",
+   "/static/catalog/dj-188-pampi-shoes-1.jpg",
+   "/static/catalog/dj-188-pampi-shoes-2.jpg",
+   "/static/catalog/dj-188-pampi-shoes-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/189",
+  "title": "Red Shoes",
+  "brand": "Fashion Express",
+  "category": "womens-shoes",
+  "description": "The Red Shoes make a bold statement with their vibrant red color. Whether for a party or a casual outing, these shoes add a pop of color and style to your wardrobe.",
+  "price_usd": 34.99,
+  "discount_percent": 17.69,
+  "rating": 3.25,
+  "stock": 7,
+  "tags": [
+   "footwear",
+   "women's shoes"
+  ],
+  "images": [
+   "/static/catalog/dj-189-red-shoes-0.jpg",
+   "/static/catalog/dj-189-red-shoes-1.jpg",
+   "/static/catalog/dj-189-red-shoes-2.jpg",
+   "/static/catalog/dj-189-red-shoes-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/190",
+  "title": "IWC Ingenieur Automatic Steel",
+  "brand": "IWC",
+  "category": "womens-watches",
+  "description": "The IWC Ingenieur Automatic Steel watch is a durable and sophisticated timepiece. With a stainless steel case and automatic movement, it combines precision and style for watch enthusiasts.",
+  "price_usd": 4999.99,
+  "discount_percent": 9.45,
+  "rating": 2.93,
+  "stock": 90,
+  "tags": [
+   "watches",
+   "luxury watches"
+  ],
+  "images": [
+   "/static/catalog/dj-190-iwc-ingenieur-automatic-steel-0.jpg",
+   "/static/catalog/dj-190-iwc-ingenieur-automatic-steel-1.jpg",
+   "/static/catalog/dj-190-iwc-ingenieur-automatic-steel-2.jpg",
+   "/static/catalog/dj-190-iwc-ingenieur-automatic-steel-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/193",
+  "title": "Watch Gold for Women",
+  "brand": "Fashion Gold",
+  "category": "womens-watches",
+  "description": "The Gold Women's Watch is a stunning accessory that combines luxury and style. Featuring a gold-plated case and a chic design, it adds a touch of glamour to any outfit.",
+  "price_usd": 799.99,
+  "discount_percent": 18.34,
+  "rating": 4.24,
+  "stock": 0,
+  "tags": [
+   "watches",
+   "women's watches"
+  ],
+  "images": [
+   "/static/catalog/dj-193-watch-gold-for-women-0.jpg",
+   "/static/catalog/dj-193-watch-gold-for-women-1.jpg",
+   "/static/catalog/dj-193-watch-gold-for-women-2.jpg",
+   "/static/catalog/dj-193-watch-gold-for-women-3.jpg"
+  ]
+ },
+ {
+  "source": "dummyjson",
+  "source_url": "https://dummyjson.com/products/194",
+  "title": "Women's Wrist Watch",
+  "brand": "Fashion Co.",
+  "category": "womens-watches",
+  "description": "The Women's Wrist Watch is a versatile and fashionable timepiece for everyday wear. With a comfortable strap and a simple yet elegant design, it complements various styles.",
+  "price_usd": 129.99,
+  "discount_percent": 12.6,
+  "rating": 3.52,
+  "stock": 12,
+  "tags": [
+   "watches",
+   "women's watches"
+  ],
+  "images": [
+   "/static/catalog/dj-194-women-s-wrist-watch-0.jpg",
+   "/static/catalog/dj-194-women-s-wrist-watch-1.jpg",
+   "/static/catalog/dj-194-women-s-wrist-watch-2.jpg",
+   "/static/catalog/dj-194-women-s-wrist-watch-3.jpg"
+  ]
+ }
+]

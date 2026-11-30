@@ -4,6 +4,8 @@ __pycache__/
 *.pyc
 *.sqlite3
 .env
+/.admin-password-*/
+/public_url.txt
 .secret_key
 .coverage
 ~$*
@@ -18,3 +20,7 @@ create_academic_report.py
 update_academic_report.py
 create_presentation.py
 generate_report_assets.py
+
+# Co so du lieu chua hash mat khau va shop_secret: tao lai bang seed_data.py, khong dua len Git
+*.db
+app/static/uploads/

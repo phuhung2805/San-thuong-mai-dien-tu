@@ -190,7 +190,7 @@ async function loadAdminDisputes() {
     disputes.forEach(d => {
       const card = document.createElement('div');
       card.className = "p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-xs";
-      const isResolved = d.status === 'RESOLVED_REFUND' || d.status === 'RESOLVED_REJECTED';
+      const isResolved = !['OPEN', 'INVESTIGATING'].includes(d.status);
 
       card.innerHTML = `
         <div class="flex items-center justify-between">
@@ -200,19 +200,22 @@ async function loadAdminDisputes() {
             <span class="text-slate-400 text-[10px]">${new Date(d.created_at).toLocaleString('vi-VN')}</span>
           </div>
           <span class="font-bold text-[10px] ${isResolved ? 'text-slate-500 bg-slate-200' : 'text-amber-800 bg-amber-100'} px-2 py-0.5 rounded">
-            ${d.status}
+            ${escapeText(d.status)}
           </span>
         </div>
-        <div class="text-slate-700">Lý do: <b>${d.reason}</b></div>
-        ${d.notes ? `<div class="text-slate-500 text-[11px]">Chi tiết: <i>${d.notes}</i></div>` : ''}
+        <div class="text-slate-700">Lý do: <b>${escapeText(d.reason)}</b></div>
+        ${d.notes ? `<div class="text-slate-500 text-[11px]">Chi tiết: <i>${escapeText(d.notes)}</i></div>` : ''}
 
         ${!isResolved ? `
           <div class="pt-2 border-t flex items-center justify-end gap-2">
-            <button onclick="resolveDisputeAdmin(${d.id}, 'RESOLVED_REJECTED')" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg font-bold">
-              Bác Khiếu Nại (Trả Tiền Cho Shop)
+            <button onclick="resolveDisputeAdmin(${d.id}, 'REJECT_DISPUTE')" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg font-bold">
+              Bác Khiếu Nại
             </button>
-            <button onclick="resolveDisputeAdmin(${d.id}, 'RESOLVED_REFUND')" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-lg font-bold shadow">
-              Chấp Nhận (Hoàn 100% Escrow Cho Khách)
+            <button onclick="resolveDisputeAdmin(${d.id}, 'FLAG_FRAUD')" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white rounded-lg font-bold">
+              Gian Lận (Hoàn Tiền + Gắn Cờ Shop)
+            </button>
+            <button onclick="resolveDisputeAdmin(${d.id}, 'REFUND_BUYER')" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-lg font-bold shadow">
+              Chấp Nhận (Hoàn 100% Cho Khách)
             </button>
           </div>
         ` : `
@@ -240,8 +243,8 @@ async function resolveDisputeAdmin(disputeId, decision) {
         'Authorization': `Bearer ${ADMIN_TOKEN}`
       },
       body: JSON.stringify({
-        decision: decision,
-        resolution_notes: notes
+        action: decision,
+        admin_notes: notes
       })
     });
 
@@ -272,7 +275,7 @@ async function loadAdminAuditLogs() {
       row.className = "p-2 bg-slate-50 border border-slate-100 rounded-lg flex items-center justify-between text-[11px]";
       row.innerHTML = `
         <div class="flex items-center gap-2">
-          <span class="font-mono text-indigo-700 font-bold bg-indigo-50 px-1.5 py-0.2 rounded">${l.event_type}</span>
+          <span class="font-mono text-indigo-700 font-bold bg-indigo-50 px-1.5 py-0.2 rounded">${escapeText(l.event_type)}</span>
           <span class="text-slate-600 truncate max-w-[400px]">${readableAuditDetails(l.details)}</span>
         </div>
         <span class="text-slate-400 font-mono text-[10px] shrink-0">${new Date(l.created_at).toLocaleTimeString('vi-VN')}</span>
@@ -285,7 +288,7 @@ async function loadAdminAuditLogs() {
 async function loadAdminFraudScores() {
   const container = document.getElementById('admin-fraud-list');
   try {
-    const res = await fetch('/api/admin/fraud-scores', {
+    const res = await fetch('/api/admin/flagged-users', {
       headers: { 'Authorization': `Bearer ${ADMIN_TOKEN}` }
     });
     if (!res.ok) return;
@@ -298,8 +301,8 @@ async function loadAdminFraudScores() {
       row.className = `p-3 rounded-xl border flex items-center justify-between text-xs ${isHighRisk ? 'bg-rose-50 border-rose-200 text-rose-900' : 'bg-slate-50 border-slate-200'}`;
       row.innerHTML = `
         <div>
-          <div class="font-bold">${u.full_name} <span class="font-normal text-slate-500">(${u.email})</span></div>
-          <div class="text-[11px] text-slate-500">Vai trò: <b>${u.role}</b> • Tỷ lệ hoàn tất QR: <b>${u.qr_handshake_rate}%</b></div>
+          <div class="font-bold">${escapeText(u.full_name)} <span class="font-normal text-slate-500">(${escapeText(u.email)})</span></div>
+          <div class="text-[11px] text-slate-500">Vai trò: <b>${escapeText(u.role)}</b></div>
         </div>
         <div class="text-right">
           <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${isHighRisk ? 'bg-rose-600 text-white' : 'bg-slate-200 text-slate-700'}">
@@ -339,4 +342,11 @@ function switchAdminTab(tab) {
       btn.className = "px-4 py-2 font-semibold rounded-xl text-slate-600 hover:bg-slate-100";
     }
   });
+}
+
+// Text from users (names, reasons, addresses) must never be parsed as HTML.
+function escapeText(value) {
+  const div = document.createElement('div');
+  div.textContent = value == null ? '' : String(value);
+  return div.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }

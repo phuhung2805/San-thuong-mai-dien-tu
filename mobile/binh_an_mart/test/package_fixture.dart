@@ -1,0 +1,15 @@
+Map<String, dynamic> packageJson() => {
+  'package_id': 17,
+  'order_id': 208,
+  'shop_name': 'Bình An Mart',
+  'shop_address': '20 Nguyễn Trãi',
+  'delivery_address': '***, Quận 5',
+  'masked_phone': '09*****123',
+  'package_status': 'CREATED',
+  'order_status': 'PACKED',
+  'failed_reason': null,
+  'final_amount': 125000.0,
+  'payment_method': 'COD',
+  'created_at': '2026-11-30T07:00:00',
+  'verified_at': null,
+};

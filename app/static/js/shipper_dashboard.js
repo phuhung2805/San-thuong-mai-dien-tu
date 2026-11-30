@@ -201,6 +201,11 @@ function renderShipperPackages() {
             Chờ khách quét tem nhận hàng
           </div>
         ` : ''}
+        ${p.status === 'FAILED' ? `
+          <button onclick="reattemptDelivery(${p.id})" class="col-span-2 px-3.5 py-3 md:py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl">
+            Giao lại
+          </button>
+        ` : ''}
       </div>
     `;
     container.appendChild(card);
@@ -356,14 +361,15 @@ async function submitFailDelivery() {
   const notes = document.getElementById('fail-notes').value.trim();
 
   try {
-    const res = await fetch(`/api/shipper/packages/${selectedFailPackageId}/fail-delivery`, {
+    const res = await fetch('/api/shipper/delivery-failed', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${SHIPPER_TOKEN}`
       },
       body: JSON.stringify({
-        failure_reason: reason,
+        package_id: selectedFailPackageId,
+        reason: reason,
         notes: notes
       })
     });
@@ -375,6 +381,23 @@ async function submitFailDelivery() {
 
     showToast("Đã ghi nhận giao hàng thất bại & cập nhật trạng thái đơn!", "info");
     closeFailDeliveryModal();
+    await loadShipperPackages();
+  } catch (err) {
+    showToast(err.message, "error");
+  }
+}
+
+async function reattemptDelivery(pkgId) {
+  try {
+    const res = await fetch(`/api/shipper/packages/${pkgId}/reattempt`, {
+      method: 'POST',
+      headers: { 'Authorization': `Bearer ${SHIPPER_TOKEN}` }
+    });
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.detail || "Không thể giao lại");
+    }
+    showToast("Kiện hàng đã chuyển lại sang Đang Vận Chuyển", "success");
     await loadShipperPackages();
   } catch (err) {
     showToast(err.message, "error");

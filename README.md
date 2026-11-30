@@ -1,11 +1,13 @@
 # SECURE MULTI-VENDOR E-COMMERCE PLATFORM v2.0
 ## End-to-End Anti-Tamper Packaging & Escrow Verification System
 
-> Sản phẩm mẫu của đồ án môn Công nghệ Phần mềm: sàn thương mại điện tử đa gian hàng **AnTâm Mart**. Sàn giữ tiền (ký quỹ) cho đến khi người mua quét tem QR xác nhận đã nhận hàng; tem được ký bằng **HMAC-SHA256**; thông tin cá nhân được che trên vận đơn; các thao tác quan trọng được ghi nhật ký.
+> Sản phẩm mẫu của đồ án môn Công nghệ Phần mềm: sàn thương mại điện tử đa gian hàng **Bình An Mart**. Sàn giữ tiền (ký quỹ) cho đến khi người mua quét tem QR xác nhận đã nhận hàng; tem được ký bằng **HMAC-SHA256**; thông tin cá nhân được che trên vận đơn; các thao tác quan trọng được ghi nhật ký.
 >
 > **Giới hạn:** tem chứng minh kiện đúng đơn và đúng Shop, không chứng minh hàng bên trong còn nguyên. Thanh toán và vận chuyển được giả lập.
 
 ---
+
+Xem [hướng dẫn triển khai lên Render, Railway, Fly.io hoặc VPS](docs/DEPLOY.md) để dùng website và ứng dụng Android qua HTTPS.
 
 ## 1. TỔNG QUAN KIẾN TRÚC & NÂNG CẤP 10 MODULES
 
@@ -24,9 +26,14 @@ sequenceDiagram
     Shipper->>Platform: [Handshake 1] Quét QR tại kho Shop (Phát âm thanh Beep)
     Platform->>Platform: Gói hàng: PICKED_UP, Đơn hàng: IN_TRANSIT, Ghi OrderStatusHistory
     Shipper->>Buyer: Vận chuyển đến khách (hoặc Báo Giao Thất Bại nếu không gặp)
-    Buyer->>Platform: [Handshake 2] Quét tem QR bưu kiện bằng Camera (có bật Flash/Đổi cam)
-    Platform->>Platform: Xác thực tem chính hãng -> Chuyển DELIVERED_VERIFIED
-    Platform->>Platform: Tự động giải ngân Escrow: Trừ 5% phí sàn -> Nạp tiền vào ví Shop (Ghi WalletTransaction)
+    Buyer->>Platform: Kiểm tra tem trước khi nhận/trả COD (không đổi trạng thái, không chuyển tiền)
+    Buyer->>Platform: [Handshake 2] Quét tem nhận kiện -> DELIVERED_VERIFIED, sàn vẫn giữ tiền
+    Buyer->>Buyer: Mở hộp, kiểm tra hàng trong thời gian kiểm tra (mặc định 3 ngày)
+    alt Hàng đúng hoặc hết thời gian kiểm tra
+        Platform->>Platform: Giải ngân Escrow: Trừ 5% phí sàn -> Nạp tiền vào ví Shop -> COMPLETED
+    else Hàng có vấn đề
+        Buyer->>Platform: Khiếu nại -> Đóng băng tiền -> Admin phân xử
+    end
     Buyer->>Platform: Đánh giá kèm hình ảnh thực tế (Chặn nghiêm ngặt nếu chưa nhận hàng)
 ```
 
@@ -66,13 +73,32 @@ Mật khẩu chung cho tất cả tài khoản: **`Password123!`**
   7. `shop7@giftstationery.vn` - **Văn Phòng Phẩm & Quà Tặng Hải Phòng** (Ngô Quyền, Hải Phòng)
   8. `shop8@tienichbd.vn` - **Siêu Thị Tiện Ích Bình Dương** (Thủ Dầu Một, Bình Dương)
 
-### Kho 1.305 Sản Phẩm Đa Dạng (5 Đại Danh Mục):
-- **⚡ Điện tử & Công nghệ**: Tai nghe Sony, Apple AirPods, Bàn phím cơ Keychron, Chuột Logitech MX Master, Màn hình 4K, Củ sạc nhanh GaN...
-- **👕 Thời trang nam & nữ**: Áo Polo pique, Áo thun Cotton Compact, Quần jean ống suông, Giày sneaker Biti's/Nike, Balo chống trộm, Đồng hồ Quartz...
-- **🏠 Nhà cửa & Đời sống**: Bình giữ nhiệt inox 316 hiển thị nhiệt độ, Nồi chiên không dầu Rapid Air, Nồi cơm điện cao tần IH, Ghế công thái học lưới, Bàn nâng hạ...
-- **💄 Mỹ phẩm & Chăm sóc cá nhân**: Sữa rửa mặt pH 5.5, Kem chống nắng SPF50+, Serum phục hồi B5 + HA, Tẩy da chết cà phê Đắk Lắk, Nước hoa EDP...
-- **📚 Sách & Văn phòng phẩm**: Sách Clean Code, Designing Data-Intensive Applications, Tư Duy Nhanh Và Chậm, Đắc Nhân Tâm, Bút ký kim loại, Sổ da Vintage...
-- **Tối ưu hiển thị**: Phân trang, nút *"Xem thêm sản phẩm"*, và tìm kiếm autocomplete tức thì.
+Sau khi chạy `seed_extra.py`, có thêm các tài khoản dùng cùng mật khẩu:
+
+| Vai trò | Tài khoản |
+| --- | --- |
+| Người mua | `buyer2@customer.vn`, `buyer3@customer.vn`, `buyer4@customer.vn`, `buyer5@customer.vn`, `buyer6@customer.vn` |
+| Tài xế | `shipper2@fastship.vn`, `shipper3@fastship.vn` |
+| Cửa hàng | `shop9@langsonmart.vn` (Lạng Sơn), `shop10@thienanstore.vn` (Quảng Ngãi), `shop11@nhatrangshop.vn` (Khánh Hòa), `shop12@daklakmart.vn` (Đắk Lắk) |
+
+### Danh mục 606 sản phẩm có ảnh lưu tại máy
+
+- **Điện tử & Công nghệ** gồm tai nghe, điện thoại, ổ cứng và màn hình.
+- **Thời trang nam & nữ** gồm áo, đầm, giày và túi.
+- **Nhà cửa & Đời sống** gồm nội thất, đồ trang trí và dụng cụ nhà bếp.
+- **Mỹ phẩm & Chăm sóc cá nhân** gồm đồ trang điểm, chăm sóc da, chăm sóc tóc và nước hoa.
+- **Sách & Văn phòng phẩm** gồm sách thiếu nhi, tiểu thuyết, sách kỹ thuật và sách kỹ năng.
+- **Bách hóa & Thực phẩm** gồm thực phẩm tươi, đồ khô, đồ ăn vặt và đồ uống.
+- **Thể thao & Dã ngoại** gồm bóng, vợt và trang phục vận động.
+- **Đồng hồ & Phụ kiện** gồm đồng hồ, kính và trang sức.
+
+`data/catalog.json` là nguồn dữ liệu dùng khi nạp danh mục. Mỗi sản phẩm có tên riêng, mô tả được biên tập bằng tiếng Việt, giá demo tính theo VND và ảnh lưu tại `app/static/catalog/`. Tên sách giữ nguyên theo bản ghi của Open Library và ảnh bìa có thể thuộc những ấn bản khác nhau. Xem [nguồn ảnh và giấy phép](app/static/catalog/CREDITS.md).
+
+`tools/fetch_catalog_sources.py` dành cho người phát triển và cần Internet để tải bản ghi vào `data/raw/` và ảnh vào `app/static/catalog/`. Các nguồn đã được tải sẵn. `tools/build_catalog.py` chạy ngoại tuyến và dùng phần biên tập trong `data/*.vi.txt` để dựng lại JSON và tệp ghi nguồn. Thêm `--prune` để xóa ảnh JPEG không dùng trong thư mục danh mục.
+
+```powershell
+.\venv\Scripts\python.exe tools\build_catalog.py --prune
+```
 
 ---
 
@@ -86,16 +112,39 @@ Máy chủ khởi chạy tại:
 - **Giao diện Web Portal**: [http://localhost:8000](http://localhost:8000)
 - **Tài liệu Swagger UI**: [http://localhost:8000/docs](http://localhost:8000/docs)
 
-### Bước 2: Nạp lại dữ liệu mẫu (Seed Data - 1.305 sản phẩm)
+### Bước 2: Nạp dữ liệu mẫu hoặc cập nhật danh mục
+
+`seed_data.py` xóa và tạo lại các bảng. Chỉ chạy bước này trên cơ sở dữ liệu dành cho demo.
+
 ```powershell
 .\venv\Scripts\python.exe seed_data.py
 ```
 
+Bản seed cơ bản nạp 366 sản phẩm. Có thể nạp thêm 4 cửa hàng, 240 sản phẩm dành riêng cho các cửa hàng này và 40 đơn hàng mẫu.
+
+```powershell
+.\venv\Scripts\python.exe seed_extra.py
+```
+
+Trên cơ sở dữ liệu đã khởi tạo có tài khoản riêng, chạy trực tiếp `seed_extra.py`.
+Script chỉ thêm sản phẩm có tên và ảnh chưa được dùng, đồng thời cập nhật tồn kho, số lượng đã bán và số dư ví theo các đơn mẫu.
+Các lần chạy sau bỏ qua bước nạp nếu đã có `buyer2@customer.vn`.
+
+#### Cập nhật danh mục trên cơ sở dữ liệu hiện có
+
+Sao lưu cơ sở dữ liệu và dừng máy chủ trước khi chạy lệnh sau trên cơ sở dữ liệu đã khởi tạo. Lệnh dùng cùng cấu hình `DATABASE_URL` với ứng dụng.
+
+```powershell
+.\venv\Scripts\python.exe refresh_catalog.py
+```
+
+Lệnh giữ ID, cửa hàng và tồn kho của sản phẩm từng có đơn hàng hoặc đánh giá, đồng thời thay thông tin hiển thị bằng mục tương ứng trong danh mục. Lệnh xóa các sản phẩm ngoài danh mục nếu chưa có đơn hoặc đánh giá, rồi bổ sung các mục còn thiếu. Đơn hàng giữ đơn giá đã ghi lúc mua. Các lần chạy sau trên dữ liệu đã cập nhật sẽ báo 0 thay đổi.
+
 ### Bước 3: Chạy bộ kiểm thử tự động
 ```powershell
-.\venv\Scripts\python.exe -m pytest --cov=app
+.\venv\Scripts\python.exe -m pytest -q -p no:warnings
 ```
-38 ca kiểm thử (đầu cuối, xác thực tem, mô phỏng tấn công, cửa hàng), độ phủ 86%. `conftest.py` buộc kiểm thử chạy trên cơ sở dữ liệu tạm nên không ảnh hưởng dữ liệu thật.
+61 ca kiểm thử bao gồm luồng đầu cuối, xác thực tem, ký quỹ, cửa hàng và tính toàn vẹn của danh mục khi nạp hoặc cập nhật dữ liệu. `conftest.py` buộc kiểm thử chạy trên cơ sở dữ liệu tạm nên không ảnh hưởng dữ liệu thật.
 
 Đo thời gian phản hồi khi máy chủ đang chạy:
 ```powershell
@@ -103,8 +152,11 @@ Máy chủ khởi chạy tại:
 ```
 
 ### Ghi chú khi chạy
-- **Camera:** trình duyệt chỉ cho dùng camera trên `localhost` hoặc HTTPS. Để thử trên điện thoại, cần một đường dẫn HTTPS (ví dụ ngrok hoặc Cloudflare Tunnel). Không có camera thì dùng nút **Sao Chép Mã Token** ở vận đơn của Shop rồi dán vào ô nhập mã.
-- **Ứng dụng tài xế:** mở `/shipper` trên điện thoại qua HTTPS rồi chọn "Thêm vào màn hình chính" để cài dạng PWA.
+- **Ứng dụng Android Bình An Mart** dùng chung cho người mua, gian hàng và tài xế. Xem [hướng dẫn cài APK, kết nối máy chủ LAN và dùng tài khoản trình diễn](mobile/binh_an_mart/README.md).
+- **Camera trên web:** trình duyệt chỉ cho dùng camera trên `localhost` hoặc HTTPS. Để thử trên điện thoại, cần một đường dẫn HTTPS (ví dụ ngrok hoặc Cloudflare Tunnel). Không có camera thì dùng nút **Sao Chép Mã Token** ở vận đơn của Shop rồi dán vào ô nhập mã.
+- **Trang web tài xế:** mở `/shipper` trên điện thoại qua HTTPS rồi chọn "Thêm vào màn hình chính" để cài dạng PWA.
 - **Quên mật khẩu:** chưa gửi email thật, token được ghi vào log của máy chủ.
 - **Khóa bí mật:** lần chạy đầu tự sinh tệp `.secret_key` (không đưa lên Git); có thể đặt qua biến môi trường `SECRET_KEY`.
+- **Thời gian kiểm tra hàng:** mặc định 3 ngày, đổi bằng biến môi trường `INSPECTION_DAYS`. Máy chủ tự giải ngân các đơn hết hạn mỗi 10 phút; Admin có thể chạy ngay qua `POST /api/admin/release-due-escrows`.
+- **Cơ sở dữ liệu:** `ecommerce_escrow.db` không còn được đưa lên Git (chứa hash mật khẩu và khóa của Shop). Chạy `seed_data.py` để tạo lại.
 - **Sơ đồ UML:** chạy `report_assets/make_diagrams.py` để vẽ lại.

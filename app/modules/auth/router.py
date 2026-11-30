@@ -5,6 +5,7 @@ import datetime
 from collections import defaultdict
 from fastapi import APIRouter, Depends, HTTPException, status, Request, Response
 from sqlalchemy.orm import Session
+from app.config import settings
 from app.database import get_db
 from app.models import User, Shop, UserRole, AuditLog
 from app.schemas import (
@@ -48,8 +49,29 @@ def clear_failed_attempts(key: str):
         del FAILED_LOGIN_ATTEMPTS[key]
 
 
+def secure_cookie(request: Request) -> bool:
+    return settings.IS_PRODUCTION or request.url.scheme == "https"
+
+
+def issue_session(user: User, request: Request, response: Response) -> str:
+    """A JWT bound to the user's current token_version, also set as a cookie for page navigation."""
+    token = create_access_token({
+        "sub": str(user.id), "role": user.role, "email": user.email, "tv": user.token_version or 0
+    })
+    response.set_cookie(
+        key="access_token", value=token, secure=secure_cookie(request),
+        httponly=False, max_age=86400, samesite="lax",
+    )
+    return token
+
+
+def revoke_sessions(user: User):
+    """Every token issued before this call stops working."""
+    user.token_version = (user.token_version or 0) + 1
+
+
 @router.post("/register", response_model=TokenResponse)
-def register_user(req: UserRegister, response: Response, db: Session = Depends(get_db)):
+def register_user(req: UserRegister, request: Request, response: Response, db: Session = Depends(get_db)):
     # Check existing email
     existing_user = db.query(User).filter(User.email == req.email.lower()).first()
     if existing_user:
@@ -88,9 +110,7 @@ def register_user(req: UserRegister, response: Response, db: Session = Depends(g
         db.add(shop)
         db.commit()
 
-    token = create_access_token({"sub": str(new_user.id), "role": new_user.role, "email": new_user.email})
-    if response:
-        response.set_cookie(key="access_token", value=f"Bearer {token}", httponly=False, max_age=86400, samesite="lax")
+    token = issue_session(new_user, request, response)
     return TokenResponse(
         access_token=token,
         user_id=new_user.id,
@@ -101,7 +121,7 @@ def register_user(req: UserRegister, response: Response, db: Session = Depends(g
 
 @router.post("/login", response_model=TokenResponse)
 def login_user(req: UserLogin, request: Request, response: Response, db: Session = Depends(get_db)):
-    client_ip = request.client.host if request.client else "127.0.0.1"
+    client_ip = request.client.host if request.client else "unknown"
     rate_limit_key = f"{client_ip}:{req.email.lower()}"
 
     # Enforce Anti-Brute Force Rate Limiting
@@ -125,9 +145,7 @@ def login_user(req: UserLogin, request: Request, response: Response, db: Session
     # Login successful -> reset failed counter
     clear_failed_attempts(rate_limit_key)
 
-    token = create_access_token({"sub": str(user.id), "role": user.role, "email": user.email})
-    if response:
-        response.set_cookie(key="access_token", value=f"Bearer {token}", httponly=False, max_age=86400, samesite="lax")
+    token = issue_session(user, request, response)
     return TokenResponse(
         access_token=token,
         user_id=user.id,
@@ -137,8 +155,8 @@ def login_user(req: UserLogin, request: Request, response: Response, db: Session
     )
 
 @router.post("/logout")
-def logout_user(response: Response):
-    response.delete_cookie(key="access_token")
+def logout_user(request: Request, response: Response):
+    response.delete_cookie(key="access_token", secure=secure_cookie(request))
     return {"success": True, "message": "Đã đăng xuất thành công"}
 
 @router.get("/me", response_model=UserResponse)
@@ -148,6 +166,8 @@ def get_current_user_profile(user: User = Depends(get_current_user)):
 @router.post("/change-password")
 def change_user_password(
     req: ChangePasswordRequest,
+    request: Request,
+    response: Response,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
@@ -158,9 +178,15 @@ def change_user_password(
         raise HTTPException(status_code=400, detail="Mật khẩu mới không được trùng với mật khẩu cũ!")
 
     current_user.password_hash = hash_password(req.new_password)
+    revoke_sessions(current_user)  # Logs out every other device that had the old password.
     db.commit()
 
-    return {"success": True, "message": "Đổi mật khẩu thành công!"}
+    # This device stays signed in with a fresh token.
+    return {
+        "success": True,
+        "message": "Đổi mật khẩu thành công! Các thiết bị khác đã bị đăng xuất.",
+        "access_token": issue_session(current_user, request, response)
+    }
 
 @router.post("/forgot-password")
 def forgot_password_request(
@@ -205,6 +231,7 @@ def reset_password_submit(
         raise HTTPException(status_code=400, detail="Mã token khôi phục không hợp lệ hoặc đã hết hạn!")
 
     user.password_hash = hash_password(req.new_password)
+    revoke_sessions(user)
     user.reset_token = None
     user.reset_token_expiry = None
     db.commit()

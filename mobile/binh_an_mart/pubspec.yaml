@@ -1,0 +1,29 @@
+name: binh_an_mart
+description: Ứng dụng mua sắm, bán hàng và giao nhận Bình An Mart.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_secure_storage: ^11.2.0
+  cached_network_image: ^3.4.1
+  image_picker: ^1.2.2
+  http: ^1.6.0
+  intl: ^0.20.3
+  mobile_scanner: ^7.5.0
+  shared_preferences: ^2.5.6
+  url_launcher: ^6.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

@@ -95,24 +95,32 @@ def test_full_e2e_security_and_escrow_flow():
     assert pickup_res["order_status"] == "IN_TRANSIT"
     print(">>> Handshake 1 successful! Package is PICKED_UP and Order is IN_TRANSIT.")
 
-    print("\n--- [Step 7: Module 4 & 6 - Buyer Safe Verification Handshake 2 & Automated Escrow Release] ---")
-    # Check shop wallet balance before delivery
+    print("\n--- [Step 7: Module 4 & 6 - Check label, Handshake 2, inspection window, Escrow Release] ---")
     res = client.get("/api/shop/profile", headers=shop_headers)
     balance_before = res.json()["wallet_balance"]
 
-    # Buyer scans QR parcel at door
+    # At the door the buyer first checks the label: nothing moves.
+    res = client.post("/api/buyer/check-package", json={"qr_token": qr_token}, headers=buyer_headers)
+    assert res.status_code == 200, res.text
+    assert res.json()["genuine"] is True
+    assert res.json()["order_status"] == "IN_TRANSIT"
+
+    # Accepting the parcel starts the inspection window; the shop is not paid yet.
     res = client.post("/api/buyer/verify-package", json={"qr_token": qr_token}, headers=buyer_headers)
     assert res.status_code == 200, res.text
     verify_res = res.json()
     assert verify_res["order_status"] == "DELIVERED_VERIFIED"
-    assert verify_res["escrow_released"] is True
-    print(">>> Handshake 2 verified! Order is DELIVERED_VERIFIED.")
+    assert verify_res["escrow_released"] is False
+    assert client.get("/api/shop/profile", headers=shop_headers).json()["wallet_balance"] == balance_before
+    print(">>> Handshake 2 verified! Order is DELIVERED_VERIFIED, money still held for inspection.")
 
-    # Check shop wallet balance after delivery
-    res = client.get("/api/shop/profile", headers=shop_headers)
-    balance_after = res.json()["wallet_balance"]
+    # The goods are fine: the buyer confirms and the shop is paid.
+    res = client.post(f"/api/buyer/orders/{order_shop1_id}/confirm-receipt", headers=buyer_headers)
+    assert res.status_code == 200, res.text
+    assert res.json()["order_status"] == "COMPLETED"
+    balance_after = client.get("/api/shop/profile", headers=shop_headers).json()["wallet_balance"]
     assert balance_after > balance_before
-    print(f">>> Automated Escrow Release Verified: Shop balance credited from {balance_before} -> {balance_after} VND!")
+    print(f">>> Escrow released after buyer confirmation: Shop balance {balance_before} -> {balance_after} VND!")
 
     print("\n--- [Step 8: Module 9 - Verified Purchase Review Guardrail] ---")
     # Submitting review on delivered product should succeed
@@ -175,6 +183,11 @@ def test_full_e2e_security_and_escrow_flow():
         "new_password": "NewSecurePassword456!"
     }, headers=buyer_headers)
     assert res.status_code == 200
+    old_headers = buyer_headers
+    buyer_headers = {"Authorization": f"Bearer {res.json()['access_token']}"}
+    # The token from before the change no longer works anywhere.
+    client.cookies.clear()
+    assert client.get("/api/auth/me", headers=old_headers).status_code == 401
     # Change back
     res = client.post("/api/auth/change-password", json={
         "old_password": "NewSecurePassword456!",
@@ -198,6 +211,10 @@ def test_full_e2e_security_and_escrow_flow():
         "new_password": "Password123!"
     })
     assert res.status_code == 200
+    # A reset signs out every session, so log in again.
+    res = client.post("/api/auth/login", json={"email": "buyer@customer.vn", "password": "Password123!"})
+    assert res.status_code == 200, res.text
+    buyer_headers = {"Authorization": f"Bearer {res.json()['access_token']}"}
     print(">>> Change & Forgot/Reset password flows verified.")
 
     print("\n--- [Step 12: Module 2 & 7 - Low Stock Alert & Autocomplete] ---")

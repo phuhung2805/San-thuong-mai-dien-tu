@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#0f172a">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="AnTâm Tài Xế">
+  <meta name="apple-mobile-web-app-title" content="Bình An">
   <link rel="apple-touch-icon" href="/static/icons/shipper-192.png">
 </head>
 <body class="bg-slate-100 min-h-screen flex flex-col justify-between text-slate-800">
@@ -128,7 +128,6 @@
         // Save shipper session
         localStorage.setItem('shipper_token', data.access_token);
         localStorage.setItem('shipper_user', JSON.stringify(data));
-        document.cookie = `access_token=Bearer ${data.access_token}; path=/; max-age=86400; SameSite=Lax`;
 
         window.location.href = '/shipper';
       } catch (err) {

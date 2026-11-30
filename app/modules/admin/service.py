@@ -6,8 +6,10 @@ from app.models import (
 )
 from app.schemas import AdminDashboardStats
 from app.modules.dispute.service import calculate_user_fraud_score
+from app.modules.escrow.service import release_due_escrows
 
 def get_admin_dashboard_metrics(db: Session) -> AdminDashboardStats:
+    release_due_escrows(db)
     # 1. Total GMV: sum of final_amount of valid orders (excluding cancelled)
     gmv = db.query(func.sum(Order.final_amount)).filter(Order.status != OrderStatus.CANCELLED).scalar() or 0.0
 
@@ -31,10 +33,17 @@ def get_admin_dashboard_metrics(db: Session) -> AdminDashboardStats:
     total_orders = db.query(Order).count()
     total_packages = db.query(Package).count()
 
-    # 5. Safe Delivery Rate (%)
-    delivered_count = db.query(Package).filter(Package.status == PackageStatus.DELIVERED).count()
-    verified_count = db.query(Package).filter(Package.verified_at != None).count()
-    safe_rate = 100.0 if delivered_count == 0 else round((verified_count / delivered_count) * 100.0, 1)
+    # 5. Safe Delivery Rate (%): of the parcels whose delivery has finished, the share that reached
+    # the buyer (scanned) without any dispute. Failed deliveries and disputed parcels count against it.
+    finished = db.query(Package).filter(
+        Package.status.in_([PackageStatus.DELIVERED, PackageStatus.DELIVERY_FAILED])
+    ).count()
+    disputed_order_ids = db.query(Dispute.order_id)
+    safe_count = db.query(Package).filter(
+        Package.status == PackageStatus.DELIVERED,
+        Package.order_id.notin_(disputed_order_ids)
+    ).count()
+    safe_rate = 100.0 if finished == 0 else round((safe_count / finished) * 100.0, 1)
 
     # 6. Fraud and Dispute indicators
     dispute_count = db.query(Dispute).count()
@@ -50,6 +59,7 @@ def get_admin_dashboard_metrics(db: Session) -> AdminDashboardStats:
         OrderStatus.PACKED,
         OrderStatus.IN_TRANSIT,
         OrderStatus.DELIVERED_VERIFIED,
+        OrderStatus.COMPLETED,
         OrderStatus.DELIVERY_FAILED,
         OrderStatus.CANCELLED,
         OrderStatus.DISPUTED

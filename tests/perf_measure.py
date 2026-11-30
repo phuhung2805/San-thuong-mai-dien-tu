@@ -68,7 +68,7 @@ def main():
 
         # Each scan needs its own parcel, so create them first and time only the scan.
         rounds = 30
-        tokens = []
+        tokens, order_ids = [], []
         for _ in range(rounds):
             res = client.post("/api/orders/checkout", json=checkout_body, headers=buyer)
             res.raise_for_status()
@@ -76,9 +76,19 @@ def main():
             token = client.post(f"/api/shop/orders/{order_id}/pack", headers=shop).json()["qr_code_data"]
             client.post("/api/shipper/handshake-pickup", json={"qr_token": token}, headers=shipper).raise_for_status()
             tokens.append(token)
+            order_ids.append(order_id)
+
+        checking = iter(tokens)
+        results["POST /api/buyer/check-package (kiểm tra tem)"] = timed(
+            lambda: client.post("/api/buyer/check-package", json={"qr_token": next(checking)}, headers=buyer),
+            repeat=rounds)
         pending = iter(tokens)
-        results["POST /api/buyer/verify-package (quét tem + giải ngân)"] = timed(
+        results["POST /api/buyer/verify-package (quét tem nhận kiện)"] = timed(
             lambda: client.post("/api/buyer/verify-package", json={"qr_token": next(pending)}, headers=buyer),
+            repeat=rounds)
+        confirming = iter(order_ids)
+        results["POST /api/buyer/orders/{id}/confirm-receipt (xác nhận + giải ngân)"] = timed(
+            lambda: client.post(f"/api/buyer/orders/{next(confirming)}/confirm-receipt", headers=buyer),
             repeat=rounds)
 
     print(json.dumps({"machine": platform.platform(), "python": platform.python_version(), "results": results},

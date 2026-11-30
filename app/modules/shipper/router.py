@@ -5,9 +5,17 @@ from app.database import get_db
 from app.models import User, Package, Order, Shop, PackageStatus, OrderStatus, UserRole
 from app.schemas import QRVerificationRequest, DeliveryFailedRequest
 from app.modules.auth.dependencies import require_role
-from app.modules.shipper.service import process_shipper_pickup, report_delivery_failed
+from app.modules.shipper.service import process_shipper_pickup, report_delivery_failed, reattempt_delivery
+from app.modules.discovery.privacy import mask_street_address
 
 router = APIRouter(prefix="/api/shipper", tags=["Module 3: Shipper Dispatch App"])
+
+
+def address_for(pkg: Package, order: Order, shipper: User) -> str:
+    """Only the shipper who picked the parcel up sees the full street address."""
+    if pkg.shipper_id == shipper.id:
+        return order.shipping_address
+    return mask_street_address(order.shipping_address)
 
 @router.get("/packages")
 def get_shipper_packages(
@@ -44,7 +52,7 @@ def get_shipper_packages(
                 "order_id": order.id,
                 "shop_name": shop.shop_name,
                 "shop_address": shop.address,
-                "delivery_address": order.shipping_address,
+                "delivery_address": address_for(pkg, order, current_user),
                 "masked_phone": order.masked_phone,
                 "package_status": pkg.status,
                 "order_status": order.status,
@@ -78,7 +86,7 @@ def get_available_packages_for_pickup(
                 "order_id": order.id,
                 "shop_name": shop.shop_name,
                 "shop_address": shop.address,
-                "delivery_address": order.shipping_address,
+                "delivery_address": mask_street_address(order.shipping_address),
                 "masked_phone": order.masked_phone,
                 "final_amount": order.final_amount,
                 "payment_method": order.payment_method,
@@ -142,3 +150,15 @@ def shipper_report_failure(
     Module 3: Shipper reports delivery failed (cannot contact, customer requested postponement, etc.)
     """
     return report_delivery_failed(db, current_user, req.package_id, req.reason, req.notes)
+
+
+@router.post("/packages/{package_id}/reattempt")
+def shipper_reattempt_delivery(
+    package_id: int,
+    current_user: User = Depends(require_role([UserRole.SHIPPER])),
+    db: Session = Depends(get_db)
+):
+    """
+    Module 3: After a failed delivery, the same shipper takes the parcel out again (e.g. the buyer asked for another day).
+    """
+    return reattempt_delivery(db, current_user, package_id)

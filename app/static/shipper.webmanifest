@@ -1,6 +1,6 @@
 {
-  "name": "AnTâm Tài Xế",
-  "short_name": "AnTâm Tài Xế",
+  "name": "Bình An Mart Tài Xế",
+  "short_name": "Bình An",
   "description": "Quét tem lấy hàng, xem đơn giao và chỉ đường cho tài xế",
   "start_url": "/shipper",
   "scope": "/shipper",

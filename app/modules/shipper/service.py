@@ -162,3 +162,42 @@ def report_delivery_failed(db: Session, shipper: User, package_id: int, reason: 
         "order_status": order.status,
         "failed_reason": reason
     }
+
+
+def reattempt_delivery(db: Session, shipper: User, package_id: int):
+    """DELIVERY_FAILED -> back in transit with the same shipper, so the buyer can still receive and scan it."""
+    package = db.query(Package).filter(Package.id == package_id).first()
+    if not package:
+        raise HTTPException(status_code=404, detail="Không tìm thấy kiện hàng")
+    if package.shipper_id != shipper.id:
+        raise HTTPException(status_code=403, detail="Bạn không phụ trách kiện hàng này")
+
+    order = db.query(Order).filter(Order.id == package.order_id).first()
+    if package.status != PackageStatus.DELIVERY_FAILED or not order or order.status != OrderStatus.DELIVERY_FAILED:
+        raise HTTPException(status_code=400, detail="Chỉ giao lại được kiện hàng đã báo giao thất bại")
+
+    package.status = PackageStatus.PICKED_UP
+    order.status = OrderStatus.IN_TRANSIT
+    db.add(OrderStatusHistory(
+        order_id=order.id,
+        old_status=OrderStatus.DELIVERY_FAILED,
+        new_status=OrderStatus.IN_TRANSIT,
+        changed_by_user_id=shipper.id,
+        notes=f"Tài xế {shipper.full_name} giao lại kiện hàng (lần trước: {package.failed_reason or 'không rõ lý do'})"
+    ))
+    db.add(AuditLog(
+        event_type="DELIVERY_REATTEMPT",
+        order_id=order.id,
+        package_id=package.id,
+        user_id=shipper.id,
+        details=json.dumps({"action": "Shipper reattempts delivery", "previous_failure": package.failed_reason})
+    ))
+    db.commit()
+    return {
+        "success": True,
+        "message": f"Kiện hàng #{package.id} đã chuyển lại sang trạng thái đang giao",
+        "package_id": package.id,
+        "order_id": order.id,
+        "status": package.status,
+        "order_status": order.status
+    }

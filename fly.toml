@@ -1,0 +1,31 @@
+app = "binh-an-mart-thay-ten"
+primary_region = "sin"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  APP_ENV = "production"
+  PORT = "8000"
+  DATABASE_URL = "sqlite:////data/ecommerce_escrow.db"
+  UPLOAD_DIR = "/data/uploads"
+
+[[mounts]]
+  source = "binh_an_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "off"
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/health"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "90s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

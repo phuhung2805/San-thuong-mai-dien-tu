@@ -87,6 +87,20 @@ def delivered_order(auth):
     return order_id
 
 
+def completed_order(auth):
+    order_id = delivered_order(auth)
+    res = client.post(f"/api/buyer/orders/{order_id}/confirm-receipt", headers=auth["buyer"])
+    assert res.status_code == 200, res.text
+    return order_id
+
+
+def checkout(auth, items, payment_method="WALLET_ESCROW"):
+    return client.post("/api/orders/checkout", json={
+        "items": items, "shipping_address": "Số 99 Đường Xuân Thủy, Cầu Giấy, Hà Nội",
+        "phone": "0912345678", "payment_method": payment_method,
+    }, headers=auth["buyer"])
+
+
 def file_dispute(auth, order_id):
     res = client.post("/api/disputes", json={"order_id": order_id, "reason": "Tráo hàng", "notes": "n"},
                       headers=auth["buyer"])
@@ -124,13 +138,30 @@ def test_forgot_password_reply_does_not_reveal_whether_email_exists():
     assert known.json() == unknown.json()
 
 
-def test_reset_password_still_works_with_delivered_token(stranger):
-    client.post("/api/auth/forgot-password", json={"email": "stranger@test.vn"})
+def test_reset_password_still_works_with_delivered_token():
+    email = "forgetful@test.vn"
+    client.post("/api/auth/register", json={"email": email, "password": PASSWORD, "full_name": "F", "role": "Buyer"})
+    old_session = login(email)
+    client.post("/api/auth/forgot-password", json={"email": email})
     with SessionLocal() as db:
-        token = db.query(User).filter(User.email == "stranger@test.vn").first().reset_token
+        token = db.query(User).filter(User.email == email).first().reset_token
     res = client.post("/api/auth/reset-password", json={"reset_token": token, "new_password": PASSWORD})
     assert res.status_code == 200
-    login("stranger@test.vn")
+    assert client.get("/api/auth/me", headers=old_session).status_code == 401  # Old sessions are signed out.
+    assert client.get("/api/auth/me", headers=login(email)).status_code == 200
+
+
+def test_password_change_revokes_old_tokens():
+    email = "revoke@test.vn"
+    client.post("/api/auth/register", json={"email": email, "password": PASSWORD, "full_name": "R", "role": "Buyer"})
+    stolen = login(email)
+    res = client.post("/api/auth/change-password", json={"old_password": PASSWORD, "new_password": "Another123!"},
+                      headers=stolen)
+    assert res.status_code == 200
+    client.cookies.clear()
+    assert client.get("/api/auth/me", headers=stolen).status_code == 401
+    fresh = {"Authorization": f"Bearer {res.json()['access_token']}"}
+    assert client.get("/api/auth/me", headers=fresh).status_code == 200
 
 
 def test_cannot_self_register_as_admin():
@@ -178,17 +209,38 @@ def test_buyer_and_shipper_apis_do_not_expose_qr_token(auth):
 # ----------------- Dispute abuse -----------------
 
 def test_stranger_cannot_dispute_someone_elses_order(auth, stranger):
-    order_id = new_order(auth)
+    order_id, _ = in_transit_order(auth)
     res = client.post("/api/disputes", json={"order_id": order_id, "reason": "x", "notes": "y"}, headers=stranger)
     assert res.status_code == 403
     assert escrow(auth, order_id)["status"] == "HELD"
 
 
 def test_cannot_open_second_dispute_while_one_is_open(auth):
-    order_id = new_order(auth)
+    order_id, _ = in_transit_order(auth)
     file_dispute(auth, order_id)
     res = client.post("/api/disputes", json={"order_id": order_id, "reason": "x", "notes": "y"}, headers=auth["buyer"])
     assert res.status_code == 409
+
+
+def test_rejected_dispute_cannot_be_filed_again(auth):
+    order_id, _ = in_transit_order(auth)
+    assert resolve(auth, file_dispute(auth, order_id), "REJECT_DISPUTE").status_code == 200
+    res = client.post("/api/disputes", json={"order_id": order_id, "reason": "again", "notes": "y"}, headers=auth["buyer"])
+    assert res.status_code == 409
+
+
+def test_order_not_yet_shipped_cannot_be_disputed(auth):
+    order_id = new_order(auth)
+    res = client.post("/api/disputes", json={"order_id": order_id, "reason": "x", "notes": "y"}, headers=auth["buyer"])
+    assert res.status_code == 400
+    assert escrow(auth, order_id)["status"] == "HELD"
+
+
+def test_completed_order_cannot_be_disputed(auth):
+    order_id = completed_order(auth)
+    res = client.post("/api/disputes", json={"order_id": order_id, "reason": "x", "notes": "y"}, headers=auth["buyer"])
+    assert res.status_code == 400
+    assert escrow(auth, order_id)["status"] == "RELEASED"
 
 
 def test_disputed_order_is_frozen(auth):
@@ -206,40 +258,47 @@ def test_disputed_order_is_frozen(auth):
 
 # ----------------- Money integrity -----------------
 
-def test_rejecting_dispute_after_release_does_not_pay_twice(auth):
-    start = wallet(auth)
+def test_rejected_dispute_on_received_parcel_pays_shop_exactly_once(auth):
     order_id = delivered_order(auth)
-    paid = wallet(auth)
-    assert paid > start
+    start = wallet(auth)
 
     res = resolve(auth, file_dispute(auth, order_id), "REJECT_DISPUTE", "REJECTED")
     assert res.status_code == 200
-    assert wallet(auth) == paid
+    assert wallet(auth) == pytest.approx(start + escrow(auth, order_id)["net_payout"])
     assert escrow(auth, order_id)["status"] == "RELEASED"
+    assert client.get(f"/api/orders/{order_id}", headers=auth["admin"]).json()["status"] == "COMPLETED"
 
-
-def test_held_funds_are_paid_exactly_once_when_dispute_rejected(auth):
-    order_id, _ = in_transit_order(auth)
-    start = wallet(auth)
-    assert resolve(auth, file_dispute(auth, order_id), "RELEASE_TO_SHOP").status_code == 200
+    # Confirming afterwards, or the inspection window ending, pays nothing more.
+    client.post(f"/api/buyer/orders/{order_id}/confirm-receipt", headers=auth["buyer"])
     assert wallet(auth) == pytest.approx(start + escrow(auth, order_id)["net_payout"])
 
 
-@pytest.mark.parametrize("action, status", [("REFUND_BUYER", "RESOLVED"), ("FLAG_FRAUD", "FRAUD_FLAGGED")])
-def test_refund_after_release_takes_payout_back(auth, action, status):
+@pytest.mark.parametrize("action", ["RELEASE_TO_SHOP", "REJECT_DISPUTE"])
+def test_rejected_dispute_on_undelivered_parcel_pays_nothing(auth, action):
+    order_id, token = in_transit_order(auth)
     start = wallet(auth)
+
+    assert resolve(auth, file_dispute(auth, order_id), action).status_code == 200
+
+    assert wallet(auth) == start  # The buyer never got the goods: the shop is not owed anything yet.
+    assert escrow(auth, order_id)["status"] == "HELD"
+    assert client.get(f"/api/orders/{order_id}", headers=auth["admin"]).json()["status"] == "IN_TRANSIT"
+    # Delivery carries on normally.
+    assert client.post("/api/buyer/verify-package", json={"qr_token": token},
+                       headers=auth["buyer"]).json()["order_status"] == "DELIVERED_VERIFIED"
+
+
+@pytest.mark.parametrize("action, status", [("REFUND_BUYER", "RESOLVED"), ("FLAG_FRAUD", "FRAUD_FLAGGED")])
+def test_upheld_dispute_during_inspection_refunds_without_paying_shop(auth, action, status):
     order_id = delivered_order(auth)
-    payout = escrow(auth, order_id)["net_payout"]
-    assert wallet(auth) == pytest.approx(start + payout)
+    start = wallet(auth)
 
     assert resolve(auth, file_dispute(auth, order_id), action, status).status_code == 200
 
-    assert wallet(auth) == pytest.approx(start)
+    assert wallet(auth) == start
     assert escrow(auth, order_id)["status"] == "REFUNDED"
     with SessionLocal() as db:
-        tx = db.query(WalletTransaction).filter_by(order_id=order_id, transaction_type="PAYOUT_CLAWBACK").one()
-        assert tx.amount == pytest.approx(-payout)
-        assert tx.balance_after == pytest.approx(start)
+        assert db.query(WalletTransaction).filter_by(order_id=order_id).count() == 0
 
 
 def test_refund_of_unreleased_funds_does_not_touch_shop_wallet(auth):
@@ -262,7 +321,7 @@ def test_verdict_can_only_be_given_once(auth):
 
 
 def test_unknown_verdict_action_is_rejected(auth):
-    order_id = new_order(auth)
+    order_id, _ = in_transit_order(auth)
     assert resolve(auth, file_dispute(auth, order_id), "PAY_EVERYONE").status_code == 400
 
 
@@ -273,8 +332,13 @@ def test_admin_endpoints_keep_wallet_consistent(auth):
     # Releasing again changes nothing; refunding takes the payout back.
     assert client.post(f"/api/escrow/order/{order_id}/release", headers=auth["admin"]).status_code == 200
     assert wallet(auth) == pytest.approx(start + escrow(auth, order_id)["net_payout"])
+    payout = escrow(auth, order_id)["net_payout"]
     assert client.post(f"/api/escrow/order/{order_id}/refund", headers=auth["admin"]).status_code == 200
     assert wallet(auth) == pytest.approx(start)
+    with SessionLocal() as db:
+        tx = db.query(WalletTransaction).filter_by(order_id=order_id, transaction_type="PAYOUT_CLAWBACK").one()
+        assert tx.amount == pytest.approx(-payout)
+        assert tx.balance_after == pytest.approx(start)
 
     # Funds already refunded can no longer be released to the shop.
     assert client.post(f"/api/escrow/order/{order_id}/release", headers=auth["admin"]).status_code == 409
@@ -321,3 +385,124 @@ def test_admin_metrics_expose_every_figure_the_dashboard_shows(auth):
     for key in ("total_gmv", "total_commission", "net_seller_payout", "total_escrow_holding",
                 "safe_delivery_rate", "open_dispute_count", "status_distribution"):
         assert key in metrics, key
+
+
+
+# ----------------- Bugs found in the design review -----------------
+
+def test_duplicate_cart_lines_cannot_oversell(auth):
+    product_id = shop_product_id(auth)
+    with SessionLocal() as db:
+        db.query(Product).filter_by(id=product_id).update({Product.stock_quantity: 5})
+        db.commit()
+    try:
+        res = checkout(auth, [{"product_id": product_id, "quantity": 5}, {"product_id": product_id, "quantity": 5}])
+        assert res.status_code == 400
+        with SessionLocal() as db:
+            assert db.query(Product).get(product_id).stock_quantity == 5
+    finally:
+        with SessionLocal() as db:
+            db.query(Product).filter_by(id=product_id).update({Product.stock_quantity: 1000})
+            db.commit()
+
+
+def test_concurrent_checkouts_cannot_sell_the_last_unit_twice(auth):
+    from concurrent.futures import ThreadPoolExecutor
+    product_id = shop_product_id(auth)
+    with SessionLocal() as db:
+        db.query(Product).filter_by(id=product_id).update({Product.stock_quantity: 1})
+        db.commit()
+    try:
+        def buy(_):
+            with TestClient(app) as c:
+                return c.post("/api/orders/checkout", json={
+                    "items": [{"product_id": product_id, "quantity": 1}],
+                    "shipping_address": "Số 1 Cầu Giấy, Hà Nội", "phone": "0912345678",
+                }, headers=auth["buyer"]).status_code
+
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            codes = list(pool.map(buy, range(8)))
+        assert codes.count(200) == 1, codes
+        with SessionLocal() as db:
+            assert db.query(Product).get(product_id).stock_quantity == 0
+    finally:
+        with SessionLocal() as db:
+            db.query(Product).filter_by(id=product_id).update({Product.stock_quantity: 1000})
+            db.commit()
+
+
+def test_unknown_payment_method_is_rejected(auth):
+    res = checkout(auth, [{"product_id": shop_product_id(auth), "quantity": 1}], payment_method="I_DID_NOT_PAY")
+    assert res.status_code == 422
+
+
+def test_admin_refund_before_shipping_restores_stock(auth):
+    product_id = shop_product_id(auth)
+    with SessionLocal() as db:
+        before = db.query(Product).get(product_id).stock_quantity
+    order_id = checkout(auth, [{"product_id": product_id, "quantity": 2}]).json()["orders"][0]["order_id"]
+    assert client.post(f"/api/escrow/order/{order_id}/refund", headers=auth["admin"]).status_code == 200
+    with SessionLocal() as db:
+        assert db.query(Product).get(product_id).stock_quantity == before
+
+
+def test_fraud_flag_survives_score_recalculation(auth):
+    order_id = delivered_order(auth)
+    assert resolve(auth, file_dispute(auth, order_id), "FLAG_FRAUD").status_code == 200
+    with SessionLocal() as db:
+        flagged = db.query(User).filter_by(email="shop1@techstore.vn").one().fraud_score
+    assert client.post("/api/admin/recalculate-fraud-scores", headers=auth["admin"]).status_code == 200
+    with SessionLocal() as db:
+        assert db.query(User).filter_by(email="shop1@techstore.vn").one().fraud_score == flagged
+
+
+def test_unassigned_shipper_sees_masked_address(auth):
+    order_id, _ = packed_order(auth)
+    for url in ("/api/shipper/available-packages", "/api/shipper/packages"):
+        rows = client.get(url, headers=auth["shipper"]).json()
+        row = next(r for r in rows if r["order_id"] == order_id)
+        assert "99" not in row["delivery_address"], url
+        assert "Cầu Giấy" in row["delivery_address"]
+
+
+def test_shipper_can_reattempt_a_failed_delivery(auth):
+    order_id, token = in_transit_order(auth)
+    package_id = next(o for o in client.get("/api/buyer/orders", headers=auth["buyer"]).json()
+                      if o["id"] == order_id)["package"]["id"]
+    assert client.post("/api/shipper/delivery-failed", json={"package_id": package_id, "reason": "Vắng nhà"},
+                       headers=auth["shipper"]).status_code == 200
+    res = client.post(f"/api/shipper/packages/{package_id}/reattempt", headers=auth["shipper"])
+    assert res.status_code == 200 and res.json()["order_status"] == "IN_TRANSIT"
+    assert client.post("/api/buyer/verify-package", json={"qr_token": token},
+                       headers=auth["buyer"]).json()["order_status"] == "DELIVERED_VERIFIED"
+
+
+@pytest.mark.parametrize("url", ["/api/disputes/upload-evidence", "/api/shop/upload-image"])
+def test_upload_rejects_non_images_and_oversized_files(auth, url):
+    fake = client.post(url, files={"file": ("photo.png", b"<script>alert(1)</script>", "image/png")},
+                       headers=auth["buyer"])
+    assert fake.status_code == 400
+    huge = client.post(url, files={"file": ("big.png", b"0" * (6 * 1024 * 1024), "image/png")},
+                       headers=auth["buyer"])
+    assert huge.status_code == 413
+
+
+def test_upload_accepts_a_real_image(auth):
+    import io
+    from PIL import Image
+    buf = io.BytesIO()
+    Image.new("RGB", (4, 4), "red").save(buf, format="PNG")
+    res = client.post("/api/disputes/upload-evidence", files={"file": ("x.jpg", buf.getvalue(), "image/jpeg")},
+                      headers=auth["buyer"])
+    assert res.status_code == 200
+    assert res.json()["url"].endswith(".png")  # Extension follows the real content, not the name.
+    import os
+    os.remove(os.path.join("app", "static", "uploads", res.json()["filename"]))
+
+
+def test_safe_delivery_rate_counts_failures(auth):
+    order_id, _ = in_transit_order(auth)
+    package_id = next(o for o in client.get("/api/buyer/orders", headers=auth["buyer"]).json()
+                      if o["id"] == order_id)["package"]["id"]
+    client.post("/api/shipper/delivery-failed", json={"package_id": package_id, "reason": "x"}, headers=auth["shipper"])
+    assert client.get("/api/admin/metrics", headers=auth["admin"]).json()["safe_delivery_rate"] < 100

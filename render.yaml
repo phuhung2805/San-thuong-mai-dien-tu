@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: binh-an-mart
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    # Free plan: no persistent disk, so /data is wiped on every restart or redeploy and the
+    # app re-seeds the demo data on boot. To keep data, switch to a paid plan (e.g. "starter")
+    # and add:
+    #   disk:
+    #     name: binh-an-data
+    #     mountPath: /data
+    #     sizeGB: 1
+    plan: free
+    numInstances: 1
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        value: sqlite:////data/ecommerce_escrow.db
+      - key: UPLOAD_DIR
+        value: /data/uploads
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_DEMO_PASSWORD
+        sync: false

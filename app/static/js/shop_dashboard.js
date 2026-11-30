@@ -89,10 +89,18 @@ async function loadShopOrders() {
       } else if (o.status === 'IN_TRANSIT') {
         statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-800">🚚 Đang vận chuyển</span>`;
       } else if (o.status === 'DELIVERED_VERIFIED') {
-        statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">✅ Đã giao & Giải ngân</span>`;
+        statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">📬 Khách đã nhận • Chờ hết hạn kiểm tra</span>`;
+      } else if (o.status === 'COMPLETED') {
+        statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">✅ Hoàn thành & Đã giải ngân</span>`;
+      } else if (o.status === 'DISPUTED') {
+        statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800">⚠️ Đang khiếu nại</span>`;
+      } else if (o.status === 'CANCELLED') {
+        statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600">Đã hủy</span>`;
+      } else if (o.status === 'DELIVERY_FAILED') {
+        statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800">❌ Giao thất bại</span>`;
       }
 
-      const itemsText = o.items ? o.items.map(it => `${it.product_name || 'SP'} x${it.quantity}`).join(', ') : 'Sản phẩm';
+      const itemsText = o.items ? o.items.map(it => `${escapeText(it.product_name || 'SP')} x${it.quantity}`).join(', ') : 'Sản phẩm';
 
       card.innerHTML = `
         <div class="space-y-1">
@@ -102,7 +110,7 @@ async function loadShopOrders() {
             <span class="text-slate-400 text-[10px]">${new Date(o.created_at).toLocaleString('vi-VN')}</span>
           </div>
           <div class="text-slate-600">Sản phẩm: <b>${itemsText}</b></div>
-          <div class="text-slate-500 text-[11px]">Người nhận: <b>${o.shipping_address}</b> • Phương thức: <b>${o.payment_method}</b></div>
+          <div class="text-slate-500 text-[11px]">Người nhận: <b>${escapeText(o.shipping_address)}</b> • Phương thức: <b>${escapeText(o.payment_method)}</b></div>
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
@@ -229,11 +237,11 @@ async function loadShopProducts(filterLowStock = false) {
       card.innerHTML = `
         <div>
           <div class="flex items-center justify-between">
-            <span class="text-[10px] font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">${p.category}</span>
+            <span class="text-[10px] font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">${escapeText(p.category)}</span>
             <span class="font-extrabold text-sm text-slate-900">${formatCurrency(p.price)}</span>
           </div>
-          <h4 class="font-bold text-slate-800 text-xs mt-1.5 line-clamp-2">${p.name}</h4>
-          <p class="text-slate-500 text-[11px] line-clamp-2 mt-1">${p.description || ''}</p>
+          <h4 class="font-bold text-slate-800 text-xs mt-1.5 line-clamp-2">${escapeText(p.name)}</h4>
+          <p class="text-slate-500 text-[11px] line-clamp-2 mt-1">${escapeText(p.description || '')}</p>
         </div>
         <div class="pt-2 border-t flex items-center justify-between">
           <span class="text-[11px] text-slate-500">Đã bán: <b>${p.sold_count || 0}</b></span>
@@ -350,7 +358,7 @@ async function openWalletLedgerModal() {
       const isCredit = tx.amount >= 0;
       item.innerHTML = `
         <div>
-          <div class="font-bold text-slate-800">${tx.reason || 'Biến động số dư'}</div>
+          <div class="font-bold text-slate-800">${escapeText(tx.description || tx.reason || 'Biến động số dư')}</div>
           <div class="text-[10px] text-slate-400">${new Date(tx.created_at).toLocaleString('vi-VN')}</div>
         </div>
         <div class="text-right">
@@ -369,4 +377,11 @@ async function openWalletLedgerModal() {
 
 function closeWalletLedgerModal() {
   document.getElementById('wallet-ledger-modal').classList.add('hidden');
+}
+
+// Text from users (names, reasons, addresses) must never be parsed as HTML.
+function escapeText(value) {
+  const div = document.createElement('div');
+  div.textContent = value == null ? '' : String(value);
+  return div.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }

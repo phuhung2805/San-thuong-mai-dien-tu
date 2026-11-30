@@ -33,6 +33,7 @@ class PackageStatus:
     CANCELLED = "CANCELLED"
 
 class EscrowStatus:
+    AWAITING_COD = "AWAITING_COD"  # COD order: no money yet, the shipper collects cash on delivery
     HELD = "HELD"
     RELEASED = "RELEASED"
     REFUNDED = "REFUNDED"
@@ -62,6 +63,7 @@ class User(Base):
     phone = Column(String(50), nullable=True)
     role = Column(String(50), nullable=False, default=UserRole.BUYER)
     fraud_score = Column(Integer, default=0)  # Fraud warning score (Module 8)
+    token_version = Column(Integer, nullable=False, default=0)  # Bumped on password change: old JWTs stop working
     reset_token = Column(String(255), nullable=True) # Password reset token (Module 1)
     reset_token_expiry = Column(DateTime, nullable=True)
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
@@ -238,6 +240,7 @@ class EscrowWallet(Base):
     commission_fee = Column(Float, default=0.0)
     net_payout = Column(Float, default=0.0)
     status = Column(String(50), default=EscrowStatus.HELD, index=True)
+    release_at = Column(DateTime, nullable=True)  # End of the buyer's inspection window; paid out automatically after it
     updated_at = Column(DateTime, default=datetime.datetime.utcnow, onupdate=datetime.datetime.utcnow)
 
     # Relationships

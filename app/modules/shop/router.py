@@ -1,6 +1,4 @@
-import os
 import json
-import uuid
 from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, status, UploadFile, File, Query
 from sqlalchemy.orm import Session
@@ -8,13 +6,13 @@ from sqlalchemy import func
 from app.database import get_db
 from app.models import User, Shop, Product, Order, Package, UserRole, Review
 from app.schemas import ProductCreate, ProductResponse, ShopResponse, OrderResponse, PackageResponse
+from app.modules.escrow.service import release_due_escrows
+from app.uploads import save_image_upload
 from app.modules.auth.dependencies import require_role
 from app.modules.shop.service import get_or_create_shop_for_user, pack_order_and_generate_qr
 
 router = APIRouter(prefix="/api/shop", tags=["Module 2: Seller & Anti-Tamper QR"])
 
-UPLOAD_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "static", "uploads")
-os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 def parse_images_list(raw_images: Optional[str]) -> List[str]:
     if not raw_images:
@@ -32,6 +30,7 @@ def get_shop_profile(
     current_user: User = Depends(require_role([UserRole.SHOP, UserRole.ADMIN])),
     db: Session = Depends(get_db)
 ):
+    release_due_escrows(db)
     shop = get_or_create_shop_for_user(db, current_user)
     return shop
 
@@ -118,29 +117,14 @@ async def upload_product_image(
     """
     Module 2 & 8: Multi-image file upload endpoint for product catalog or dispute evidence.
     """
-    ext = os.path.splitext(file.filename)[1].lower()
-    if ext not in [".jpg", ".jpeg", ".png", ".webp", ".gif"]:
-        raise HTTPException(status_code=400, detail="Định dạng file không hỗ trợ. Cho phép: JPG, PNG, WEBP.")
-
-    unique_filename = f"{uuid.uuid4().hex}{ext}"
-    file_path = os.path.join(UPLOAD_DIR, unique_filename)
-
-    with open(file_path, "wb") as f:
-        content = await file.read()
-        f.write(content)
-
-    file_url = f"/static/uploads/{unique_filename}"
-    return {
-        "success": True,
-        "filename": unique_filename,
-        "url": file_url
-    }
+    return await save_image_upload(file)
 
 @router.get("/orders")
 def get_shop_orders(
     current_user: User = Depends(require_role([UserRole.SHOP])),
     db: Session = Depends(get_db)
 ):
+    release_due_escrows(db)
     shop = get_or_create_shop_for_user(db, current_user)
     orders = db.query(Order).filter(Order.shop_id == shop.id).order_by(Order.created_at.desc()).all()
     results = []

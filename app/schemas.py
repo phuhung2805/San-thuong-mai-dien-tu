@@ -1,5 +1,5 @@
 import datetime
-from typing import List, Optional
+from typing import List, Literal, Optional
 from pydantic import BaseModel, EmailStr, Field
 
 # ----------------- Auth & User Schemas -----------------
@@ -109,7 +109,7 @@ class CheckoutRequest(BaseModel):
     phone: str
     buyer_latitude: Optional[float] = 21.0300
     buyer_longitude: Optional[float] = 105.8500
-    payment_method: str = "WALLET_ESCROW"  # COD, WALLET_ESCROW, VNPAY_ESCROW, MOMO_ESCROW
+    payment_method: Literal["COD", "WALLET_ESCROW", "VNPAY_ESCROW", "MOMO_ESCROW"] = "WALLET_ESCROW"
 
 class ShippingQuoteRequest(BaseModel):
     product_ids: List[int]
@@ -231,7 +231,7 @@ class DisputeCreate(BaseModel):
     proof_image: Optional[str] = None
 
 class DisputeResolveRequest(BaseModel):
-    status: str  # RESOLVED, FRAUD_FLAGGED, REJECTED
+    status: Optional[str] = None  # Ignored: the action decides the resulting status. Kept for old clients.
     action: str  # REFUND_BUYER, RELEASE_TO_SHOP, FLAG_FRAUD, REJECT_DISPUTE
     admin_notes: Optional[str] = None
 

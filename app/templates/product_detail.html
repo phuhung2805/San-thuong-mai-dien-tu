@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chi tiết sản phẩm | AnTâm Mart</title>
+  <title>Chi tiết sản phẩm | Bình An Mart</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="/static/js/theme.js"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -17,9 +17,9 @@
 
   <header class="bg-gradient-to-b from-brand-600 to-brand-500 text-white sticky top-0 z-40 shadow">
     <div class="max-w-6xl mx-auto px-3 sm:px-4 py-3 flex items-center gap-3 sm:gap-6">
-      <a href="/" class="flex items-center gap-1.5 shrink-0" aria-label="AnTâm Mart - Trang chủ">
+      <a href="/" class="flex items-center gap-1.5 shrink-0" aria-label="Bình An Mart - Trang chủ">
         <i data-lucide="shield-check" class="w-7 h-7 sm:w-9 sm:h-9"></i>
-        <span class="hidden sm:block text-2xl font-extrabold tracking-tight">AnTâm<span class="font-light">Mart</span></span>
+        <span class="hidden sm:block text-2xl font-extrabold tracking-tight">Bình An<span class="font-light"> Mart</span></span>
       </a>
       <form action="/" class="flex-1 min-w-0 flex bg-white rounded-sm p-0.5 sm:p-1 shadow-sm">
         <input type="text" name="q" placeholder="Tìm sản phẩm, gian hàng..." class="flex-1 min-w-0 px-2.5 text-sm text-slate-800 focus:outline-none">
@@ -140,7 +140,7 @@
     </div>
   </main>
 
-  <footer class="bg-white border-t-4 border-brand-600 py-5 text-center text-xs text-slate-500 mt-6">© 2026 AnTâm Mart • Đồ án môn Công nghệ Phần mềm</footer>
+  <footer class="bg-white border-t-4 border-brand-600 py-5 text-center text-xs text-slate-500 mt-6">© 2026 Bình An Mart • Đồ án môn Công nghệ Phần mềm</footer>
 
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 transition-opacity duration-300 opacity-0 pointer-events-none bg-slate-900/90 text-white text-xs px-4 py-3 rounded">
     <span id="toast-message"></span>
@@ -188,7 +188,7 @@
     }
 
     function renderProduct(p) {
-      document.title = `${p.name} | AnTâm Mart`;
+      document.title = `${p.name} | Bình An Mart`;
       const categoryLink = document.getElementById('breadcrumb-category');
       categoryLink.innerText = p.category;
       categoryLink.href = `/?category=${encodeURIComponent(p.category)}`;

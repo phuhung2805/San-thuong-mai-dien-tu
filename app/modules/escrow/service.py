@@ -1,13 +1,17 @@
+import datetime
+import json
 from sqlalchemy.orm import Session
 from fastapi import HTTPException
 from app.models import EscrowWallet, EscrowStatus, Order, Shop, AuditLog, OrderStatus, WalletTransaction, OrderStatusHistory
-import json
 
 def credit_shop_payout(db: Session, escrow: EscrowWallet, shop: Shop, description: str) -> bool:
     """
     Pays a shop out of escrow, at most once per order, even under concurrent requests.
     Does not commit. Returns False if the payout had already happened.
     """
+    if escrow.status == EscrowStatus.AWAITING_COD:
+        raise HTTPException(status_code=409, detail="Đơn COD chưa thu được tiền mặt, chưa thể giải ngân cho Shop")
+
     commission = round(escrow.amount * (shop.commission_rate or 0.05), 2)
     payout = round(escrow.amount - commission, 2)
 
@@ -87,6 +91,17 @@ def release_escrow_funds(db: Session, order_id: int, admin_user_id: int = None):
 
     credit_shop_payout(db, escrow, shop, f"Giải ngân ký quỹ Đơn #{order_id} qua phán quyết Admin")
 
+    order = db.query(Order).filter(Order.id == order_id).first()
+    if order and order.status == OrderStatus.DELIVERED_VERIFIED:
+        order.status = OrderStatus.COMPLETED
+        db.add(OrderStatusHistory(
+            order_id=order.id,
+            old_status=OrderStatus.DELIVERED_VERIFIED,
+            new_status=OrderStatus.COMPLETED,
+            changed_by_user_id=admin_user_id,
+            notes="Quản trị viên giải ngân trước khi hết thời gian kiểm tra hàng"
+        ))
+
     audit = AuditLog(
         event_type="ESCROW_RELEASED",
         order_id=order_id,
@@ -114,10 +129,13 @@ def refund_escrow_to_buyer(db: Session, order_id: int, admin_user_id: int = None
     if escrow.status == EscrowStatus.REFUNDED:
         return escrow
 
+    from app.modules.order.service import restore_stock_if_unshipped
+
     shop = db.query(Shop).filter(Shop.id == escrow.shop_id).first()
     mark_refunded(db, escrow, shop, f"Thu hồi tiền đã giải ngân Đơn #{order_id} do hoàn tiền cho người mua: {reason}")
     order = db.query(Order).filter(Order.id == order_id).first()
     if order:
+        restore_stock_if_unshipped(db, order)
         old_status = order.status
         order.status = OrderStatus.CANCELLED
         history = OrderStatusHistory(
@@ -143,3 +161,62 @@ def refund_escrow_to_buyer(db: Session, order_id: int, admin_user_id: int = None
     db.commit()
     db.refresh(escrow)
     return escrow
+
+
+def complete_order_and_release(db: Session, order: Order, actor_id, note: str, event: str) -> bool:
+    """
+    Ends the buyer's inspection window: pays the shop and marks the order COMPLETED.
+    Does not commit. Returns False if another request completed the order first.
+    """
+    claimed = db.query(Order).filter(
+        Order.id == order.id, Order.status == OrderStatus.DELIVERED_VERIFIED
+    ).update({Order.status: OrderStatus.COMPLETED}, synchronize_session=False)
+    if not claimed:
+        return False
+    db.refresh(order)
+
+    escrow = db.query(EscrowWallet).filter(EscrowWallet.order_id == order.id).first()
+    shop = db.query(Shop).filter(Shop.id == order.shop_id).first()
+    released = bool(escrow and shop) and credit_shop_payout(db, escrow, shop, f"Giải ngân Đơn #{order.id}: {note}")
+
+    db.add(OrderStatusHistory(
+        order_id=order.id,
+        old_status=OrderStatus.DELIVERED_VERIFIED,
+        new_status=OrderStatus.COMPLETED,
+        changed_by_user_id=actor_id,
+        notes=note
+    ))
+    db.add(AuditLog(
+        event_type=event,
+        order_id=order.id,
+        user_id=actor_id,
+        details=json.dumps({
+            "action": note,
+            "escrow_released": released,
+            "gross_amount": escrow.amount if escrow else 0,
+            "platform_commission": escrow.commission_fee if released else 0,
+            "net_payout_to_seller": escrow.net_payout if released else 0
+        })
+    ))
+    return True
+
+
+def release_due_escrows(db: Session, now: datetime.datetime = None) -> int:
+    """Pays out every order whose inspection window has ended without a dispute. Returns how many."""
+    now = now or datetime.datetime.utcnow()
+    due = db.query(Order).join(EscrowWallet, EscrowWallet.order_id == Order.id).filter(
+        Order.status == OrderStatus.DELIVERED_VERIFIED,
+        EscrowWallet.status == EscrowStatus.HELD,
+        EscrowWallet.release_at != None,
+        EscrowWallet.release_at <= now
+    ).all()
+    count = 0
+    for order in due:
+        if complete_order_and_release(
+            db, order, None,
+            "Hết thời gian kiểm tra hàng mà người mua không khiếu nại, hệ thống tự động giải ngân",
+            "ESCROW_AUTO_RELEASED"
+        ):
+            count += 1
+    db.commit()
+    return count

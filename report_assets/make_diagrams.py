@@ -78,13 +78,13 @@ class Canvas:
 def use_case():
     c = Canvas(1900, 1400)
     c.d.rounded_rectangle([290, 30, 1610, 1370], radius=18, outline=INK, width=3)
-    c.text(950, 62, "Sàn thương mại điện tử AnTâm Mart", 28, True)
+    c.text(950, 62, "Sàn thương mại điện tử Bình An Mart", 28, True)
     w, h = 500, 92
     left_x, right_x = 340, 1060
     buyer = ["Tìm kiếm, xem sản phẩm", "Quản lý giỏ hàng, đặt hàng", "Theo dõi và hủy đơn hàng",
-             "Quét tem xác nhận nhận hàng", "Gửi khiếu nại kèm ảnh", "Đánh giá sản phẩm đã mua"]
+             "Kiểm tra tem, nhận kiện", "Gửi khiếu nại kèm ảnh", "Đánh giá sản phẩm đã mua"]
     shop = ["Quản lý sản phẩm, tồn kho", "Đóng gói, in tem QR", "Xem ví và lịch sử giao dịch"]
-    shipper = ["Xem đơn, chỉ đường", "Quét tem lấy hàng", "Báo giao không thành công"]
+    shipper = ["Xem đơn, chỉ đường", "Quét tem lấy hàng", "Báo thất bại, giao lại"]
     admin = ["Xem thống kê toàn sàn", "Phân xử khiếu nại", "Xem nhật ký kiểm toán", "Tính điểm rủi ro gian lận"]
     bx, sx = 150, 1750
     by, shy, sy, ay = 370, 1090, 340, 980
@@ -135,13 +135,13 @@ def architecture():
 def erd():
     c = Canvas(1900, 1300)
     tables = {
-        "users": (60, 60, ["id (PK)", "email, password_hash", "role, fraud_score"]),
+        "users": (60, 60, ["id (PK)", "email, password_hash", "role, fraud_score, token_version"]),
         "shops": (690, 60, ["id (PK)", "owner_id (FK)", "shop_secret, wallet_balance"]),
         "products": (1330, 60, ["id (PK)", "shop_id (FK)", "price, original_price, stock"]),
         "orders": (690, 420, ["id (PK)", "buyer_id, shop_id (FK)", "status, final_amount"]),
         "order_items": (1330, 420, ["id (PK)", "order_id, product_id (FK)", "quantity, unit_price"]),
         "packages": (60, 420, ["id (PK)", "order_id, shipper_id (FK)", "qr_code_data, status"]),
-        "escrow_wallets": (690, 780, ["id (PK)", "order_id, shop_id (FK)", "amount, status, net_payout"]),
+        "escrow_wallets": (690, 780, ["id (PK)", "order_id, shop_id (FK)", "amount, status, release_at"]),
         "wallet_transactions": (1330, 780, ["id (PK)", "shop_id, order_id (FK)", "amount, balance_after"]),
         "disputes": (60, 780, ["id (PK)", "order_id, reporter_id (FK)", "reason, status"]),
         "reviews": (1330, 1060, ["id (PK)", "product_id, order_id (FK)", "rating, comment"]),
@@ -181,9 +181,9 @@ def state_machine():
     }
     names = {
         "PENDING": "PENDING\nChờ COD", "PAID_ESCROW": "PAID_ESCROW\nSàn giữ tiền", "PACKED": "PACKED\nĐã dán tem",
-        "IN_TRANSIT": "IN_TRANSIT\nĐang giao", "DELIVERED_VERIFIED": "DELIVERED_VERIFIED\nĐã nhận, giải ngân",
+        "IN_TRANSIT": "IN_TRANSIT\nĐang giao", "DELIVERED_VERIFIED": "DELIVERED_VERIFIED\nĐã nhận, kiểm tra hàng",
         "DELIVERY_FAILED": "DELIVERY_FAILED\nGiao thất bại", "DISPUTED": "DISPUTED\nĐang khiếu nại",
-        "CANCELLED": "CANCELLED\nHủy, hoàn tiền", "COMPLETED": "COMPLETED\nHoàn tất",
+        "CANCELLED": "CANCELLED\nHủy, hoàn tiền", "COMPLETED": "COMPLETED\nĐã giải ngân",
     }
     edge = lambda n, side: {
         "r": (pos[n][0] + W, pos[n][1] + H / 2), "l": (pos[n][0], pos[n][1] + H / 2),
@@ -197,15 +197,24 @@ def state_machine():
         ("IN_TRANSIT", "b", "DELIVERY_FAILED", "t", "Báo thất bại", (1130, 450)),
         ("IN_TRANSIT", "b", "DISPUTED", "l", "Khiếu nại", (1340, 490)),
         ("DELIVERED_VERIFIED", "b", "DISPUTED", "t", "Khiếu nại", (1650, 450)),
-        ("DISPUTED", "b", "COMPLETED", "t", "Bác khiếu nại", (1650, 730)),
+        ("DISPUTED", "b", "COMPLETED", "t", "Bác khiếu nại\n(đã nhận kiện)", (1640, 745)),
         ("DISPUTED", "b", "CANCELLED", "r", "Chấp nhận, hoàn tiền", (1180, 800)),
         ("PACKED", "b", "CANCELLED", "t", "Hủy trước khi lấy", (670, 600)),
         ("PAID_ESCROW", "b", "CANCELLED", "l", "Hủy đơn", (300, 720)),
     ]
     for a, sa, b, sb, lab, lp in arrows:
         c.arrow(edge(a, sa), edge(b, sb))
+    # Inspection window ends: buyer confirms or the deadline passes without a dispute.
+    c.line((1800, 290), (1868, 290), INK)
+    c.line((1868, 290), (1868, 905), INK)
+    c.arrow((1868, 905), (1800, 905))
+    # A failed delivery can be attempted again.
+    c.arrow((1040, 560), (1040, 356))
     for a, sa, b, sb, lab, lp in arrows:
         c.label(lp[0], lp[1], lab, 22, BLUE)
+    c.label(1820, 470, "Xác nhận\nhoặc\nhết hạn", 20, BLUE)
+    c.label(985, 470, "Giao lại", 22, BLUE)
+    c.text(1000, 1000, "Bác khiếu nại khi kiện chưa giao xong: đơn trở lại trạng thái trước đó, sàn tiếp tục giữ tiền", 21, False, GREY)
     for n, (x, y) in pos.items():
         terminal = n in ("CANCELLED", "COMPLETED")
         c.box(x, y, W, H, names[n], fill="#f1f5f9" if terminal else PALE, outline=GREY if terminal else BLUE, size=21)
@@ -228,21 +237,21 @@ def sequence():
     B, S, D, M = 180, 640, 1100, 1640
     msgs = [
         (B, M, "1. Đặt hàng, tách đơn theo shop", False),
-        (M, B, "2. Tạo đơn, sàn giữ tiền (HELD)", True),
+        (M, B, "2. Sàn giữ tiền (HELD; đơn COD: AWAITING_COD)", True),
         (S, M, "3. Đóng gói đơn hàng", False),
-        (M, S, "4. Ký HMAC-SHA256, trả tem QR", True),
-        (S, D, "5. Bàn giao kiện đã dán tem", False),
-        (D, M, "6. Quét tem lấy hàng (Handshake 1)", False),
-        (M, D, "7. Kiểm tra chữ ký, tem đúng đơn: IN_TRANSIT", True),
-        (D, B, "8. Giao kiện đến người mua", False),
-        (B, B, "9. Mở hộp, quay video, kiểm tra hàng", False),
-        (B, M, "10. Quét tem nhận hàng (Handshake 2)", False),
-        (M, M, "11. Kiểm tra chủ đơn, chữ ký, hạn tem, tem đúng đơn", False),
-        (M, M, "12. Giải ngân một lần: trừ 5% phí, cộng ví Shop", False),
-        (M, B, "13. DELIVERED_VERIFIED", True),
-        (B, M, "14. Nếu hàng có vấn đề: gửi khiếu nại, Admin phân xử", False),
+        (M, S, "4. Tạo mã HMAC-SHA256, trả tem QR", True),
+        (D, M, "5. Quét tem lấy hàng (Handshake 1)", False),
+        (M, D, "6. Tem đúng đơn: IN_TRANSIT", True),
+        (D, B, "7. Giao kiện đến người mua", False),
+        (B, M, "8. Kiểm tra tem (không đổi trạng thái, không chuyển tiền)", False),
+        (M, B, "9. Tem hợp lệ: đúng đơn, đúng Shop, số tiền COD", True),
+        (B, M, "10. Nhận kiện (Handshake 2)", False),
+        (M, B, "11. DELIVERED_VERIFIED, sàn giữ tiền thêm 3 ngày", True),
+        (B, B, "12. Mở hộp, quay video, kiểm tra hàng", False),
+        (B, M, "13. Xác nhận đúng hàng (hoặc hết hạn không khiếu nại)", False),
+        (M, M, "14. Giải ngân một lần: trừ 5% phí, cộng ví Shop, COMPLETED", False),
     ]
-    y = 180
+    y = 170
     for a, b, text, reply in msgs:
         if a == b:
             side = 1 if a < 900 else -1
@@ -253,11 +262,12 @@ def sequence():
             tw = c.d.textlength(text, font=f)
             tx = a + side * (90 + tw / 2)
             c.label(tx, y + 22, text, 22)
-            y += 106
+            y += 100
         else:
             c.arrow((a, y), (b, y), INK, 3, dash=reply)
             c.label((a + b) / 2, y - 22, text, 22)
-            y += 96
+            y += 92
+    c.label(950, 1515, "Trong thời gian kiểm tra, nếu hàng có vấn đề: người mua khiếu nại, tiền bị đóng băng và Admin phân xử", 22, GREY)
     c.save("uml_sequence.png")
 
 

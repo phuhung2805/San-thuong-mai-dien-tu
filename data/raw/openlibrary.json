@@ -1,0 +1,8029 @@
+[
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL66554W",
+  "title": "Pride and Prejudice",
+  "authors": [
+   "Jane Austen"
+  ],
+  "languages": [
+   "tam",
+   "dut",
+   "mul",
+   "guj",
+   "hin",
+   "srp",
+   "fre",
+   "fin",
+   "ind",
+   "hun",
+   "pan",
+   "vie",
+   "ger",
+   "cze",
+   "cor",
+   "ita",
+   "por",
+   "kor",
+   "jpn",
+   "eng",
+   "rus",
+   "chi",
+   "rum",
+   "sin",
+   "spa",
+   "pol",
+   "swe"
+  ],
+  "year": 1813,
+  "subjects": [
+   "Fiction, Romance, Historical, Regency",
+   "British and Irish fiction (fictional works by one author)",
+   "Brothers and sisters",
+   "Courtship",
+   "Drama",
+   "English fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-14348537.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL82563W",
+  "title": "Harry Potter and the Philosopher's Stone",
+  "authors": [
+   "J. K. Rowling"
+  ],
+  "languages": [
+   "dut",
+   "gla",
+   "dan",
+   "tur",
+   "kal",
+   "yid",
+   "ben",
+   "per",
+   "hin",
+   "fre",
+   "gre",
+   "nep",
+   "fin",
+   "hun",
+   "vie",
+   "lav",
+   "afr",
+   "alb",
+   "heb",
+   "ger",
+   "ice",
+   "cze",
+   "ukr",
+   "lat",
+   "tha",
+   "lit",
+   "grc",
+   "ita",
+   "cat",
+   "tib",
+   "hrv",
+   "por",
+   "kor",
+   "jpn",
+   "eng",
+   "rus",
+   "chi",
+   "nor",
+   "ara",
+   "rum",
+   "wel",
+   "gle",
+   "urd",
+   "spa",
+   "ltz",
+   "pol",
+   "swe",
+   "mar",
+   "bul"
+  ],
+  "year": 1997,
+  "subjects": [
+   "series:Harry_Potter",
+   "Ghosts",
+   "Monsters",
+   "Vampires",
+   "Witches",
+   "Challenges and Overcoming Obstacles"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-15155833.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL244537W",
+  "title": "The Art of War",
+  "authors": [
+   "孙武 (Sun Tzu)"
+  ],
+  "languages": [
+   "cmn",
+   "tam",
+   "mul",
+   "ben",
+   "hin",
+   "fre",
+   "vie",
+   "ger",
+   "und",
+   "ita",
+   "por",
+   "kor",
+   "jpn",
+   "eng",
+   "tel",
+   "mal",
+   "rus",
+   "chi",
+   "spa",
+   "pol",
+   "mar",
+   "bul"
+  ],
+  "year": 1900,
+  "subjects": [
+   "Open Library Staff Picks",
+   "Early works to 1800",
+   "Military art and science",
+   "great_books_of_the_western_world",
+   "Business",
+   "Self-Improvement"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-4849549.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL21177W",
+  "title": "Wuthering Heights",
+  "authors": [
+   "Emily Brontë"
+  ],
+  "languages": [
+   "dut",
+   "dan",
+   "mul",
+   "per",
+   "hin",
+   "fre",
+   "gre",
+   "fin",
+   "vie",
+   "fro",
+   "heb",
+   "ger",
+   "und",
+   "amh",
+   "ita",
+   "tib",
+   "por",
+   "kor",
+   "jpn",
+   "eng",
+   "rus",
+   "chi",
+   "nor",
+   "ara",
+   "arm",
+   "gle",
+   "spa",
+   "pol"
+  ],
+  "year": 1846,
+  "subjects": [
+   "form:novel",
+   "genre:tragedy",
+   "genre:gothic",
+   "British and irish fiction (fictional works by one author)",
+   "Children's fiction",
+   "Classic fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-12818862.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL1063267W",
+  "title": "How to Win Friends and Influence People",
+  "authors": [
+   "Dale Carnegie"
+  ],
+  "languages": [
+   "rus",
+   "chi",
+   "pan",
+   "vie",
+   "ita",
+   "por",
+   "kor",
+   "spa",
+   "jpn",
+   "eng",
+   "fre"
+  ],
+  "year": 1936,
+  "subjects": [
+   "Succès",
+   "Psychologie appliquée",
+   "Psychologie applique e.",
+   "Applied Psychology",
+   "Succe  s.",
+   "Success"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-13314878.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL1168007W",
+  "title": "Animal Farm",
+  "authors": [
+   "George Orwell"
+  ],
+  "languages": [
+   "tam",
+   "dut",
+   "dan",
+   "tur",
+   "mul",
+   "yid",
+   "fre",
+   "gre",
+   "hun",
+   "vie",
+   "ger",
+   "und",
+   "ukr",
+   "ita",
+   "cat",
+   "tib",
+   "por",
+   "kor",
+   "jpn",
+   "eng",
+   "tel",
+   "mal",
+   "rus",
+   "chi",
+   "nor",
+   "ara",
+   "som",
+   "urd",
+   "spa",
+   "pol",
+   "swe"
+  ],
+  "year": 1945,
+  "subjects": [
+   "British and Irish fiction (fictional works by one author)",
+   "classic",
+   "animal drama",
+   "Fiction, political",
+   "English literature: literary criticism",
+   "For National Curriculum Key Stage 4 & GCSE"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-11261770.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL10263W",
+  "title": "Le petit prince",
+  "authors": [
+   "Antoine de Saint-Exupéry"
+  ],
+  "languages": [
+   "dan",
+   "tur",
+   "kok",
+   "yid",
+   "per",
+   "fre",
+   "ota",
+   "fin",
+   "mwl",
+   "vie",
+   "yue",
+   "heb",
+   "ger",
+   "ina",
+   "cze",
+   "bre",
+   "und",
+   "lat",
+   "roh",
+   "tgl",
+   "amh",
+   "grc",
+   "ita",
+   "cat",
+   "hrv",
+   "por",
+   "kor",
+   "jpn",
+   "eng",
+   "zul",
+   "rus",
+   "chi",
+   "fao",
+   "arm",
+   "wel",
+   "gle",
+   "spa",
+   "pol",
+   "swe",
+   "gsw",
+   "epo"
+  ],
+  "year": 1943,
+  "subjects": [
+   "loss",
+   "Children's fiction",
+   "Friendship, fiction",
+   "Fantasy fiction",
+   "Princes, fiction",
+   "Fairy tales"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-10708272.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL27482W",
+  "title": "The Hobbit",
+  "authors": [
+   "J.R.R. Tolkien"
+  ],
+  "languages": [
+   "dut",
+   "dan",
+   "haw",
+   "tur",
+   "yid",
+   "fre",
+   "fin",
+   "vie",
+   "heb",
+   "ger",
+   "cze",
+   "bre",
+   "cor",
+   "ukr",
+   "lat",
+   "ita",
+   "cat",
+   "nob",
+   "por",
+   "jpn",
+   "slv",
+   "eng",
+   "rus",
+   "chi",
+   "rum",
+   "gle",
+   "spa",
+   "pol",
+   "swe",
+   "bul",
+   "lez",
+   "epo"
+  ],
+  "year": 1937,
+  "subjects": [
+   "Fantasy",
+   "Arkenstone",
+   "Battle of Five Armies",
+   "invisibility",
+   "thrushes",
+   "hobbits"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-14627509.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL82537W",
+  "title": "Harry Potter and the Chamber of Secrets",
+  "authors": [
+   "J. K. Rowling"
+  ],
+  "languages": [
+   "dut",
+   "dan",
+   "tur",
+   "per",
+   "hin",
+   "gre",
+   "fre",
+   "fin",
+   "hun",
+   "vie",
+   "alb",
+   "heb",
+   "ger",
+   "cze",
+   "geo",
+   "ukr",
+   "lat",
+   "tha",
+   "lit",
+   "ita",
+   "cat",
+   "tib",
+   "por",
+   "kor",
+   "jpn",
+   "eng",
+   "rus",
+   "chi",
+   "ara",
+   "arm",
+   "rum",
+   "urd",
+   "spa",
+   "pol",
+   "swe",
+   "mar",
+   "bul"
+  ],
+  "year": 1998,
+  "subjects": [
+   "series:Harry_Potter",
+   "Fantasy fiction",
+   "Fiction",
+   "Fantasy",
+   "Nestlé Smarties Book Prize winner",
+   "Juvenile fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-15158664.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL796465W",
+  "title": "O Alquimista",
+  "authors": [
+   "Paulo Coelho"
+  ],
+  "languages": [
+   "dut",
+   "dan",
+   "tur",
+   "may",
+   "gre",
+   "fre",
+   "ind",
+   "vie",
+   "ger",
+   "tha",
+   "ita",
+   "por",
+   "kor",
+   "eng",
+   "rus",
+   "chi",
+   "urd",
+   "spa",
+   "pol"
+  ],
+  "year": 1988,
+  "subjects": [
+   "Translations into Indonesian",
+   "Voyages and travels",
+   "Fiction",
+   "Portuguese Fiction",
+   "Self-realization",
+   "Alchemists"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-7414780.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL362427W",
+  "title": "Romeo and Juliet",
+  "authors": [
+   "William Shakespeare"
+  ],
+  "languages": [
+   "dut",
+   "dan",
+   "tur",
+   "mul",
+   "guj",
+   "ben",
+   "hin",
+   "srp",
+   "gre",
+   "fre",
+   "fin",
+   "hun",
+   "vie",
+   "afr",
+   "ice",
+   "ger",
+   "heb",
+   "ukr",
+   "tuk",
+   "ita",
+   "cat",
+   "tib",
+   "hrv",
+   "por",
+   "kor",
+   "jpn",
+   "eng",
+   "rus",
+   "chi",
+   "nor",
+   "ara",
+   "arm",
+   "wel",
+   "sin",
+   "urd",
+   "spa",
+   "pol",
+   "mar"
+  ],
+  "year": 1597,
+  "subjects": [
+   "Classical Literature",
+   "British and irish drama (dramatic works by one author)",
+   "Conflicto entre generaciones",
+   "Conflict of generations",
+   "Drama",
+   "Drama inglés"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-8257991.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL82536W",
+  "title": "Harry Potter and the Prisoner of Azkaban",
+  "authors": [
+   "J. K. Rowling"
+  ],
+  "languages": [
+   "dut",
+   "tur",
+   "ben",
+   "per",
+   "hin",
+   "srp",
+   "gre",
+   "fre",
+   "hun",
+   "vie",
+   "alb",
+   "heb",
+   "ger",
+   "cze",
+   "geo",
+   "tha",
+   "lit",
+   "ita",
+   "cat",
+   "tib",
+   "nob",
+   "por",
+   "kor",
+   "jpn",
+   "eng",
+   "rus",
+   "chi",
+   "ara",
+   "arm",
+   "rum",
+   "som",
+   "urd",
+   "spa",
+   "pol",
+   "swe",
+   "mar",
+   "bul"
+  ],
+  "year": 1999,
+  "subjects": [
+   "Fantasy fiction",
+   "foster homes",
+   "literature",
+   "juvenile fantasy fiction",
+   "Locus Award winner",
+   "Bram Stoker Award winner"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-10580435.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL53908W",
+  "title": "Adventures of Huckleberry Finn",
+  "authors": [
+   "Mark Twain"
+  ],
+  "languages": [
+   "dut",
+   "per",
+   "hin",
+   "ang",
+   "fre",
+   "fin",
+   "ind",
+   "vie",
+   "alb",
+   "ger",
+   "ita",
+   "por",
+   "kor",
+   "jpn",
+   "eng",
+   "tel",
+   "rus",
+   "chi",
+   "ara",
+   "arm",
+   "rum",
+   "spa",
+   "pol"
+  ],
+  "year": 1876,
+  "subjects": [
+   "Adventure stories",
+   "American fiction (fictional works by one author)",
+   "American literature",
+   "Boys",
+   "Child and youth fiction",
+   "Children's fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-8157718.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL5735363W",
+  "title": "The Hunger Games",
+  "authors": [
+   "Suzanne Collins"
+  ],
+  "languages": [
+   "dut",
+   "dan",
+   "tur",
+   "fre",
+   "gre",
+   "vie",
+   "heb",
+   "ger",
+   "tgl",
+   "ita",
+   "cat",
+   "por",
+   "jpn",
+   "eng",
+   "rus",
+   "chi",
+   "spa",
+   "pol",
+   "swe"
+  ],
+  "year": 2008,
+  "subjects": [
+   "severe poverty",
+   "starvation",
+   "oppression",
+   "effects of war",
+   "self-sacrifice",
+   "Science fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-12646537.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL8193465W",
+  "title": "A Tale of Two Cities",
+  "authors": [
+   "Charles Dickens"
+  ],
+  "languages": [
+   "dut",
+   "mul",
+   "guj",
+   "fre",
+   "fin",
+   "pan",
+   "vie",
+   "heb",
+   "ger",
+   "ita",
+   "cat",
+   "por",
+   "jpn",
+   "eng",
+   "rus",
+   "chi",
+   "ara",
+   "gle",
+   "spa",
+   "swe"
+  ],
+  "year": 1800,
+  "subjects": [
+   "British",
+   "British and irish fiction (fictional works by one author)",
+   "Children's fiction",
+   "Criticism and interpretation",
+   "English fiction",
+   "English literature"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-13301713.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL1230613W",
+  "title": "L’étranger",
+  "authors": [
+   "Albert Camus"
+  ],
+  "languages": [
+   "dut",
+   "mul",
+   "kur",
+   "per",
+   "hin",
+   "fre",
+   "vie",
+   "heb",
+   "ger",
+   "ita",
+   "por",
+   "jpn",
+   "jav",
+   "eng",
+   "chi",
+   "ara",
+   "wel",
+   "spa",
+   "pol",
+   "swe"
+  ],
+  "year": 1942,
+  "subjects": [
+   "Philosophical Novels",
+   "Murder",
+   "Fiction",
+   "Medicine in Literature",
+   "French",
+   "Novelas francesas"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-13151269.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL18417W",
+  "title": "The Wonderful Wizard of Oz",
+  "authors": [
+   "L. Frank Baum"
+  ],
+  "languages": [
+   "dut",
+   "dan",
+   "aze",
+   "may",
+   "tur",
+   "tlh",
+   "per",
+   "hin",
+   "fre",
+   "vie",
+   "afr",
+   "alb",
+   "bel",
+   "heb",
+   "ger",
+   "yue",
+   "cze",
+   "und",
+   "lat",
+   "ita",
+   "cat",
+   "hrv",
+   "por",
+   "kor",
+   "jpn",
+   "eng",
+   "rus",
+   "chi",
+   "ara",
+   "arm",
+   "rum",
+   "wel",
+   "spa",
+   "baq"
+  ],
+  "year": 1899,
+  "subjects": [
+   "Witches",
+   "Spanish language materials",
+   "Fiction",
+   "Wizards",
+   "Juvenile literature",
+   "Wizards in fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-552443.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL16336633W",
+  "title": "Fifty Shades of Grey",
+  "authors": [
+   "E. L. James"
+  ],
+  "languages": [
+   "rus",
+   "dut",
+   "chi",
+   "tur",
+   "vie",
+   "ita",
+   "cat",
+   "heb",
+   "ger",
+   "por",
+   "hin",
+   "srp",
+   "spa",
+   "jpn",
+   "pol",
+   "eng",
+   "fre"
+  ],
+  "year": 2000,
+  "subjects": [
+   "Man-woman relationships, fiction",
+   "FICTION / Contemporary Women",
+   "Sexual dominance and submission",
+   "FICTION / Romance / Contemporary",
+   "Dominance (Psychology)",
+   "College students"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-12648183.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL82560W",
+  "title": "Harry Potter and the Goblet of Fire",
+  "authors": [
+   "J. K. Rowling"
+  ],
+  "languages": [
+   "dut",
+   "dan",
+   "tur",
+   "ben",
+   "hin",
+   "gre",
+   "fre",
+   "hun",
+   "vie",
+   "afr",
+   "alb",
+   "heb",
+   "ger",
+   "cze",
+   "tha",
+   "lit",
+   "ita",
+   "por",
+   "kor",
+   "jpn",
+   "eng",
+   "rus",
+   "chi",
+   "nor",
+   "ara",
+   "rum",
+   "arm",
+   "urd",
+   "spa",
+   "pol",
+   "swe",
+   "mar",
+   "bul"
+  ],
+  "year": 2000,
+  "subjects": [
+   "foster homes",
+   "Waisenkind",
+   "Intrige",
+   "Wiederbelebung",
+   "Bewährung",
+   "Wettkampf"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-12059372.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL8483260W",
+  "title": "Diary of a Wimpy Kid",
+  "authors": [
+   "Jeff Kinney"
+  ],
+  "languages": [
+   "dut",
+   "dan",
+   "mao",
+   "glg",
+   "fre",
+   "vie",
+   "heb",
+   "ger",
+   "lat",
+   "lit",
+   "ita",
+   "por",
+   "kor",
+   "jpn",
+   "eng",
+   "chi",
+   "ara",
+   "rum",
+   "wel",
+   "baq",
+   "spa",
+   "pol",
+   "bul"
+  ],
+  "year": 2007,
+  "subjects": [
+   "School stories",
+   "Families",
+   "Diaries",
+   "Middle schools",
+   "Family life",
+   "Fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-14376136.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL1095427W",
+  "title": "Jane Eyre",
+  "authors": [
+   "Charlotte Brontë"
+  ],
+  "languages": [
+   "rus",
+   "chi",
+   "vie",
+   "sot",
+   "ita",
+   "mul",
+   "ger",
+   "por",
+   "cze",
+   "und",
+   "spa",
+   "jpn",
+   "cor",
+   "pol",
+   "swe",
+   "eng",
+   "fre"
+  ],
+  "year": 1847,
+  "subjects": [
+   "Fiction",
+   "Romance",
+   "Historical\"",
+   "Man-woman relationships, fiction",
+   "Charity schools, fiction",
+   "Married people, fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-8235363.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL5720023W",
+  "title": "Twilight",
+  "authors": [
+   "Stephenie Meyer"
+  ],
+  "languages": [
+   "rus",
+   "dut",
+   "chi",
+   "ara",
+   "tur",
+   "vie",
+   "fre",
+   "cat",
+   "ger",
+   "por",
+   "spa",
+   "pol",
+   "eng",
+   "gre"
+  ],
+  "year": 2005,
+  "subjects": [
+   "series:Luz_e_Escuridão",
+   "series:Twilight",
+   "New York Times bestseller",
+   "nyt:series_books=2008-03-15",
+   "School & Education",
+   "Vampires"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-12641977.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL492658W",
+  "title": "The Lightning Thief",
+  "authors": [
+   "Rick Riordan"
+  ],
+  "languages": [
+   "dut",
+   "chi",
+   "rum",
+   "vie",
+   "ita",
+   "heb",
+   "ger",
+   "por",
+   "spa",
+   "pol",
+   "eng",
+   "fre"
+  ],
+  "year": 2005,
+  "subjects": [
+   "Serie:Percy_Jackson_and_the_Olympians",
+   "Fiction",
+   "Greek Mythology",
+   "Juvenile fiction",
+   "Camps",
+   "Friendship"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-7239831.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL82548W",
+  "title": "Harry Potter and the Order of the Phoenix",
+  "authors": [
+   "J. K. Rowling"
+  ],
+  "languages": [
+   "cat",
+   "rum",
+   "lit",
+   "arm",
+   "bul",
+   "vie",
+   "swe",
+   "spa",
+   "jpn",
+   "ukr",
+   "hrv",
+   "tha",
+   "tur",
+   "heb",
+   "ben",
+   "chi",
+   "fre",
+   "dan",
+   "ita",
+   "hun",
+   "hin",
+   "ger",
+   "dut",
+   "geo",
+   "pol",
+   "cze",
+   "por",
+   "per",
+   "eng",
+   "rus",
+   "ara",
+   "kor"
+  ],
+  "year": 2003,
+  "subjects": [
+   "Children's Books/Ages 9-12 Fiction",
+   "Witches and warlocks",
+   "Juvenile audience",
+   "Juvenile works",
+   "Magic",
+   "Fantasy fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-15158666.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL2629977W",
+  "title": "The 7 Habits of Highly Effective People",
+  "authors": [
+   "Stephen R. Covey"
+  ],
+  "languages": [
+   "rus",
+   "chi",
+   "vie",
+   "por",
+   "cze",
+   "kor",
+   "spa",
+   "jpn",
+   "eng"
+  ],
+  "year": 1989,
+  "subjects": [
+   "Success- Psychological aspects",
+   "Character",
+   "Success",
+   "Psychological aspects",
+   "Aspectos psicológicos",
+   "Carácter"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-10079937.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL483391W",
+  "title": "Charlotte's Web",
+  "authors": [
+   "E. B. White"
+  ],
+  "languages": [
+   "dut",
+   "cmn",
+   "dan",
+   "tur",
+   "ben",
+   "fre",
+   "vie",
+   "heb",
+   "ger",
+   "lat",
+   "tha",
+   "ita",
+   "cat",
+   "por",
+   "kor",
+   "jpn",
+   "eng",
+   "chi",
+   "rum",
+   "wel",
+   "spa"
+  ],
+  "year": 1952,
+  "subjects": [
+   "Farm life",
+   "Animals",
+   "Juvenile fiction",
+   "Domestic animals",
+   "Fantasy",
+   "Spiders"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-8461797.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL8193478W",
+  "title": "Oliver Twist",
+  "authors": [
+   "Charles Dickens"
+  ],
+  "languages": [
+   "dut",
+   "dan",
+   "tur",
+   "syc",
+   "yid",
+   "fre",
+   "vie",
+   "heb",
+   "ger",
+   "und",
+   "ukr",
+   "ita",
+   "hrv",
+   "por",
+   "khm",
+   "jpn",
+   "eng",
+   "mal",
+   "rus",
+   "chi",
+   "spa"
+  ],
+  "year": 1822,
+  "subjects": [
+   "Bildungsromans",
+   "Boys",
+   "Brigands and robbers",
+   "British and irish fiction (fictional works by one author)",
+   "British fiction",
+   "Children"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-13300802.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL76837W",
+  "title": "The Da Vinci Code",
+  "authors": [
+   "Dan Brown"
+  ],
+  "languages": [
+   "dut",
+   "tur",
+   "per",
+   "fre",
+   "gre",
+   "ind",
+   "vie",
+   "heb",
+   "ger",
+   "lit",
+   "ita",
+   "cat",
+   "hrv",
+   "por",
+   "kor",
+   "jpn",
+   "eng",
+   "mal",
+   "rus",
+   "chi",
+   "ara",
+   "rum",
+   "spa",
+   "pol",
+   "swe"
+  ],
+  "year": 2003,
+  "subjects": [
+   "Suspense & Thriller",
+   "Spiritual Fiction",
+   "hieros gamos",
+   "Priory of Sion",
+   "Holy Grail",
+   "Vitruvian Man"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-9255229.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL82565W",
+  "title": "Harry Potter and the Half-Blood Prince",
+  "authors": [
+   "J. K. Rowling"
+  ],
+  "languages": [
+   "tur",
+   "ben",
+   "per",
+   "hin",
+   "fre",
+   "gre",
+   "hun",
+   "vie",
+   "heb",
+   "ger",
+   "tha",
+   "ita",
+   "hrv",
+   "por",
+   "jpn",
+   "eng",
+   "rus",
+   "chi",
+   "ara",
+   "spa",
+   "pol",
+   "bul"
+  ],
+  "year": 2005,
+  "subjects": [
+   "foster homes",
+   "adolescence",
+   "Quill Award winner",
+   "Scottish Children’s Book Award winner",
+   "British Book of the Year Award winner",
+   "Fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-10716273.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL36287W",
+  "title": "Le Comte de Monte-Cristo",
+  "authors": [
+   "Alexandre Dumas"
+  ],
+  "languages": [
+   "dut",
+   "dan",
+   "tur",
+   "mul",
+   "guj",
+   "yid",
+   "ben",
+   "fre",
+   "fin",
+   "vie",
+   "heb",
+   "ger",
+   "und",
+   "tgl",
+   "ita",
+   "por",
+   "jrb",
+   "jpn",
+   "eng",
+   "tel",
+   "rus",
+   "chi",
+   "ara",
+   "arm",
+   "mon",
+   "spa",
+   "pol",
+   "swe"
+  ],
+  "year": 1830,
+  "subjects": [
+   "France -- History -- 19th century -- Fiction",
+   "France",
+   "Fiction",
+   "France in fiction",
+   "History",
+   "Adventure and adventurers in fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-14566393.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL266178W",
+  "title": "Het Achterhuis",
+  "authors": [
+   "Anne Frank"
+  ],
+  "languages": [
+   "dut",
+   "yid",
+   "ben",
+   "fre",
+   "gre",
+   "fin",
+   "vie",
+   "heb",
+   "ger",
+   "ukr",
+   "ita",
+   "por",
+   "kor",
+   "jpn",
+   "eng",
+   "rus",
+   "chi",
+   "arm",
+   "wel",
+   "spa",
+   "epo"
+  ],
+  "year": 1944,
+  "subjects": [
+   "autobiographies",
+   "ethnic relations",
+   "Dutch literature",
+   "Jews-Netherlands",
+   "German occupation",
+   "Library Staff Picks"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-8584021.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL503666W",
+  "title": "Don Quijote de la Mancha",
+  "authors": [
+   "Miguel de Cervantes Saavedra"
+  ],
+  "languages": [
+   "dut",
+   "dan",
+   "yid",
+   "ori",
+   "hin",
+   "srp",
+   "glg",
+   "gre",
+   "fre",
+   "vie",
+   "alb",
+   "heb",
+   "ger",
+   "und",
+   "lat",
+   "ita",
+   "hrv",
+   "por",
+   "jpn",
+   "eng",
+   "tel",
+   "rus",
+   "chi",
+   "ara",
+   "gle",
+   "spa",
+   "baq",
+   "swe",
+   "mar"
+  ],
+  "year": 1600,
+  "subjects": [
+   "Don Quixote (Cervantes Saavedra, Miguel de)",
+   "Quotations",
+   "Knights and knighthood",
+   "Social life and customs",
+   "Fiction",
+   "Classic Literature"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-14428305.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL455327W",
+  "title": "Lord of the Flies",
+  "authors": [
+   "William Golding"
+  ],
+  "languages": [
+   "rus",
+   "dut",
+   "chi",
+   "vie",
+   "ita",
+   "ger",
+   "por",
+   "spa",
+   "jpn",
+   "eng",
+   "glg",
+   "fre"
+  ],
+  "year": 1954,
+  "subjects": [
+   "fiction",
+   "morality",
+   "boys",
+   "castaway",
+   "shipwreck",
+   "regression"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-8684447.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL53919W",
+  "title": "The Adventures of Tom Sawyer",
+  "authors": [
+   "Mark Twain"
+  ],
+  "languages": [
+   "dut",
+   "mul",
+   "yid",
+   "ben",
+   "per",
+   "fre",
+   "fin",
+   "vie",
+   "afr",
+   "heb",
+   "ger",
+   "und",
+   "cze",
+   "ita",
+   "por",
+   "jpn",
+   "eng",
+   "mal",
+   "rus",
+   "chi",
+   "urd",
+   "spa",
+   "pol"
+  ],
+  "year": 1817,
+  "subjects": [
+   "The Adventures of Tom Sawyer",
+   "Mark Twain",
+   "1835-1910",
+   "19th Century",
+   "Historical",
+   "Fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-12043351.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL63073W",
+  "title": "The Old Man and the Sea",
+  "authors": [
+   "Ernest Hemingway"
+  ],
+  "languages": [
+   "baq",
+   "tib",
+   "pan",
+   "bul",
+   "vie",
+   "spa",
+   "jpn",
+   "ukr",
+   "syr",
+   "heb",
+   "chi",
+   "mac",
+   "fre",
+   "ita",
+   "yid",
+   "ger",
+   "cpf",
+   "guj",
+   "por",
+   "per",
+   "swa",
+   "eng",
+   "ara",
+   "kor"
+  ],
+  "year": 1952,
+  "subjects": [
+   "American Sea stories",
+   "Male friendship",
+   "Fishers",
+   "Fiction",
+   "Ameriška književnost",
+   "American fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-463307.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL23204W",
+  "title": "Of Mice and Men",
+  "authors": [
+   "John Steinbeck"
+  ],
+  "languages": [
+   "ita",
+   "und",
+   "per",
+   "ice",
+   "swe",
+   "chi",
+   "guj",
+   "kor",
+   "fre",
+   "dut",
+   "jpn",
+   "ger",
+   "por",
+   "vie",
+   "eng",
+   "tur",
+   "tmh",
+   "spa",
+   "cau",
+   "yid",
+   "rum",
+   "heb",
+   "baq",
+   "cat"
+  ],
+  "year": 1937,
+  "subjects": [
+   "contemporary fiction",
+   "Labor Trilogy",
+   "Male friendship",
+   "Goal (Psychology)",
+   "western stories",
+   "Fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-14319003.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL66544W",
+  "title": "Persuasion",
+  "authors": [
+   "Jane Austen"
+  ],
+  "languages": [
+   "rus",
+   "chi",
+   "tur",
+   "vie",
+   "ita",
+   "cat",
+   "ger",
+   "per",
+   "por",
+   "und",
+   "spa",
+   "pol",
+   "eng",
+   "fre"
+  ],
+  "year": 1789,
+  "subjects": [
+   "Fiction, Romance, Historical, Regency",
+   "Love stories, English",
+   "Moški in ženske",
+   "V leposlovju",
+   "Medosebni odnosi",
+   "Družbene razmere"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-12824691.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL471565W",
+  "title": "And Then There Were None",
+  "authors": [
+   "Agatha Christie"
+  ],
+  "languages": [
+   "rus",
+   "chi",
+   "dut",
+   "fin",
+   "hun",
+   "vie",
+   "ita",
+   "heb",
+   "ger",
+   "hrv",
+   "por",
+   "gre",
+   "spa",
+   "jpn",
+   "pol",
+   "eng",
+   "fre"
+  ],
+  "year": 1939,
+  "subjects": [
+   "Roman policier",
+   "French language materials",
+   "Lectures et morceaux choisis",
+   "cyanide poisoning",
+   "chloral hydrate",
+   "potassium cyanide"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-11172296.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL5819456W",
+  "title": "The Book Thief",
+  "authors": [
+   "Markus Zusak",
+   "Alexandra Ernst"
+  ],
+  "languages": [
+   "rus",
+   "dut",
+   "chi",
+   "dan",
+   "nor",
+   "rum",
+   "vie",
+   "ita",
+   "heb",
+   "nob",
+   "ger",
+   "por",
+   "kor",
+   "ice",
+   "spa",
+   "pol",
+   "eng",
+   "fre"
+  ],
+  "year": 1998,
+  "subjects": [
+   "nyt:young-adult-paperback-monthly=2022-09-04",
+   "New York Times bestseller",
+   "New York Times reviewed",
+   "Books and reading",
+   "Fiction",
+   "Jews"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-15267110.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL1892617W",
+  "title": "A Brief History of Time",
+  "authors": [
+   "Stephen Hawking"
+  ],
+  "languages": [
+   "cze",
+   "pol",
+   "gre",
+   "dut",
+   "tur",
+   "por",
+   "fre",
+   "spa",
+   "rus",
+   "eng",
+   "ger",
+   "chi",
+   "vie",
+   "ita",
+   "fin"
+  ],
+  "year": 1988,
+  "subjects": [
+   "Cosmologie",
+   "Temps (durée)",
+   "Espace-temps",
+   "Vulgarisation scientifique",
+   "Univers",
+   "Espace extraterrestre"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-10432365.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL28570037W",
+  "title": "The Wind in the Willows",
+  "authors": [
+   "Kenneth Grahame"
+  ],
+  "languages": [
+   "vie",
+   "spa",
+   "san",
+   "dan",
+   "pol",
+   "tib",
+   "eng",
+   "heb",
+   "chi"
+  ],
+  "year": 1908,
+  "subjects": [
+   "Children's fiction",
+   "Animals, fiction",
+   "Friendship, fiction",
+   "England, fiction",
+   "Fiction",
+   "Animals"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-13335427.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL45499W",
+  "title": "Tao te Ching",
+  "authors": [
+   "老子",
+   "Yang Peng",
+   "Jordi Fibla"
+  ],
+  "languages": [
+   "cmn",
+   "may",
+   "mul",
+   "fre",
+   "vie",
+   "heb",
+   "ger",
+   "und",
+   "tha",
+   "ita",
+   "por",
+   "kor",
+   "jpn",
+   "eng",
+   "rus",
+   "chi",
+   "ara",
+   "spa",
+   "bul"
+  ],
+  "year": 1842,
+  "subjects": [
+   "Chinese Philosophy",
+   "Chinese language materials",
+   "Peace",
+   "Tao",
+   "Taoism",
+   "Ouvrages avant 1800"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-662232.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL471576W",
+  "title": "Murder on the Orient Express",
+  "authors": [
+   "Agatha Christie"
+  ],
+  "languages": [
+   "pol",
+   "hrv",
+   "tur",
+   "heb",
+   "por",
+   "fre",
+   "hun",
+   "spa",
+   "bel",
+   "jpn",
+   "eng",
+   "ger",
+   "hin",
+   "chi",
+   "rus",
+   "vie",
+   "ita"
+  ],
+  "year": 1933,
+  "subjects": [
+   "Agatha Christie",
+   "P.I.",
+   "Hercule Poirot",
+   "Detective",
+   "Murder",
+   "Mystery"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-11100465.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL10432709W",
+  "title": "Братья Карамазовы",
+  "authors": [
+   "Fiódor Dostoievski"
+  ],
+  "languages": [
+   "rus",
+   "fin",
+   "dan",
+   "fre",
+   "vie",
+   "tur",
+   "ita",
+   "yid",
+   "ger",
+   "por",
+   "und",
+   "gre",
+   "spa",
+   "jpn",
+   "pol",
+   "swe",
+   "eng",
+   "bul"
+  ],
+  "year": 1880,
+  "subjects": [
+   "Literature - Classics / Criticism",
+   "Russian",
+   "Literature: Classics",
+   "Classics",
+   "Literary",
+   "19th century fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-8272336.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL1063588W",
+  "title": "Les Misérables",
+  "authors": [
+   "Victor Hugo"
+  ],
+  "languages": [
+   "rus",
+   "chi",
+   "dut",
+   "fin",
+   "vie",
+   "mon",
+   "ita",
+   "yid",
+   "ger",
+   "gre",
+   "por",
+   "und",
+   "spa",
+   "eng",
+   "fre"
+  ],
+  "year": 1862,
+  "subjects": [
+   "Poverty",
+   "Fiction",
+   "Readers",
+   "Ex-convicts",
+   "History",
+   "Historical fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-12721865.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL893707W",
+  "title": "Madame Bovary",
+  "authors": [
+   "Gustave Flaubert"
+  ],
+  "languages": [
+   "dut",
+   "tur",
+   "yid",
+   "hin",
+   "srp",
+   "gre",
+   "fre",
+   "hun",
+   "vie",
+   "heb",
+   "ger",
+   "ukr",
+   "ita",
+   "por",
+   "jpn",
+   "eng",
+   "rus",
+   "chi",
+   "spa",
+   "pol"
+  ],
+  "year": 1856,
+  "subjects": [
+   "French literature",
+   "Fiction",
+   "Manners and customs, fiction",
+   "Adultery",
+   "Middle class",
+   "Physicians' spouses"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-12993424.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL76833W",
+  "title": "Angels & Demons",
+  "authors": [
+   "Dan Brown"
+  ],
+  "languages": [
+   "dut",
+   "cmn",
+   "dan",
+   "tur",
+   "srp",
+   "glg",
+   "fre",
+   "ind",
+   "hun",
+   "vie",
+   "ice",
+   "ger",
+   "cze",
+   "lit",
+   "ita",
+   "por",
+   "jpn",
+   "slv",
+   "eng",
+   "rus",
+   "chi",
+   "ara",
+   "spa",
+   "pol",
+   "swe"
+  ],
+  "year": 2000,
+  "subjects": [
+   "heparin",
+   "ambigrams",
+   "antimatter",
+   "Freemasons",
+   "Swiss Guard",
+   "Murder"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-11408459.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL23205W",
+  "title": "The Grapes of Wrath",
+  "authors": [
+   "John Steinbeck"
+  ],
+  "languages": [
+   "dut",
+   "tur",
+   "per",
+   "gre",
+   "fre",
+   "vie",
+   "ice",
+   "heb",
+   "ger",
+   "und",
+   "ita",
+   "cat",
+   "tib",
+   "kor",
+   "jpn",
+   "eng",
+   "chi",
+   "spa",
+   "pol",
+   "swe"
+  ],
+  "year": 1939,
+  "subjects": [
+   "Labor camps",
+   "Depressions",
+   "Labor camps in literature",
+   "Classic Literature",
+   "Open Library Staff Picks",
+   "Pulitzer Prize Winner"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-12715902.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL71037W",
+  "title": "The Lion, the Witch and the Wardrobe",
+  "authors": [
+   "C. S. Lewis"
+  ],
+  "languages": [
+   "ukr",
+   "rus",
+   "fre",
+   "chi",
+   "swe",
+   "slv",
+   "pol",
+   "kor",
+   "ger",
+   "dan",
+   "vie",
+   "tib",
+   "spa",
+   "eng",
+   "ita",
+   "jpn",
+   "wel"
+  ],
+  "year": 1950,
+  "subjects": [
+   "the Blitz",
+   "fauns",
+   "Turkish Delight",
+   "lions",
+   "English Children's stories",
+   "Fantasy & Magic"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-8441376.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL52987W",
+  "title": "The Very Hungry Caterpillar",
+  "authors": [
+   "Eric Carle"
+  ],
+  "languages": [
+   "kir",
+   "fre",
+   "wel",
+   "ger",
+   "chi",
+   "spa",
+   "eng",
+   "dut",
+   "vie",
+   "ita",
+   "tha",
+   "heb",
+   "rus",
+   "ara",
+   "per",
+   "som",
+   "guj",
+   "jpn"
+  ],
+  "year": 1969,
+  "subjects": [
+   "Children's fiction",
+   "Caterpillars, fiction",
+   "Toy and movable books",
+   "Fiction",
+   "Caterpillars",
+   "German language materials"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-7835968.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL528094W",
+  "title": "Autobiography of a Yogi",
+  "authors": [
+   "Yogananda Paramahansa"
+  ],
+  "languages": [
+   "rus",
+   "mal",
+   "mar",
+   "fre",
+   "swe",
+   "hin",
+   "vie",
+   "est",
+   "ger",
+   "por",
+   "san",
+   "spa",
+   "eng",
+   "tur",
+   "jpn"
+  ],
+  "year": 1946,
+  "subjects": [
+   "Autobiography",
+   "Yogis",
+   "Yoga",
+   "Yoguis",
+   "Biografía",
+   "Spiritual biography"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-805448.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL1822313W",
+  "title": "Tuesdays with Morrie",
+  "authors": [
+   "Mitch Albom"
+  ],
+  "languages": [
+   "heb",
+   "swe",
+   "fre",
+   "kor",
+   "per",
+   "spa",
+   "cat",
+   "rus",
+   "eng",
+   "ger",
+   "chi",
+   "vie"
+  ],
+  "year": 1994,
+  "subjects": [
+   "ALS",
+   "Nightline",
+   "Death",
+   "Brandeis University",
+   "Amyotrophic lateral sclerosis",
+   "Faculty"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-12560417.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL86320W",
+  "title": "Dubliners",
+  "authors": [
+   "James Joyce"
+  ],
+  "languages": [
+   "rus",
+   "chi",
+   "dut",
+   "ara",
+   "tur",
+   "vie",
+   "rum",
+   "gle",
+   "ita",
+   "heb",
+   "ger",
+   "por",
+   "kor",
+   "cze",
+   "spa",
+   "jpn",
+   "eng",
+   "fre"
+  ],
+  "year": 1914,
+  "subjects": [
+   "Daily Express",
+   "West Briton",
+   "Three Graces",
+   "The Lass of Aughrim",
+   "confessionals",
+   "Jesuits"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-8216412.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL492646W",
+  "title": "The Sea of Monsters",
+  "authors": [
+   "Rick Riordan"
+  ],
+  "languages": [
+   "dut",
+   "chi",
+   "tur",
+   "vie",
+   "cat",
+   "heb",
+   "ger",
+   "por",
+   "spa",
+   "pol",
+   "eng",
+   "fre"
+  ],
+  "year": 2005,
+  "subjects": [
+   "Serie:Percy_Jackson_and_the_Olympians",
+   "Fiction",
+   "Fantasy",
+   "Greek Mythology",
+   "Juvenile fiction",
+   "Camps"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-108909.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL872932W",
+  "title": "Siddhartha",
+  "authors": [
+   "Hermann Hesse"
+  ],
+  "languages": [
+   "rus",
+   "chi",
+   "vie",
+   "san",
+   "ita",
+   "guj",
+   "ger",
+   "spa",
+   "pol",
+   "eng",
+   "fre"
+  ],
+  "year": 1922,
+  "subjects": [
+   "Alegorías",
+   "Buddha (The concept)",
+   "Buddha and Buddhism",
+   "Buddhism",
+   "Budismo",
+   "Chrestomathies and readers"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-6562535.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL891786W",
+  "title": "Things Fall Apart",
+  "authors": [
+   "Chinua Achebe"
+  ],
+  "languages": [
+   "fre",
+   "und",
+   "vie",
+   "por",
+   "ger",
+   "dut",
+   "spa",
+   "eng",
+   "heb",
+   "yor"
+  ],
+  "year": 1958,
+  "subjects": [
+   "20th century literature",
+   "Christianity",
+   "masculinity",
+   "British colonialism",
+   "LANGUAGE & LITERARY STUDIES",
+   "literature"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-12816943.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL273644W",
+  "title": "The Color Purple",
+  "authors": [
+   "Alice Walker"
+  ],
+  "languages": [
+   "dan",
+   "ger",
+   "eng",
+   "spa",
+   "ita",
+   "vie",
+   "dut",
+   "hat",
+   "heb",
+   "jpn",
+   "por",
+   "fre",
+   "tur"
+  ],
+  "year": 1976,
+  "subjects": [
+   "Fiction & Literature",
+   "Blacks",
+   "Lesbian fiction",
+   "Epistolary fiction",
+   "Fiction",
+   "African American women"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-8564628.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL875437W",
+  "title": "The Perks of Being a Wallflower",
+  "authors": [
+   "Stephen Chbosky"
+  ],
+  "languages": [
+   "rus",
+   "chi",
+   "vie",
+   "lit",
+   "ita",
+   "heb",
+   "ger",
+   "spa",
+   "pol",
+   "eng",
+   "fre"
+  ],
+  "year": 1999,
+  "subjects": [
+   "Young adult fiction",
+   "Bildungsroman",
+   "Epistolary fiction",
+   "Bildungsromans",
+   "Diary novels",
+   "Fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-14315052.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL27455W",
+  "title": "The Return of the King",
+  "authors": [
+   "J.R.R. Tolkien"
+  ],
+  "languages": [
+   "dut",
+   "tur",
+   "yid",
+   "srp",
+   "gre",
+   "fre",
+   "ind",
+   "vie",
+   "afr",
+   "heb",
+   "ger",
+   "cze",
+   "slo",
+   "ita",
+   "cat",
+   "hrv",
+   "por",
+   "kor",
+   "slv",
+   "eng",
+   "rus",
+   "chi",
+   "spa",
+   "baq",
+   "pol",
+   "bul"
+  ],
+  "year": 1950,
+  "subjects": [
+   "Elves",
+   "Hobbits",
+   "The Lord of the Rings",
+   "Fiction",
+   "Fantasy",
+   "English Fantasy fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-14627062.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL49488W",
+  "title": "Ender's Game",
+  "authors": [
+   "Orson Scott Card"
+  ],
+  "languages": [
+   "rus",
+   "dut",
+   "chi",
+   "vie",
+   "ita",
+   "cat",
+   "ger",
+   "gre",
+   "por",
+   "srp",
+   "spa",
+   "pol",
+   "eng",
+   "fre"
+  ],
+  "year": 1985,
+  "subjects": [
+   "New York Times bestseller",
+   "nyt:mass_market_paperback=2011-07-30",
+   "military education",
+   "prize:nebula",
+   "hegemony",
+   "space warfare"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-12996033.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL2965102W",
+  "title": "The Curious Incident of the Dog in the Night-Time",
+  "authors": [
+   "Mark Haddon"
+  ],
+  "languages": [
+   "fre",
+   "vie",
+   "spa",
+   "ita",
+   "epo",
+   "pol",
+   "por",
+   "eng",
+   "ger",
+   "dut",
+   "tur",
+   "heb",
+   "chi"
+  ],
+  "year": 2002,
+  "subjects": [
+   "England, fiction",
+   "Fiction, mystery & detective, general",
+   "Young adult fiction",
+   "Literature",
+   "Autism",
+   "Fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-7890719.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL267933W",
+  "title": "Gone With the Wind",
+  "authors": [
+   "Margaret Mitchell"
+  ],
+  "languages": [
+   "ita",
+   "ara",
+   "und",
+   "per",
+   "cze",
+   "chi",
+   "kor",
+   "nor",
+   "fre",
+   "rus",
+   "fin",
+   "dut",
+   "jpn",
+   "hrv",
+   "ger",
+   "por",
+   "vie",
+   "gre",
+   "eng",
+   "spa",
+   "slv",
+   "heb"
+  ],
+  "year": 1936,
+  "subjects": [
+   "Bildungsroman",
+   "open_syllabus_project",
+   "history",
+   "historical fiction",
+   "Women",
+   "Open Library Staff Picks"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-14817133.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL18766691W",
+  "title": "Where the Crawdads Sing",
+  "authors": [
+   "Delia Owens"
+  ],
+  "languages": [
+   "fre",
+   "chi",
+   "vie",
+   "ger",
+   "dut",
+   "cat",
+   "spa",
+   "eng",
+   "tur",
+   "gre"
+  ],
+  "year": 2018,
+  "subjects": [
+   "Solitude",
+   "Fiction",
+   "Fiction, coming of age",
+   "Fiction, mystery & detective, historical",
+   "North carolina, fiction",
+   "nyt:hardcover-fiction=2018-09-23"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-8362947.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL15401200W",
+  "title": "The Lost Hero",
+  "authors": [
+   "Rick Riordan"
+  ],
+  "languages": [
+   "rus",
+   "dut",
+   "chi",
+   "tur",
+   "vie",
+   "cat",
+   "heb",
+   "ger",
+   "por",
+   "spa",
+   "pol",
+   "eng",
+   "fre"
+  ],
+  "year": 2010,
+  "subjects": [
+   "Serie:The_Heroes_of_Olympus",
+   "nyt:chapter_books=2010-11-06",
+   "New York Times bestseller",
+   "kids",
+   "teens",
+   "Greek Mythology"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-12848687.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL492647W",
+  "title": "The Titan's Curse",
+  "authors": [
+   "Rick Riordan"
+  ],
+  "languages": [
+   "chi",
+   "tur",
+   "vie",
+   "cat",
+   "heb",
+   "ger",
+   "por",
+   "baq",
+   "spa",
+   "pol",
+   "eng",
+   "fre"
+  ],
+  "year": 2007,
+  "subjects": [
+   "Serie:Percy_Jackson_and_the_Olympians",
+   "nyt:series_books=2007-07-21",
+   "New York Times bestseller",
+   "Fictitious Character",
+   "Fiction",
+   "Greek Mythology"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-14601475.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL36633W",
+  "title": "Rebecca",
+  "authors": [
+   "Daphne du Maurier"
+  ],
+  "languages": [
+   "rus",
+   "chi",
+   "vie",
+   "ita",
+   "heb",
+   "ger",
+   "gre",
+   "spa",
+   "pol",
+   "eng",
+   "fre"
+  ],
+  "year": 1938,
+  "subjects": [
+   "Married women",
+   "Cornwall (England : County)",
+   "Remarriage",
+   "Remarried people",
+   "Fiction",
+   "Drama"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-8238729.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL16085155W",
+  "title": "Steve Jobs",
+  "authors": [
+   "Walter Isaacson"
+  ],
+  "languages": [
+   "rus",
+   "chi",
+   "vie",
+   "cat",
+   "heb",
+   "nob",
+   "kor",
+   "spa",
+   "jpn",
+   "swe",
+   "eng",
+   "fre"
+  ],
+  "year": 2011,
+  "subjects": [
+   "TECHNOLOGY & ENGINEERING / General",
+   "History",
+   "Inc Apple Computer",
+   "BIOGRAPHY & AUTOBIOGRAPHY / Business",
+   "Computer engineers",
+   "Businesspeople"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-12374726.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL5840870W",
+  "title": "The Boy in the Striped Pyjamas",
+  "authors": [
+   "John Boyne"
+  ],
+  "languages": [
+   "rus",
+   "chi",
+   "dut",
+   "tur",
+   "vie",
+   "ita",
+   "heb",
+   "ger",
+   "kor",
+   "spa",
+   "eng",
+   "fre"
+  ],
+  "year": 2006,
+  "subjects": [
+   "Teen & Young Adult Fiction",
+   "Teen & Young Adult Historical Fiction",
+   "Teen & Young Adult Social Issues",
+   "naivety",
+   "gas chambers",
+   "Commandants"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-12720687.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL36861W",
+  "title": "Les trois Mousquetaires",
+  "authors": [
+   "Alexandre Dumas"
+  ],
+  "languages": [
+   "dut",
+   "tur",
+   "glg",
+   "fre",
+   "gre",
+   "fin",
+   "hun",
+   "vie",
+   "alb",
+   "heb",
+   "ger",
+   "und",
+   "ukr",
+   "ita",
+   "por",
+   "eng",
+   "rus",
+   "chi",
+   "wel",
+   "mon",
+   "enm",
+   "spa",
+   "pol",
+   "swe"
+  ],
+  "year": 1844,
+  "subjects": [
+   "History",
+   "Fiction",
+   "Swordsmen",
+   "France in fiction",
+   "Vietnamese language books",
+   "Swordplay"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-11929973.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL1527356W",
+  "title": "Le avventure di Pinocchio",
+  "authors": [
+   "Carlo Collodi",
+   "Enrico Mazzanti",
+   "Gioia Fiammenghi"
+  ],
+  "languages": [
+   "dut",
+   "tur",
+   "per",
+   "fre",
+   "fin",
+   "vie",
+   "heb",
+   "ger",
+   "ukr",
+   "lat",
+   "ita",
+   "tib",
+   "swa",
+   "por",
+   "kor",
+   "jpn",
+   "eng",
+   "rus",
+   "chi",
+   "ara",
+   "kaz",
+   "wel",
+   "gle",
+   "spa",
+   "pol",
+   "epo"
+  ],
+  "year": 1883,
+  "subjects": [
+   "Fantasy",
+   "Puppets",
+   "Fiction",
+   "Fairy tales",
+   "Children's stories, Italian",
+   "Latin language"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-8597022.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL23166W",
+  "title": "East of Eden",
+  "authors": [
+   "John Steinbeck"
+  ],
+  "languages": [
+   "chi",
+   "vie",
+   "ita",
+   "heb",
+   "ger",
+   "gre",
+   "cze",
+   "spa",
+   "jpn",
+   "pol",
+   "swe",
+   "eng",
+   "fre"
+  ],
+  "year": 1952,
+  "subjects": [
+   "migrant labor",
+   "historical fiction",
+   "depravity",
+   "beneficence",
+   "the struggle for acceptance",
+   "self-destruction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-11386937.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL14908941W",
+  "title": "Mockingjay",
+  "authors": [
+   "Suzanne Collins"
+  ],
+  "languages": [
+   "fre",
+   "tur",
+   "gre",
+   "vie",
+   "spa",
+   "ita",
+   "heb",
+   "pol",
+   "por",
+   "ger",
+   "eng",
+   "rus",
+   "ara",
+   "chi"
+  ],
+  "year": 2010,
+  "subjects": [
+   "New York Times bestseller",
+   "Sci-fi",
+   "Young Adult",
+   "nyt:series_books=2010-08-21",
+   "Science fiction",
+   "Interpersonal relations"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-12646459.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL1793164W",
+  "title": "Three Men in a Boat (to say nothing of the dog)",
+  "authors": [
+   "Jerome Klapka Jérôme"
+  ],
+  "languages": [
+   "rus",
+   "epo",
+   "fre",
+   "chi",
+   "und",
+   "guj",
+   "ara",
+   "vie",
+   "kor",
+   "ger",
+   "dut",
+   "cat",
+   "spa",
+   "eng",
+   "heb",
+   "fin",
+   "ita",
+   "jpn"
+  ],
+  "year": 1889,
+  "subjects": [
+   "Humorous stories",
+   "Male friendship",
+   "Description and travel",
+   "Humor (Fiction)",
+   "Boats and boating",
+   "Fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-8243006.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL1209288W",
+  "title": "Im Westen nichts Neues",
+  "authors": [
+   "Erich Maria Remarque"
+  ],
+  "languages": [
+   "ger",
+   "pol",
+   "chi",
+   "spa",
+   "rus",
+   "gre",
+   "heb",
+   "ice",
+   "tur",
+   "fre",
+   "pan",
+   "vie",
+   "yid",
+   "eng"
+  ],
+  "year": 1928,
+  "subjects": [
+   "World War, 1914-1918",
+   "Fiction",
+   "Open Library Staff Picks",
+   "Translations into English",
+   "German fiction",
+   "Soldiers"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-12706822.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL1099280W",
+  "title": "Vingt mille lieues sous les mers",
+  "authors": [
+   "Jules Verne"
+  ],
+  "languages": [
+   "rus",
+   "chi",
+   "hun",
+   "tur",
+   "vie",
+   "ita",
+   "guj",
+   "yid",
+   "ger",
+   "spa",
+   "pol",
+   "eng",
+   "fre"
+  ],
+  "year": 1870,
+  "subjects": [
+   "Toy and movable books",
+   "Fiction",
+   "Specimens",
+   "Underwater exploration",
+   "French language",
+   "Submarine boats"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-6573517.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL492640W",
+  "title": "The Battle of the Labyrinth",
+  "authors": [
+   "Rick Riordan"
+  ],
+  "languages": [
+   "rus",
+   "dut",
+   "chi",
+   "tur",
+   "vie",
+   "cat",
+   "heb",
+   "ger",
+   "por",
+   "kor",
+   "spa",
+   "pol",
+   "eng",
+   "fre"
+  ],
+  "year": 2005,
+  "subjects": [
+   "Serie:Percy_Jackson_and_the_Olympians",
+   "Greek Mythology",
+   "Juvenile fiction",
+   "Fiction",
+   "Monsters in fiction",
+   "Labyrinths"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-6274739.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL77744W",
+  "title": "Anne of Avonlea",
+  "authors": [
+   "Lucy Maud Montgomery"
+  ],
+  "languages": [
+   "chi",
+   "fin",
+   "dan",
+   "vie",
+   "lit",
+   "ita",
+   "heb",
+   "ger",
+   "jpn",
+   "spa",
+   "pol",
+   "eng",
+   "fre"
+  ],
+  "year": 1909,
+  "subjects": [
+   "Fiction",
+   "History",
+   "Juvenile fiction",
+   "Orphans",
+   "Teachers",
+   "Islands"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-14638062.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL74504W",
+  "title": "White Fang",
+  "authors": [
+   "Jack London"
+  ],
+  "languages": [
+   "rus",
+   "fin",
+   "dut",
+   "chi",
+   "dan",
+   "vie",
+   "ita",
+   "cat",
+   "ger",
+   "per",
+   "por",
+   "kor",
+   "und",
+   "spa",
+   "jpn",
+   "pol",
+   "eng",
+   "fre"
+  ],
+  "year": 1905,
+  "subjects": [
+   "Gold discoveries",
+   "Wolfdogs",
+   "Classic Literature",
+   "American Adventure stories",
+   "Open Library Staff Picks",
+   "Juvenile fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-8236920.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL53994W",
+  "title": "The Prince and the Pauper",
+  "authors": [
+   "Mark Twain"
+  ],
+  "languages": [
+   "rus",
+   "fin",
+   "chi",
+   "dan",
+   "vie",
+   "may",
+   "mon",
+   "alb",
+   "ita",
+   "yid",
+   "ger",
+   "per",
+   "spa",
+   "jpn",
+   "eng",
+   "ukr",
+   "fre"
+  ],
+  "year": 1881,
+  "subjects": [
+   "Readers",
+   "Fiction",
+   "Poor",
+   "Kings and rulers",
+   "Impostors and imposture",
+   "Poor children"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-8221267.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL166952W",
+  "title": "Белые ночи",
+  "authors": [
+   "Fiódor Dostoievski"
+  ],
+  "languages": [
+   "rus",
+   "vie",
+   "ita",
+   "ger",
+   "por",
+   "spa",
+   "eng",
+   "fre"
+  ],
+  "year": 1848,
+  "subjects": [
+   "Translations into English",
+   "Fiction",
+   "Social life and customs",
+   "Russian Short stories",
+   "Utopias",
+   "Utopies"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-3293338.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL8662242W",
+  "title": "David Copperfield",
+  "authors": [
+   "Charles Dickens"
+  ],
+  "languages": [
+   "dut",
+   "yid",
+   "srp",
+   "fre",
+   "vie",
+   "alb",
+   "heb",
+   "ger",
+   "und",
+   "ita",
+   "cat",
+   "por",
+   "swa",
+   "jpn",
+   "eng",
+   "rus",
+   "chi",
+   "ara",
+   "mon",
+   "spa",
+   "swe"
+  ],
+  "year": 1800,
+  "subjects": [
+   "British and irish drama (dramatic works by one author)",
+   "Children's fiction",
+   "Orphans, fiction",
+   "England, fiction",
+   "Boys, fiction",
+   "Stepparents, fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-1048892.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL2827199W",
+  "title": "Life of Pi",
+  "authors": [
+   "Yann Martel"
+  ],
+  "languages": [
+   "rus",
+   "fre",
+   "chi",
+   "hin",
+   "pol",
+   "vie",
+   "kor",
+   "ger",
+   "dan",
+   "nor",
+   "spa",
+   "eng",
+   "heb",
+   "tur"
+  ],
+  "year": 2000,
+  "subjects": [
+   "Shipwrecks",
+   "Castaways",
+   "Survival at Sea",
+   "Lifeboats",
+   "Ocean Travel",
+   "India"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-12840573.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL5720027W",
+  "title": "New Moon",
+  "authors": [
+   "Stephenie Meyer"
+  ],
+  "languages": [
+   "rus",
+   "tha",
+   "chi",
+   "vie",
+   "ger",
+   "por",
+   "cze",
+   "gre",
+   "spa",
+   "pol",
+   "swe",
+   "eng",
+   "fre"
+  ],
+  "year": 2006,
+  "subjects": [
+   "series: Twilight",
+   "series:Luz_e_Escuridão",
+   "Vampires",
+   "Juvenile fiction",
+   "Werewolves",
+   "High schools"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-12643406.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL274518W",
+  "title": "El amor en los tiempos del cólera",
+  "authors": [
+   "Gabriel García Márquez"
+  ],
+  "languages": [
+   "fre",
+   "gre",
+   "vie",
+   "spa",
+   "ita",
+   "pol",
+   "jpn",
+   "cze",
+   "por",
+   "ger",
+   "eng",
+   "rus",
+   "chi"
+  ],
+  "year": 1985,
+  "subjects": [
+   "Vida familiar",
+   "Family life",
+   "Historias de amor",
+   "Love stories",
+   "Ficció histórica",
+   "Historical fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-10096404.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL1938178W",
+  "title": "The Gruffalo",
+  "authors": [
+   "Julia Donaldson"
+  ],
+  "languages": [
+   "rus",
+   "dut",
+   "tur",
+   "vie",
+   "wel",
+   "afr",
+   "gle",
+   "cat",
+   "sco",
+   "heb",
+   "spa",
+   "eng",
+   "fre",
+   "epo"
+  ],
+  "year": 1999,
+  "subjects": [
+   "Animals",
+   "Juvenile fiction",
+   "Fiction",
+   "Stories in rhyme",
+   "Mice",
+   "Children’s Picture Books"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-8561698.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL14873315W",
+  "title": "The Lost Symbol",
+  "authors": [
+   "Dan Brown"
+  ],
+  "languages": [
+   "spa",
+   "hun",
+   "ger",
+   "por",
+   "rus",
+   "fre",
+   "pol",
+   "vie",
+   "ita",
+   "dut",
+   "lit",
+   "srp",
+   "jpn",
+   "heb",
+   "eng",
+   "mar",
+   "cat",
+   "chi"
+  ],
+  "year": 2009,
+  "subjects": [
+   "Suspense & Thriller",
+   "Historical Fiction",
+   "Aventures",
+   "Langdon, Robert (Personnage fictif)",
+   "Kidnapping",
+   "Signes et symboles"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-8373389.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL1673205W",
+  "title": "The Godfather",
+  "authors": [
+   "Mario Puzo"
+  ],
+  "languages": [
+   "ita",
+   "dut",
+   "spa",
+   "pol",
+   "chi",
+   "vie",
+   "rus",
+   "enm",
+   "jpn",
+   "eng",
+   "fre",
+   "ger"
+  ],
+  "year": 1969,
+  "subjects": [
+   "Detective and mystery stories",
+   "Organized crime",
+   "Criminals",
+   "Italian Americans",
+   "Mafia",
+   "Fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-6507069.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL151798W",
+  "title": "Goodnight Moon",
+  "authors": [
+   "Margaret Wise Brown"
+  ],
+  "languages": [
+   "chi",
+   "tur",
+   "vie",
+   "ita",
+   "heb",
+   "ger",
+   "spa",
+   "jpn",
+   "eng",
+   "fre"
+  ],
+  "year": 1947,
+  "subjects": [
+   "Children's fiction",
+   "Picture books",
+   "Bedtime, fiction",
+   "Rabbits, fiction",
+   "Literature and fiction, juvenile",
+   "Rabbits"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-35556.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL5720025W",
+  "title": "Eclipse",
+  "authors": [
+   "Stephenie Meyer"
+  ],
+  "languages": [
+   "pol",
+   "gre",
+   "tur",
+   "dut",
+   "heb",
+   "por",
+   "und",
+   "fre",
+   "spa",
+   "rus",
+   "eng",
+   "ger",
+   "chi",
+   "vie",
+   "ita"
+  ],
+  "year": 2006,
+  "subjects": [
+   "New York Times bestseller",
+   "Werewolves",
+   "Interpersonal relations",
+   "Vampires",
+   "High schools",
+   "Schools"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-12643410.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL63009W",
+  "title": "For Whom the Bell Tolls",
+  "authors": [
+   "Ernest Hemingway"
+  ],
+  "languages": [
+   "fre",
+   "bul",
+   "vie",
+   "spa",
+   "ita",
+   "pol",
+   "jpn",
+   "hun",
+   "por",
+   "dut",
+   "ger",
+   "eng",
+   "rus",
+   "ara",
+   "slo",
+   "chi",
+   "kor"
+  ],
+  "year": 1940,
+  "subjects": [
+   "Spain in fiction",
+   "Fiction",
+   "History",
+   "Spanish Civil War",
+   "Americans",
+   "open_syllabus_project"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-2560810.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL5720022W",
+  "title": "Breaking Dawn",
+  "authors": [
+   "Stephenie Meyer"
+  ],
+  "languages": [
+   "rus",
+   "tha",
+   "dut",
+   "chi",
+   "tur",
+   "vie",
+   "ger",
+   "por",
+   "kor",
+   "spa",
+   "pol",
+   "eng",
+   "fre"
+  ],
+  "year": 2000,
+  "subjects": [
+   "series:Twilight",
+   "series:Luz_e_Escuridão School stories",
+   "Edward Cullen (Fictitious character)",
+   "Vampires",
+   "Bella Swan (Fictitious character)",
+   "Juvenile fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-12643419.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL59798W",
+  "title": "A Wizard of Earthsea",
+  "authors": [
+   "Ursula K. Le Guin"
+  ],
+  "languages": [
+   "spa",
+   "heb",
+   "pol",
+   "chi",
+   "vie",
+   "rus",
+   "und",
+   "fre",
+   "eng",
+   "swe",
+   "ger",
+   "glg"
+  ],
+  "year": 1968,
+  "subjects": [
+   "Fiction",
+   "Magic",
+   "Magic in fiction",
+   "Fantasy",
+   "Wizards",
+   "Wizards in fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-13617691.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL152161W",
+  "title": "Uncle Tom's Cabin",
+  "authors": [
+   "Harriet Beecher Stowe"
+  ],
+  "languages": [
+   "rus",
+   "chi",
+   "dut",
+   "dan",
+   "fin",
+   "tur",
+   "vie",
+   "wel",
+   "arm",
+   "mon",
+   "ita",
+   "yid",
+   "ger",
+   "und",
+   "spa",
+   "swe",
+   "eng",
+   "fre"
+  ],
+  "year": 1850,
+  "subjects": [
+   "Master and servant",
+   "Slavery",
+   "Plantation life",
+   "Uncle Tom (Fictitious character)",
+   "Fugitive slaves",
+   "Slaves"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-12728198.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL1099513W",
+  "title": "Voyage au Centre de la Terre",
+  "authors": [
+   "Jules Verne"
+  ],
+  "languages": [
+   "ita",
+   "eng",
+   "mac",
+   "heb",
+   "cze",
+   "fre",
+   "vie",
+   "spa",
+   "por",
+   "chi"
+  ],
+  "year": 1867,
+  "subjects": [
+   "Fiction",
+   "Science fiction",
+   "Imaginary Voyages",
+   "Imaginary voyages in fiction",
+   "Explorers in fiction",
+   "Explorers"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-5890987.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL15980243W",
+  "title": "The Son of Neptune",
+  "authors": [
+   "Rick Riordan"
+  ],
+  "languages": [
+   "fre",
+   "cat",
+   "vie",
+   "spa",
+   "pol",
+   "por",
+   "eng",
+   "heb",
+   "chi"
+  ],
+  "year": 2011,
+  "subjects": [
+   "Serie:The_Heroes_of_Olympus",
+   "Amnesiacs",
+   "Greek Mythology",
+   "Juvenile fiction",
+   "Roman Mythology",
+   "Fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-13012024.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL71069W",
+  "title": "Prince Caspian",
+  "authors": [
+   "C. S. Lewis"
+  ],
+  "languages": [
+   "pol",
+   "dut",
+   "swe",
+   "und",
+   "fre",
+   "spa",
+   "vie",
+   "jpn",
+   "eng",
+   "ger",
+   "wel",
+   "chi",
+   "slv",
+   "ita"
+  ],
+  "year": 1951,
+  "subjects": [
+   "Fantasy",
+   "Narnia (fictional place)",
+   "Princes",
+   "Juvenile fiction",
+   "Good and evil",
+   "Fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-45897.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL476641W",
+  "title": "Winnie-the-Pooh",
+  "authors": [
+   "A. A. Milne"
+  ],
+  "languages": [
+   "rus",
+   "dan",
+   "hun",
+   "vie",
+   "bel",
+   "heb",
+   "ger",
+   "yid",
+   "por",
+   "hrv",
+   "jpn",
+   "spa",
+   "pol",
+   "eng",
+   "fre",
+   "lat",
+   "epo"
+  ],
+  "year": 1925,
+  "subjects": [
+   "Fiction",
+   "Juvenile audience",
+   "Juvenile",
+   "Toy and movable books",
+   "Teddy bears",
+   "Rain and rainfall"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-8610816.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL893461W",
+  "title": "Dune Messiah",
+  "authors": [
+   "Frank Herbert"
+  ],
+  "languages": [
+   "rus",
+   "dut",
+   "tur",
+   "vie",
+   "heb",
+   "ger",
+   "por",
+   "und",
+   "spa",
+   "pol",
+   "eng",
+   "fre"
+  ],
+  "year": 1969,
+  "subjects": [
+   "American Science fiction",
+   "Dune (Imaginary place)",
+   "Fiction",
+   "Imaginary places",
+   "Science Fiction",
+   "Translations into Russian"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-980253.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL16550681W",
+  "title": "Fifty Shades Darker",
+  "authors": [
+   "E. L. James"
+  ],
+  "languages": [
+   "lav",
+   "spa",
+   "kor",
+   "ger",
+   "por",
+   "vie",
+   "fre",
+   "rus",
+   "pol",
+   "ita",
+   "jpn",
+   "eng",
+   "chi",
+   "tur"
+  ],
+  "year": 2011,
+  "subjects": [
+   "Sexual dominance and submission, fiction",
+   "Man-woman relationships, fiction",
+   "Relaciones hombre-mujer",
+   "Ficción",
+   "Sadomasoquismo",
+   "Cuentos eróticos"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-14566702.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL63072W",
+  "title": "A Farewell to Arms",
+  "authors": [
+   "Ernest Hemingway"
+  ],
+  "languages": [
+   "dut",
+   "mul",
+   "kur",
+   "per",
+   "fre",
+   "vie",
+   "afr",
+   "heb",
+   "ger",
+   "cze",
+   "tib",
+   "por",
+   "kor",
+   "jpn",
+   "eng",
+   "rus",
+   "chi",
+   "spa",
+   "pol",
+   "mar",
+   "bul"
+  ],
+  "year": 1929,
+  "subjects": [
+   "Cuentos de guerra",
+   "World War I, 1914-1918",
+   "Open Library Staff Picks",
+   "Fiction",
+   "Campaigns",
+   "open_syllabus_project"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-7226599.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL276558W",
+  "title": "Guns, Germs, and Steel",
+  "authors": [
+   "Jared Diamond"
+  ],
+  "languages": [
+   "fre",
+   "vie",
+   "spa",
+   "swe",
+   "urd",
+   "rus",
+   "ita",
+   "jpn",
+   "hun",
+   "por",
+   "ger",
+   "eng",
+   "heb",
+   "chi",
+   "kor"
+  ],
+  "year": 1997,
+  "subjects": [
+   "prize:pulitzer=1998",
+   "Ethnology",
+   "Criticism and interpretation",
+   "Culture diffusion",
+   "Effect of environment on",
+   "Civilization"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-7884018.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL59133W",
+  "title": "Brown Bear, Brown Bear, What Do You See?",
+  "authors": [
+   "Bill Martin Jr.",
+   "Eric Carle"
+  ],
+  "languages": [
+   "rus",
+   "chi",
+   "yor",
+   "pan",
+   "ara",
+   "vie",
+   "som",
+   "sna",
+   "guj",
+   "ger",
+   "und",
+   "spa",
+   "jpn",
+   "eng",
+   "fre"
+  ],
+  "year": 1967,
+  "subjects": [
+   "Fiction",
+   "Children's Books/Baby-Preschool",
+   "Animals",
+   "Color",
+   "Juvenile fiction",
+   "Stories in rhyme"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-12624136.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL2625431W",
+  "title": "海辺のカフカ",
+  "authors": [
+   "村上春樹"
+  ],
+  "languages": [
+   "cat",
+   "fre",
+   "vie",
+   "swe",
+   "srp",
+   "spa",
+   "pol",
+   "jpn",
+   "dut",
+   "ger",
+   "eng",
+   "rus",
+   "chi",
+   "heb",
+   "kor"
+  ],
+  "year": 2001,
+  "subjects": [
+   "Self-actulaization (Psychology)",
+   "Fiction",
+   "Miscellanea",
+   "Japanese Authors",
+   "Runaway teenagers",
+   "Parent and child"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-4982600.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL71058W",
+  "title": "The Horse and His Boy",
+  "authors": [
+   "C. S. Lewis"
+  ],
+  "languages": [
+   "chi",
+   "arm",
+   "vie",
+   "tur",
+   "ita",
+   "swe",
+   "ger",
+   "spa",
+   "jpn",
+   "pol",
+   "slv",
+   "eng",
+   "fre"
+  ],
+  "year": 1954,
+  "subjects": [
+   "Fantasy",
+   "Children's fiction",
+   "Allegory",
+   "Aventures",
+   "Magie",
+   "Frères et soeurs"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-9184792.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL76835W",
+  "title": "Deception Point",
+  "authors": [
+   "Dan Brown"
+  ],
+  "languages": [
+   "ita",
+   "ara",
+   "pol",
+   "swe",
+   "chi",
+   "kor",
+   "fre",
+   "rus",
+   "dut",
+   "jpn",
+   "dan",
+   "hun",
+   "ger",
+   "gre",
+   "vie",
+   "por",
+   "eng",
+   "tur",
+   "spa",
+   "heb",
+   "cat"
+  ],
+  "year": 2001,
+  "subjects": [
+   "adventure fiction",
+   "literature",
+   "Meteors",
+   "Conspiracies",
+   "Presidents",
+   "Scientists"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-14553479.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL2096536W",
+  "title": "Watership Down",
+  "authors": [
+   "Richard Adams"
+  ],
+  "languages": [
+   "rus",
+   "dut",
+   "chi",
+   "fin",
+   "dan",
+   "vie",
+   "ita",
+   "heb",
+   "ger",
+   "kor",
+   "pol",
+   "eng"
+  ],
+  "year": 1972,
+  "subjects": [
+   "Rabbits",
+   "Adventure and adventurers",
+   "Open Library Staff Picks",
+   "Fiction",
+   "Children's stories",
+   "Survival"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-6450196.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL23481W",
+  "title": "The Silence of the Lambs",
+  "authors": [
+   "Thomas Harris"
+  ],
+  "languages": [
+   "rus",
+   "hun",
+   "fre",
+   "chi",
+   "vie",
+   "pol",
+   "ger",
+   "por",
+   "dut",
+   "spa",
+   "eng",
+   "jpn"
+  ],
+  "year": 1988,
+  "subjects": [
+   "black witch moth",
+   "pupa",
+   "offender profiling",
+   "forensic psychiatry",
+   "Federal Bureau of Investigation",
+   "Fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-8580475.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL18147687W",
+  "title": "The Body Keeps the Score",
+  "authors": [
+   "Bessel van der Kolk"
+  ],
+  "languages": [
+   "fre",
+   "vie",
+   "por",
+   "spa",
+   "eng",
+   "heb"
+  ],
+  "year": 2014,
+  "subjects": [
+   "Post-traumatic stress disorder",
+   "Treatment",
+   "Therapie",
+   "Physiopathology",
+   "Posttraumatisches Stresssyndrom",
+   "Neurowissenschaften"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-8315367.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL1680319W",
+  "title": "The Five Love Languages",
+  "authors": [
+   "Gary D. Chapman"
+  ],
+  "languages": [
+   "vie",
+   "spa",
+   "eng",
+   "ara",
+   "chi",
+   "kor"
+  ],
+  "year": 1992,
+  "subjects": [
+   "Spouses",
+   "Love",
+   "nyt:paperback_advice=2007-07-28",
+   "Interpersonal Relations",
+   "Matrimonio",
+   "Marriage"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-12602983.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL1905255W",
+  "title": "La casa de los espíritus",
+  "authors": [
+   "Isabel Allende"
+  ],
+  "languages": [
+   "rus",
+   "fre",
+   "vie",
+   "por",
+   "ger",
+   "dut",
+   "spa",
+   "eng",
+   "ita"
+  ],
+  "year": 1982,
+  "subjects": [
+   "Chilean literature",
+   "Translations into English",
+   "Spanish American literature",
+   "Chilean Authors",
+   "Chilean Women authors",
+   "open_syllabus_project"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-3205226.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL5962664W",
+  "title": "The Lovely Bones",
+  "authors": [
+   "Alice Sebold"
+  ],
+  "languages": [
+   "fre",
+   "vie",
+   "spa",
+   "swe",
+   "ita",
+   "pol",
+   "jpn",
+   "por",
+   "per",
+   "ger",
+   "dut",
+   "eng",
+   "rus",
+   "chi",
+   "heb"
+  ],
+  "year": 2000,
+  "subjects": [
+   "Murder",
+   "Psychological fiction",
+   "Teenage girls",
+   "Familias",
+   "Muchachas adolescentes",
+   "Novela psicológica"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-6413803.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL15202030W",
+  "title": "Notre Dame de Paris",
+  "authors": [
+   "Victor Hugo"
+  ],
+  "languages": [
+   "rus",
+   "dut",
+   "chi",
+   "tur",
+   "vie",
+   "ita",
+   "und",
+   "eng",
+   "fre"
+  ],
+  "year": 1831,
+  "subjects": [
+   "Man-woman relationships, fiction",
+   "Sko nlitteratur",
+   "Fiction",
+   "French fiction",
+   "Stuttering",
+   "History"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-2626880.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL16807730W",
+  "title": "House of Hades",
+  "authors": [
+   "Rick Riordan"
+  ],
+  "languages": [
+   "cat",
+   "tur",
+   "vie",
+   "spa",
+   "pol",
+   "por",
+   "ger",
+   "eng",
+   "rus",
+   "chi"
+  ],
+  "year": 2013,
+  "subjects": [
+   "Serie:The_Heroes_of_Olympus",
+   "Juvenile fiction",
+   "Roman Mythology",
+   "Greek Mythology",
+   "Quests (Expeditions)",
+   "Fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-8057334.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL71078W",
+  "title": "The Silver Chair",
+  "authors": [
+   "C. S. Lewis"
+  ],
+  "languages": [
+   "vie",
+   "spa",
+   "swe",
+   "ita",
+   "slv",
+   "pol",
+   "jpn",
+   "ger",
+   "eng",
+   "chi"
+  ],
+  "year": 1953,
+  "subjects": [
+   "Fiction",
+   "Juvenile Fiction",
+   "Science Fiction & Fantasy",
+   "Children: Grades 2-3",
+   "Imaginary Voyages",
+   "Magic"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-6950992.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL2944469W",
+  "title": "One Flew Over the Cuckoo's Nest",
+  "authors": [
+   "Ken Kesey"
+  ],
+  "languages": [
+   "rus",
+   "chi",
+   "dut",
+   "dan",
+   "rum",
+   "vie",
+   "ger",
+   "spa",
+   "geo",
+   "pol",
+   "eng",
+   "ukr",
+   "fre"
+  ],
+  "year": 1962,
+  "subjects": [
+   "Allegories",
+   "psychiatric nursing",
+   "medical novels",
+   "Belletristische Darstellung",
+   "Psychiatrische Klinik",
+   "Fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-9272688.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL5760013W",
+  "title": "Don't Let the Pigeon Drive the Bus!",
+  "authors": [
+   "Mo Willems"
+  ],
+  "languages": [
+   "cat",
+   "vie",
+   "spa",
+   "eng",
+   "tur",
+   "chi"
+  ],
+  "year": 2003,
+  "subjects": [
+   "Spanish language books",
+   "Children's Books/Baby-Preschool",
+   "Readers",
+   "Pigeons",
+   "Spanish language",
+   "Fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-544664.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL23480W",
+  "title": "Red Dragon",
+  "authors": [
+   "Thomas Harris"
+  ],
+  "languages": [
+   "chi",
+   "vie",
+   "ita",
+   "ger",
+   "por",
+   "gre",
+   "spa",
+   "eng",
+   "fre"
+  ],
+  "year": 1981,
+  "subjects": [
+   "Novel",
+   "serial killers",
+   "offender profiling",
+   "FBI",
+   "stalking",
+   "photographic processing"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-6997898.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL71124W",
+  "title": "The Last Battle",
+  "authors": [
+   "C. S. Lewis"
+  ],
+  "languages": [
+   "vie",
+   "spa",
+   "swe",
+   "ita",
+   "slv",
+   "pol",
+   "jpn",
+   "ger",
+   "eng",
+   "chi"
+  ],
+  "year": 1956,
+  "subjects": [
+   "Juvenile Fiction",
+   "Science Fiction & Fantasy",
+   "Fiction",
+   "Fantasy",
+   "Children's fiction",
+   "Narnia (imaginary place), fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-6529226.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL8972751W",
+  "title": "Nesnesitelná lehkost bytí",
+  "authors": [
+   "Milan Kundera"
+  ],
+  "languages": [
+   "fre",
+   "tur",
+   "cmn",
+   "vie",
+   "rum",
+   "spa",
+   "ita",
+   "pol",
+   "cze",
+   "ger",
+   "eng",
+   "rus",
+   "ara",
+   "chi"
+  ],
+  "year": 1984,
+  "subjects": [
+   "German fiction",
+   "Fiction, general",
+   "Fiction",
+   "Love",
+   "Man-woman relationships",
+   "Love stories"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-967823.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL5749849W",
+  "title": "Blink",
+  "authors": [
+   "Malcolm Gladwell"
+  ],
+  "languages": [
+   "jpn",
+   "eng",
+   "spa",
+   "vie"
+  ],
+  "year": 2004,
+  "subjects": [
+   "Intuition",
+   "Education",
+   "Recovery",
+   "Business",
+   "Intuïtie",
+   "Prise de décision (Psychologie)"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-14421850.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL11822690W",
+  "title": "Paper Towns",
+  "authors": [
+   "John Green"
+  ],
+  "languages": [
+   "chi",
+   "dut",
+   "tur",
+   "vie",
+   "ita",
+   "heb",
+   "ger",
+   "por",
+   "spa",
+   "pol",
+   "eng",
+   "fre"
+  ],
+  "year": 2008,
+  "subjects": [
+   "Fiction",
+   "Coming of age",
+   "Missing persons",
+   "Mystery and detective stories",
+   "Juvenile fiction",
+   "High school students"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-5731773.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL5819886W",
+  "title": "Eldest",
+  "authors": [
+   "Christopher Paolini"
+  ],
+  "languages": [
+   "chi",
+   "tur",
+   "vie",
+   "ita",
+   "heb",
+   "ger",
+   "por",
+   "cze",
+   "spa",
+   "pol",
+   "eng",
+   "fre"
+  ],
+  "year": 2005,
+  "subjects": [
+   "Fantasy",
+   "Youths' writings",
+   "Dragons",
+   "Magic",
+   "Fiction",
+   "nyt:series_books=2011-06-11"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-12848701.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL3368231W",
+  "title": "The Giving Tree",
+  "authors": [
+   "Shel Silverstein",
+   "Kjell Hill Silverstein"
+  ],
+  "languages": [
+   "chi",
+   "ara",
+   "vie",
+   "ita",
+   "heb",
+   "por",
+   "kor",
+   "spa",
+   "jpn",
+   "eng",
+   "fre",
+   "lat"
+  ],
+  "year": 1963,
+  "subjects": [
+   "Humorous poetry",
+   "Children's poetry, American",
+   "Juvenile fiction",
+   "Trees",
+   "Children's fiction",
+   "Trees, fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-655727.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL3800761W",
+  "title": "Letters to a young poet",
+  "authors": [
+   "Rainer Maria Rilke"
+  ],
+  "languages": [
+   "vie",
+   "tib",
+   "ger",
+   "heb",
+   "spa",
+   "eng",
+   "fre"
+  ],
+  "year": 1656,
+  "subjects": [
+   "Correspondence",
+   "German Authors",
+   "20th century",
+   "Accessible book",
+   "Authors",
+   "Autores alemanes"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-6874224.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL15183119W",
+  "title": "The Red Pyramid",
+  "authors": [
+   "Rick Riordan"
+  ],
+  "languages": [
+   "cat",
+   "fre",
+   "baq",
+   "tur",
+   "spa",
+   "swe",
+   "vie",
+   "ita",
+   "pol",
+   "por",
+   "ger",
+   "eng",
+   "heb",
+   "chi"
+  ],
+  "year": 2010,
+  "subjects": [
+   "Serie:The_Kane_Chronicles",
+   "Fiction",
+   "Egyptian Mythology",
+   "nyt:paperback-books=2011-09-04",
+   "New York Times bestseller",
+   "Juvenile fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-11272966.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL76836W",
+  "title": "Digital Fortress",
+  "authors": [
+   "Dan Brown"
+  ],
+  "languages": [
+   "kor",
+   "spa",
+   "vie",
+   "rus",
+   "por",
+   "pol",
+   "fre",
+   "cmn",
+   "ita",
+   "dut",
+   "ara",
+   "jpn",
+   "eng",
+   "chi",
+   "tur"
+  ],
+  "year": 1998,
+  "subjects": [
+   "techno-thriller",
+   "supercomputers",
+   "Se curite  informatique",
+   "Intelligence officers",
+   "Cryptographers",
+   "Fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-8396115.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL2271626W",
+  "title": "Momo oder Die seltsame Geschichte von den Zeit-Dieben und von dem Kind, das den Menschen die gestohlene Zeit zurückbrachte",
+  "authors": [
+   "Michael Ende"
+  ],
+  "languages": [
+   "dut",
+   "dan",
+   "tur",
+   "per",
+   "glg",
+   "gre",
+   "fre",
+   "vie",
+   "heb",
+   "ger",
+   "slo",
+   "tha",
+   "lit",
+   "ita",
+   "cat",
+   "est",
+   "por",
+   "kor",
+   "jpn",
+   "slv",
+   "eng",
+   "rus",
+   "chi",
+   "ara",
+   "ast",
+   "spa",
+   "baq",
+   "pol",
+   "swe",
+   "bul"
+  ],
+  "year": 1973,
+  "subjects": [
+   "Girls",
+   "Juvenile fiction",
+   "Time",
+   "Literatura infantil alemana",
+   "fiction",
+   "tortoises"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-8574580.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL15723140W",
+  "title": "The Spy Who Came in from the Cold",
+  "authors": [
+   "John le Carré"
+  ],
+  "languages": [
+   "vie",
+   "por",
+   "rus",
+   "eng",
+   "ger",
+   "fre",
+   "spa",
+   "ita",
+   "heb",
+   "chi"
+  ],
+  "year": 1962,
+  "subjects": [
+   "Fiction",
+   "Cold War",
+   "Intelligence officers",
+   "Intelligence service",
+   "English Spy stories",
+   "Spies"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-7013626.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL731663W",
+  "title": "The Fountainhead",
+  "authors": [
+   "Ayn Rand"
+  ],
+  "languages": [
+   "dut",
+   "vie",
+   "eng"
+  ],
+  "year": 1943,
+  "subjects": [
+   "Fiction",
+   "Architects",
+   "Individualism",
+   "Man-woman relationships",
+   "Psychology",
+   "Philosophical literature"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-6767765.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL457179W",
+  "title": "Midnight's Children",
+  "authors": [
+   "Salman Rushdie"
+  ],
+  "languages": [
+   "spa",
+   "kor",
+   "ger",
+   "hin",
+   "fre",
+   "fin",
+   "pol",
+   "gre",
+   "vie",
+   "rus",
+   "ita",
+   "dut",
+   "per",
+   "heb",
+   "eng",
+   "cat",
+   "chi"
+  ],
+  "year": 1981,
+  "subjects": [
+   "epic fiction",
+   "Novel",
+   "Rushdie, Salman - Prose & Criticism",
+   "Fiction",
+   "Spanish: Adult Fiction",
+   "relations"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-8346713.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL257914W",
+  "title": "A Storm of Swords",
+  "authors": [
+   "George R. R. Martin"
+  ],
+  "languages": [
+   "rus",
+   "fre",
+   "chi",
+   "vie",
+   "por",
+   "cat",
+   "spa",
+   "eng"
+  ],
+  "year": 2000,
+  "subjects": [
+   "New York Times bestseller",
+   "nyt:mass_market_paperback=2011-06-04",
+   "Seven Kingdoms (Imaginary place)",
+   "Fiction",
+   "Fantasy fiction",
+   "Imaginary wars and battles"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-15124196.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL71132W",
+  "title": "The Voyage of the Dawn Treader",
+  "authors": [
+   "C. S. Lewis"
+  ],
+  "languages": [
+   "fre",
+   "vie",
+   "spa",
+   "swe",
+   "ita",
+   "pol",
+   "und",
+   "jpn",
+   "ger",
+   "eng",
+   "chi"
+  ],
+  "year": 1952,
+  "subjects": [
+   "Narnia",
+   "The Voyage of the Dawn Treader",
+   "The Chronicles of Narnia",
+   "Narnia (imaginary place), fiction",
+   "Children's fiction",
+   "Fantasy fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-9184719.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL506946W",
+  "title": "Der Regenbogenfisch",
+  "authors": [
+   "Marcus Pfister"
+  ],
+  "languages": [
+   "rus",
+   "chi",
+   "dut",
+   "ara",
+   "vie",
+   "ita",
+   "mul",
+   "ger",
+   "kor",
+   "spa",
+   "baq",
+   "jpn",
+   "eng",
+   "fre"
+  ],
+  "year": 1992,
+  "subjects": [
+   "Children's fiction",
+   "Children's stories",
+   "Fishes",
+   "Juvenile fiction",
+   "Friendship",
+   "Personal Beauty"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-3178656.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL832133W",
+  "title": "We're Going on a Bear Hunt",
+  "authors": [
+   "Michael Rosen"
+  ],
+  "languages": [
+   "ita",
+   "urd",
+   "spa",
+   "baq",
+   "heb",
+   "chi",
+   "pan",
+   "vie",
+   "por",
+   "ara",
+   "guj",
+   "eng",
+   "fre",
+   "wel"
+  ],
+  "year": 1746,
+  "subjects": [
+   "Bears",
+   "Juvenile fiction",
+   "Hunting",
+   "Pictorial works",
+   "Hunting, fiction",
+   "Children's fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-433694.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL471500W",
+  "title": "4:50 from Paddington",
+  "authors": [
+   "Agatha Christie"
+  ],
+  "languages": [
+   "vie",
+   "pol",
+   "hin",
+   "rus",
+   "eng",
+   "ger",
+   "hun",
+   "fre",
+   "spa",
+   "ita",
+   "heb",
+   "chi",
+   "ara",
+   "dut"
+  ],
+  "year": 1957,
+  "subjects": [
+   "Fiction",
+   "Mystery",
+   "Jane Marple (Fictitious character)",
+   "Fiction, mystery & detective, general",
+   "Marple, jane (fictitious character), fiction",
+   "English literature"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-13151352.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL1140109W",
+  "title": "The Good Earth",
+  "authors": [
+   "Pearl S. Buck"
+  ],
+  "languages": [
+   "mar",
+   "fre",
+   "chi",
+   "und",
+   "ara",
+   "vie",
+   "kor",
+   "ger",
+   "por",
+   "spa",
+   "mul",
+   "eng",
+   "pan",
+   "ita"
+  ],
+  "year": 1931,
+  "subjects": [
+   "China, fiction",
+   "Fiction, historical, general",
+   "Social life and customs",
+   "History",
+   "Farmers' spouses",
+   "Married women"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-2626823.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL5819884W",
+  "title": "Brisingr",
+  "authors": [
+   "Christopher Paolini"
+  ],
+  "languages": [
+   "rus",
+   "vie",
+   "ita",
+   "cat",
+   "heb",
+   "ger",
+   "kor",
+   "spa",
+   "pol",
+   "eng",
+   "fre"
+  ],
+  "year": 2004,
+  "subjects": [
+   "Fiction",
+   "Juvenile Fiction",
+   "New York Times bestseller",
+   "nyt:series_books=2011-06-11",
+   "Fantasy",
+   "Youths' writings"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-2411585.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL472049W",
+  "title": "Evil Under the Sun",
+  "authors": [
+   "Agatha Christie"
+  ],
+  "languages": [
+   "rus",
+   "fre",
+   "chi",
+   "pol",
+   "vie",
+   "ger",
+   "spa",
+   "eng",
+   "fin",
+   "ita"
+  ],
+  "year": 1941,
+  "subjects": [
+   "Hercule Poirot (Fictitious character)",
+   "Private investigators",
+   "Detective and mystery stories",
+   "Open Library Staff Picks",
+   "Detectives",
+   "Fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-13671433.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL471832W",
+  "title": "Hallowe'en Party",
+  "authors": [
+   "Agatha Christie"
+  ],
+  "languages": [
+   "ita",
+   "ger",
+   "chi",
+   "spa",
+   "fre",
+   "tur",
+   "dut",
+   "vie",
+   "pol",
+   "eng"
+  ],
+  "year": 1969,
+  "subjects": [
+   "Fiction",
+   "Mystery",
+   "Murder",
+   "Murder Mystery",
+   "Private investigators",
+   "Private investigators in fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-11160095.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL2271589W",
+  "title": "Die unendliche Geschichte",
+  "authors": [
+   "Michael Ende"
+  ],
+  "languages": [
+   "rus",
+   "fre",
+   "chi",
+   "vie",
+   "por",
+   "ger",
+   "dut",
+   "spa",
+   "eng",
+   "ita",
+   "jpn"
+  ],
+  "year": 1979,
+  "subjects": [
+   "Imaginary Voyages",
+   "Bien y mal",
+   "Adventure and adventurers",
+   "Juvenile fiction",
+   "Cuentos de aventuras",
+   "Voyages, imaginary"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-7383413.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL941669W",
+  "title": "Tintenherz",
+  "authors": [
+   "Cornelia Funke"
+  ],
+  "languages": [
+   "dut",
+   "tur",
+   "per",
+   "fre",
+   "vie",
+   "afr",
+   "heb",
+   "ger",
+   "ukr",
+   "lit",
+   "ita",
+   "cat",
+   "nob",
+   "por",
+   "eng",
+   "rus",
+   "rum",
+   "baq",
+   "spa",
+   "pol",
+   "bul"
+  ],
+  "year": 2003,
+  "subjects": [
+   "Fathers and daughters",
+   "Characters in literature",
+   "Magic",
+   "Storytelling",
+   "Fantasy",
+   "Bookbinding"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-3330314.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL15946464W",
+  "title": "The Throne of Fire",
+  "authors": [
+   "Rick Riordan"
+  ],
+  "languages": [
+   "cat",
+   "fre",
+   "tur",
+   "baq",
+   "spa",
+   "vie",
+   "pol",
+   "por",
+   "eng",
+   "heb",
+   "chi"
+  ],
+  "year": 2011,
+  "subjects": [
+   "Serie:The_Kane_Chronicles",
+   "Magic",
+   "Adventure and adventurers",
+   "Egyptian Mythology",
+   "Fiction",
+   "New York Times bestseller"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-6934834.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL472165W",
+  "title": "Peril at End House",
+  "authors": [
+   "Agatha Christie"
+  ],
+  "languages": [
+   "fre",
+   "vie",
+   "spa",
+   "ita",
+   "ger",
+   "dut",
+   "eng"
+  ],
+  "year": 1932,
+  "subjects": [
+   "English Detective and mystery stories",
+   "Fiction",
+   "Mystery",
+   "Private investigators",
+   "Detective and mystery stories",
+   "English literature"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-12996556.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL1807144W",
+  "title": "Kane & Abel",
+  "authors": [
+   "Jeffrey Archer",
+   "Ofirah Rahaṭ",
+   "Ritva Ahlholm"
+  ],
+  "languages": [
+   "fin",
+   "vie",
+   "ita",
+   "heb",
+   "ger",
+   "gre",
+   "por",
+   "spa",
+   "pol",
+   "eng",
+   "fre"
+  ],
+  "year": 1979,
+  "subjects": [
+   "Titanic",
+   "Poles",
+   "Boston Brahmins",
+   "Historical fiction",
+   "Peasants",
+   "Capitalists and financiers"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-11279169.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL16571997W",
+  "title": "The Serpent's Shadow",
+  "authors": [
+   "Rick Riordan"
+  ],
+  "languages": [
+   "pol",
+   "por",
+   "fre",
+   "spa",
+   "cat",
+   "eng",
+   "baq",
+   "ger",
+   "vie"
+  ],
+  "year": 2012,
+  "subjects": [
+   "Serie:The_Kane_Chronicles",
+   "Magic",
+   "Egyptian Mythology",
+   "Fiction",
+   "Children's fiction",
+   "Magic, fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-7269191.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL8034119W",
+  "title": "A Long Way Gone",
+  "authors": [
+   "Ishmael Beah"
+  ],
+  "languages": [
+   "dut",
+   "por",
+   "tur",
+   "eng",
+   "vie",
+   "ger"
+  ],
+  "year": 2007,
+  "subjects": [
+   "United Nations",
+   "Africa, biography",
+   "Africa, history",
+   "Africa, juvenile literature",
+   "Africa, west, history",
+   "Barnsoldater"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-11592698.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL21747086W",
+  "title": "Semilla del Diablo",
+  "authors": [
+   "Ira Levin"
+  ],
+  "languages": [
+   "fre",
+   "vie",
+   "ger",
+   "dut",
+   "spa",
+   "eng",
+   "heb"
+  ],
+  "year": 1900,
+  "subjects": [
+   "Fiction, horror",
+   "Fiction",
+   "Satanism",
+   "Occult fiction",
+   "Apartment houses",
+   "Pregnant women"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-15054795.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL277730W",
+  "title": "The Awakening",
+  "authors": [
+   "Lisa Jane Smith"
+  ],
+  "languages": [
+   "fre",
+   "cat",
+   "vie",
+   "spa",
+   "por",
+   "eng",
+   "ger",
+   "tur",
+   "heb"
+  ],
+  "year": 1991,
+  "subjects": [
+   "Children's fiction",
+   "Fantasy fiction",
+   "Vampires, fiction",
+   "Teenage romance",
+   "Interpersonal attraction",
+   "Teenage girls"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-13210058.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL863808W",
+  "title": "Ivanhoe",
+  "authors": [
+   "Sir Walter Scott"
+  ],
+  "languages": [
+   "rus",
+   "fre",
+   "und",
+   "vie",
+   "ger",
+   "dut",
+   "spa",
+   "eng",
+   "gla",
+   "gle"
+  ],
+  "year": 1800,
+  "subjects": [
+   "Fiction",
+   "History",
+   "Knights and knighthood",
+   "Jews",
+   "Sir Ivanhoe, Wilfred of (Fictitious character)",
+   "Anglo-Saxons"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-314235.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL16175854W",
+  "title": "Inheritance",
+  "authors": [
+   "Christopher Paolini"
+  ],
+  "languages": [
+   "ger",
+   "heb",
+   "cat",
+   "fre",
+   "vie",
+   "eng",
+   "spa"
+  ],
+  "year": 2010,
+  "subjects": [
+   "Fantasy",
+   "Dragons",
+   "Fiction",
+   "Magic",
+   "Imaginary places",
+   "Juvenile fiction"
+  ],
+  "query": "language:vie",
+  "images": [
+   "/static/catalog/ol-6973055.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL284009W",
+  "title": "Software Engineering",
+  "authors": [
+   "Roger S. Pressman",
+   "Bruce Maxim"
+  ],
+  "languages": [
+   "ger",
+   "eng",
+   "spa"
+  ],
+  "year": 1982,
+  "subjects": [
+   "Software engineering",
+   "Electronic digital computers",
+   "Programming",
+   "Programmation (Informatique)",
+   "Programmatuurtechniek",
+   "Engenharia de programação"
+  ],
+  "query": "subject:software engineering",
+  "images": [
+   "/static/catalog/ol-66176.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL20667190W",
+  "title": "Transactions on Engineering Technologies",
+  "authors": [
+   "Sio-Iong Ao",
+   "Haeng Kon Kim",
+   "Oscar Castillo"
+  ],
+  "languages": [
+   "eng"
+  ],
+  "year": 2013,
+  "subjects": [
+   "Computer engineering",
+   "Software engineering",
+   "Engineering",
+   "Technology",
+   "Computer science",
+   "Technological innovations"
+  ],
+  "query": "subject:software engineering",
+  "images": [
+   "/static/catalog/ol-9334768.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL19542983W",
+  "title": "Accelerate",
+  "authors": [
+   "Nicole Forsgren",
+   "Jez Humble",
+   "Gene Kim"
+  ],
+  "languages": [
+   "eng"
+  ],
+  "year": 2018,
+  "subjects": [
+   "Software engineering",
+   "Teams",
+   "Leadership",
+   "Agile software development",
+   "Computer software industry",
+   "Information technology, management"
+  ],
+  "query": "subject:software engineering",
+  "images": [
+   "/static/catalog/ol-8509069.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL1953422W",
+  "title": "Object-Oriented Software Engineering",
+  "authors": [
+   "Ivar Jacobson"
+  ],
+  "languages": [
+   "eng"
+  ],
+  "year": 1992,
+  "subjects": [
+   "Development",
+   "Computer software",
+   "Object-oriented programming (Computer science)",
+   "Software engineering"
+  ],
+  "query": "subject:software engineering",
+  "images": [
+   "/static/catalog/ol-135140.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL19860807W",
+  "title": "The Manager's Path",
+  "authors": [
+   "Camille Fournier"
+  ],
+  "languages": [
+   "eng"
+  ],
+  "year": 2017,
+  "subjects": [
+   "Management",
+   "Business",
+   "Professional employees",
+   "Personnel management",
+   "Handbooks, manuals",
+   "Leadership"
+  ],
+  "query": "subject:software engineering",
+  "images": [
+   "/static/catalog/ol-8667291.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL12422165W",
+  "title": "Software project management",
+  "authors": [
+   "Bob Hughes"
+  ],
+  "languages": [
+   "eng"
+  ],
+  "year": 1999,
+  "subjects": [
+   "Software engineering",
+   "Project management"
+  ],
+  "query": "subject:software engineering",
+  "images": [
+   "/static/catalog/ol-8720847.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL19396663W",
+  "title": "Beautiful Code",
+  "authors": [
+   "Andy Oram",
+   "Greg Wilson"
+  ],
+  "languages": [
+   "eng"
+  ],
+  "year": 2007,
+  "subjects": [
+   "Software engineering",
+   "Computer programming"
+  ],
+  "query": "subject:software engineering",
+  "images": [
+   "/static/catalog/ol-8622062.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL5957689W",
+  "title": "Masters of Doom",
+  "authors": [
+   "David Kushner"
+  ],
+  "languages": [
+   "eng"
+  ],
+  "year": 2003,
+  "subjects": [
+   "Computer games",
+   "History",
+   "Computer programmers",
+   "Programming",
+   "Biography",
+   "Biography & Autobiography"
+  ],
+  "query": "subject:software engineering",
+  "images": [
+   "/static/catalog/ol-606299.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL493186W",
+  "title": "Introduction to software engineering",
+  "authors": [
+   "Ronald J. Leach"
+  ],
+  "languages": [
+   "eng"
+  ],
+  "year": 2000,
+  "subjects": [
+   "Software engineering",
+   "Génie logiciel",
+   "COMPUTERS",
+   "Software Development & Engineering",
+   "General"
+  ],
+  "query": "subject:software engineering",
+  "images": [
+   "/static/catalog/ol-1595411.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL7938163W",
+  "title": "Advances in Computers, Volume 49 (Advances in Computers)",
+  "authors": [
+   "Marvin V. Zelkowitz",
+   "Marshall C. Yovits"
+  ],
+  "languages": [
+   "eng"
+  ],
+  "year": 1995,
+  "subjects": [
+   "Computers, periodicals",
+   "Electronic data processing",
+   "Informatique",
+   "Computers",
+   "Ordinateurs",
+   "Reference"
+  ],
+  "query": "subject:software engineering",
+  "images": [
+   "/static/catalog/ol-1094406.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL16310859W",
+  "title": "Pro Git",
+  "authors": [
+   "Scott Chacon",
+   "Ben Straub"
+  ],
+  "languages": [
+   "spa",
+   "eng"
+  ],
+  "year": 2009,
+  "subjects": [
+   "Computer science",
+   "Software engineering",
+   "Electronic data processing",
+   "Distributed processing",
+   "Git (Computer file)",
+   "Software development"
+  ],
+  "query": "subject:software engineering",
+  "images": [
+   "/static/catalog/ol-7892827.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL1961692W",
+  "title": "Test-driven development",
+  "authors": [
+   "Kent Beck"
+  ],
+  "languages": [
+   "eng"
+  ],
+  "year": 2002,
+  "subjects": [
+   "Computer software",
+   "Development",
+   "Testing",
+   "Computer programming",
+   "Computer software, development",
+   "ENGENHARIA DE PROGRAMAÇÃO (TESTES)"
+  ],
+  "query": "subject:software engineering",
+  "images": [
+   "/static/catalog/ol-192577.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL17192141W",
+  "title": "Automate the Boring Stuff with Python",
+  "authors": [
+   "Al Sweigart"
+  ],
+  "languages": [
+   "chi",
+   "eng"
+  ],
+  "year": 2015,
+  "subjects": [
+   "Computer programming",
+   "Programming Languages",
+   "COMPUTERS",
+   "General",
+   "Python (computer program language)",
+   "Mathematics"
+  ],
+  "query": "subject:computer programming",
+  "images": [
+   "/static/catalog/ol-7363640.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL3267304W",
+  "title": "Structure and Interpretation of Computer Programs (SICP)",
+  "authors": [
+   "Harold Abelson",
+   "Gerald Jay Sussman",
+   "Julie Sussman"
+  ],
+  "languages": [
+   "ger",
+   "fre",
+   "eng",
+   "chi"
+  ],
+  "year": 1985,
+  "subjects": [
+   "Computer programming",
+   "LISP (Computer program language)",
+   "mirror",
+   "pdf.yt",
+   "Computer science",
+   "Electronic digital computers, programming"
+  ],
+  "query": "subject:computer programming",
+  "images": [
+   "/static/catalog/ol-149338.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL3510570W",
+  "title": "The Mythical Man-Month",
+  "authors": [
+   "Frederick P. Brooks"
+  ],
+  "languages": [
+   "chi",
+   "eng"
+  ],
+  "year": 1974,
+  "subjects": [
+   "Computer programming management",
+   "Addresses, essays, lectures",
+   "Software engineering",
+   "Electronic digital computers",
+   "Programming",
+   "Computer programming"
+  ],
+  "query": "subject:computer programming",
+  "images": [
+   "/static/catalog/ol-6915361.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL804638W",
+  "title": "Hackers",
+  "authors": [
+   "Steven Levy"
+  ],
+  "languages": [
+   "tur",
+   "eng"
+  ],
+  "year": 1984,
+  "subjects": [
+   "Computer programming",
+   "Electronic digital computers",
+   "Programming",
+   "Computer hackers",
+   "History",
+   "Internet"
+  ],
+  "query": "subject:computer programming",
+  "images": [
+   "/static/catalog/ol-106396.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL7943176W",
+  "title": "C++",
+  "authors": [
+   "Paul J. Deitel",
+   "Harvey M. Deitel"
+  ],
+  "languages": [
+   "eng"
+  ],
+  "year": 1996,
+  "subjects": [
+   "Java (Computer program language)",
+   "C++ (Computer program language)",
+   "C (Computer program language)",
+   "C++",
+   "Computer program language",
+   "C (Langage de programmation)"
+  ],
+  "query": "subject:computer programming",
+  "images": [
+   "/static/catalog/ol-15111450.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL1643770W",
+  "title": "JavaScript",
+  "authors": [
+   "David Flanagan"
+  ],
+  "languages": [
+   "rus",
+   "ger",
+   "por",
+   "spa",
+   "eng",
+   "fre"
+  ],
+  "year": 1996,
+  "subjects": [
+   "Web servers",
+   "Object-oriented programming (Computer science)",
+   "JavaScript (Computer language)",
+   "Mathematics",
+   "Programming Languages",
+   "COMPUTERS"
+  ],
+  "query": "subject:computer programming",
+  "images": [
+   "/static/catalog/ol-10737959.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL15444205W",
+  "title": "Eloquent Javascript",
+  "authors": [
+   "Marijn Haverbeke"
+  ],
+  "languages": [
+   "eng"
+  ],
+  "year": 2009,
+  "subjects": [
+   "Computer science",
+   "JavaScript",
+   "Programming Languages",
+   "Javascript (computer program language)"
+  ],
+  "query": "subject:computer programming",
+  "images": [
+   "/static/catalog/ol-7082166.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL53184W",
+  "title": "The C++ programming language",
+  "authors": [
+   "Bjarne Stroustrup"
+  ],
+  "languages": [
+   "pol",
+   "spa",
+   "eng",
+   "ger"
+  ],
+  "year": 1986,
+  "subjects": [
+   "C++ (Computer program language)",
+   "C++ (Computer programming language)",
+   "C (Programmiersprache)",
+   "C++ (Langage de programmation)",
+   "C++",
+   "Linguagens De Programacao (Geral)"
+  ],
+  "query": "subject:computer programming",
+  "images": [
+   "/static/catalog/ol-136583.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL4617640W",
+  "title": "The C Programming Language",
+  "authors": [
+   "Brian W. Kernighan",
+   "Dennis MacAlistair Ritchie"
+  ],
+  "languages": [
+   "pol",
+   "dan",
+   "swe",
+   "por",
+   "und",
+   "fre",
+   "nor",
+   "spa",
+   "rus",
+   "eng",
+   "ger",
+   "chi"
+  ],
+  "year": 1978,
+  "subjects": [
+   "C (Computer program language)",
+   "C (programmeertaal)",
+   "C (Langage de programmation)",
+   "Computers",
+   "Software",
+   "open_syllabus_project"
+  ],
+  "query": "subject:computer programming",
+  "images": [
+   "/static/catalog/ol-6684943.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL27275831W",
+  "title": "Programming in ANSI C",
+  "authors": [
+   "E. Balagurusamy"
+  ],
+  "languages": [
+   "eng"
+  ],
+  "year": 1994,
+  "subjects": [
+   "C (Computer program language)",
+   "Computer programming",
+   "Object-oriented programming (Computer science)"
+  ],
+  "query": "subject:computer programming",
+  "images": [
+   "/static/catalog/ol-12597885.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL13806374W",
+  "title": "Start with why",
+  "authors": [
+   "Simon Sinek"
+  ],
+  "languages": [
+   "heb",
+   "por",
+   "eng"
+  ],
+  "year": 2009,
+  "subjects": [
+   "Business",
+   "Nonfiction",
+   "Leadership",
+   "Management",
+   "Motivational",
+   "Entrepreneurship"
+  ],
+  "query": "subject:business",
+  "images": [
+   "/static/catalog/ol-6395237.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL17930368W",
+  "title": "Atomic Habits",
+  "authors": [
+   "James Clear"
+  ],
+  "languages": [
+   "ind",
+   "tur",
+   "ger",
+   "por",
+   "spa",
+   "eng",
+   "fre"
+  ],
+  "year": 2016,
+  "subjects": [
+   "Habit",
+   "Habit breaking",
+   "Behavior modification",
+   "Self-actualization (psychology)",
+   "Business",
+   "psychology"
+  ],
+  "query": "subject:business",
+  "images": [
+   "/static/catalog/ol-12539702.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL25037516W",
+  "title": "$100M Offers",
+  "authors": [
+   "Alex Hormozi"
+  ],
+  "languages": [
+   "ita",
+   "fre",
+   "spa",
+   "eng"
+  ],
+  "year": 2021,
+  "subjects": [
+   "Business",
+   "Education"
+  ],
+  "query": "subject:business",
+  "images": [
+   "/static/catalog/ol-11948182.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL17078706W",
+  "title": "Zero to One",
+  "authors": [
+   "Peter A. Thiel",
+   "Blake Masters"
+  ],
+  "languages": [
+   "chi",
+   "por",
+   "swa",
+   "jpn",
+   "eng"
+  ],
+  "year": 2001,
+  "subjects": [
+   "Diffusion of innovations",
+   "New business enterprises",
+   "New products",
+   "Entrepreneurship",
+   "BUSINESS & ECONOMICS / Entrepreneurship",
+   "BUSINESS & ECONOMICS / Small Business"
+  ],
+  "query": "subject:business",
+  "images": [
+   "/static/catalog/ol-9002334.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL16818208W",
+  "title": "The Hard Thing About Hard Things",
+  "authors": [
+   "Ben Horowitz"
+  ],
+  "languages": [
+   "eng"
+  ],
+  "year": 2014,
+  "subjects": [
+   "Entrepreneurship",
+   "Management",
+   "New business enterprises",
+   "Success in business",
+   "nyt:business-books=2014-04-13",
+   "New York Times bestseller"
+  ],
+  "query": "subject:business",
+  "images": [
+   "/static/catalog/ol-7279515.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL527464W",
+  "title": "Think and Grow Rich",
+  "authors": [
+   "Napoleon Hill"
+  ],
+  "languages": [
+   "tam",
+   "chi",
+   "arm",
+   "ben",
+   "ger",
+   "por",
+   "hin",
+   "kor",
+   "spa",
+   "eng",
+   "mar",
+   "fre"
+  ],
+  "year": 1937,
+  "subjects": [
+   "Wealth",
+   "Success",
+   "Filosofía",
+   "Success in business",
+   "Éxito",
+   "Spanish language materials"
+  ],
+  "query": "subject:business",
+  "images": [
+   "/static/catalog/ol-14542536.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL2392324W",
+  "title": "Eat That Frog! 21 Great Ways to Stop Procrastinating and Get More Done in Less Time",
+  "authors": [
+   "Brian Tracy"
+  ],
+  "languages": [
+   "spa",
+   "rus",
+   "tha",
+   "gem",
+   "eng",
+   "tel"
+  ],
+  "year": 2001,
+  "subjects": [
+   "Procrastination",
+   "Dilación",
+   "Time management",
+   "Berrett Koehler",
+   "Applied Psychology",
+   "Self-help techniques"
+  ],
+  "query": "subject:business",
+  "images": [
+   "/static/catalog/ol-847534.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL19977665W",
+  "title": "The Obstacle is the Way",
+  "authors": [
+   "Ryan Holiday"
+  ],
+  "languages": [
+   "spa",
+   "dut",
+   "ger",
+   "eng"
+  ],
+  "year": 2013,
+  "subjects": [
+   "Self-realization",
+   "Motivation (Psychology)",
+   "SELF-HELP / Personal Growth / Success",
+   "BUSINESS & ECONOMICS / Motivational",
+   "PHILOSOPHY / General",
+   "Success in business"
+  ],
+  "query": "subject:business",
+  "images": [
+   "/static/catalog/ol-14428233.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL18819818W",
+  "title": "Never Split the Difference",
+  "authors": [
+   "Chris Voss",
+   "Tahl Raz"
+  ],
+  "languages": [
+   "spa",
+   "chi",
+   "eng"
+  ],
+  "year": 2016,
+  "subjects": [
+   "Negotiation",
+   "Negotiation in business",
+   "Business communication",
+   "Business",
+   "Communication",
+   "Psychology"
+  ],
+  "query": "subject:business",
+  "images": [
+   "/static/catalog/ol-8365942.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL19337438W",
+  "title": "Everybody Writes",
+  "authors": [
+   "Ann Handley"
+  ],
+  "languages": [
+   "eng"
+  ],
+  "year": 2014,
+  "subjects": [
+   "Marketing",
+   "Business communication",
+   "Internet marketing",
+   "Marketing, management",
+   "Business writing",
+   "BUSINESS & ECONOMICS / General"
+  ],
+  "query": "subject:business",
+  "images": [
+   "/static/catalog/ol-8449611.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL55806W",
+  "title": "The Power of Your Subconscious Mind",
+  "authors": [
+   "Joseph Murphy"
+  ],
+  "languages": [
+   "ben",
+   "spa",
+   "eng",
+   "mar",
+   "mal"
+  ],
+  "year": 1963,
+  "subjects": [
+   "Self-Help",
+   "Psychology",
+   "Nonfiction",
+   "Personal Development"
+  ],
+  "query": "subject:self-help",
+  "images": [
+   "/static/catalog/ol-6553019.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL28098879W",
+  "title": "Don't Believe Everything You Think",
+  "authors": [
+   "Joseph Nguyen"
+  ],
+  "languages": [
+   "eng"
+  ],
+  "year": 2022,
+  "subjects": [
+   "Self-help techniques",
+   "Spirituality"
+  ],
+  "query": "subject:self-help",
+  "images": [
+   "/static/catalog/ol-15260462.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL17837119W",
+  "title": "12 Rules for Life",
+  "authors": [
+   "Jordan B. Peterson"
+  ],
+  "languages": [
+   "eng",
+   "por"
+  ],
+  "year": 2015,
+  "subjects": [
+   "Conduct of life",
+   "Philosophy",
+   "PHILOSOPHY / Social",
+   "PSYCHOLOGY / Applied Psychology",
+   "SELF-HELP / Personal Growth",
+   "psychology"
+  ],
+  "query": "subject:self-help",
+  "images": [
+   "/static/catalog/ol-8131760.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL25436364W",
+  "title": "The Mountain Is You",
+  "authors": [
+   "Brianna Wiest"
+  ],
+  "languages": [
+   "eng",
+   "spa"
+  ],
+  "year": 2020,
+  "subjects": [
+   "Self-help techniques",
+   "Mind and body",
+   "Self-defeating behavior",
+   "Self-actualization (Psychology)",
+   "Self-realization",
+   "Self-esteem"
+  ],
+  "query": "subject:self-help",
+  "images": [
+   "/static/catalog/ol-13838236.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL25296570W",
+  "title": "A Gentle Reminder",
+  "authors": [
+   "Bianca Sparacino"
+  ],
+  "languages": [
+   "eng"
+  ],
+  "year": 2020,
+  "subjects": [
+   "Self-help",
+   "personal development",
+   "self-love",
+   "self-care",
+   "motivation",
+   "mental health"
+  ],
+  "query": "subject:self-help",
+  "images": [
+   "/static/catalog/ol-14424196.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL26085514W",
+  "title": "When You're Ready, This Is How You Heal",
+  "authors": [
+   "Brianna Wiest"
+  ],
+  "languages": [
+   "eng"
+  ],
+  "year": 2022,
+  "subjects": [
+   "Self-help techniques"
+  ],
+  "query": "subject:self-help",
+  "images": [
+   "/static/catalog/ol-15000579.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL99079W",
+  "title": "Psycho-cybernetics",
+  "authors": [
+   "Maxwell Maltz"
+  ],
+  "languages": [
+   "eng",
+   "spa",
+   "fre"
+  ],
+  "year": 1960,
+  "subjects": [
+   "Success",
+   "Psychological aspects of Success",
+   "Psychological aspects",
+   "Self-perception",
+   "Applied Psychology",
+   "Achievement"
+  ],
+  "query": "subject:self-help",
+  "images": [
+   "/static/catalog/ol-14428293.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL23746568W",
+  "title": "101 Essays That Will Change The Way You Think",
+  "authors": [
+   "Brianna Wiest",
+   "Andrea Hernández González"
+  ],
+  "languages": [
+   "ger",
+   "eng"
+  ],
+  "year": 2018,
+  "subjects": [
+   "Self-Help",
+   "Self-improvement",
+   "BODY, MIND & SPIRIT / Meditation",
+   "Essays",
+   "Literary collections",
+   "Emotions and cognition"
+  ],
+  "query": "subject:self-help",
+  "images": [
+   "/static/catalog/ol-10524689.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL1317211W",
+  "title": "Meditations",
+  "authors": [
+   "Marcus Aurelius"
+  ],
+  "languages": [
+   "fre",
+   "gre",
+   "spa",
+   "ita",
+   "und",
+   "lat",
+   "jpn",
+   "ukr",
+   "cze",
+   "arm",
+   "grc",
+   "eng",
+   "ger",
+   "dut",
+   "tur",
+   "slo",
+   "mul"
+  ],
+  "year": 1626,
+  "subjects": [
+   "Philosophy",
+   "Nonfiction",
+   "Classics",
+   "Self-Help",
+   "Ethics",
+   "Early works to 1800"
+  ],
+  "query": "subject:self-help",
+  "images": [
+   "/static/catalog/ol-211529.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL19744000W",
+  "title": "嫌われる勇気",
+  "authors": [
+   "Ichirō Kishimi",
+   "Fumitake Koga"
+  ],
+  "languages": [
+   "eng",
+   "spa",
+   "chi",
+   "gre"
+  ],
+  "year": 2013,
+  "subjects": [
+   "Adlerian psychology",
+   "Self-actualization (Psychology)",
+   "Conduct of life",
+   "Thought and thinking",
+   "free will and determinism",
+   "Self-acceptance"
+  ],
+  "query": "subject:self-help",
+  "images": [
+   "/static/catalog/ol-10873626.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL45804W",
+  "title": "Fantastic Mr Fox",
+  "authors": [
+   "Roald Dahl"
+  ],
+  "languages": [
+   "pol",
+   "dan",
+   "heb",
+   "ast",
+   "sco",
+   "fre",
+   "spa",
+   "rus",
+   "wel",
+   "eng",
+   "jpn",
+   "ger",
+   "chi",
+   "baq",
+   "ita"
+  ],
+  "year": 1970,
+  "subjects": [
+   "Animals",
+   "Hunger",
+   "Open Library Staff Picks",
+   "Juvenile fiction",
+   "Children's stories, English",
+   "Foxes"
+  ],
+  "query": "subject:children's literature",
+  "images": [
+   "/static/catalog/ol-6498519.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL508806W",
+  "title": "Ready, Alice?",
+  "authors": [
+   "Amanda Haley"
+  ],
+  "languages": [
+   "eng"
+  ],
+  "year": 2005,
+  "subjects": [
+   "Children: Kindergarten",
+   "Children: Grades 1-2",
+   "Readers",
+   "English language, juvenile literature"
+  ],
+  "query": "subject:children's literature",
+  "images": [
+   "/static/catalog/ol-10507160.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL742483W",
+  "title": "Shapes in the Sky",
+  "authors": [
+   "Josepha Sherman",
+   "Omarr Wesley"
+  ],
+  "languages": [
+   "eng"
+  ],
+  "year": 2003,
+  "subjects": [
+   "Juvenile literature",
+   "Children: Kindergarten",
+   "Children: Grades 1-2",
+   "Clouds",
+   "Nature, juvenile literature",
+   "Juvenile Nonfiction"
+  ],
+  "query": "subject:children's literature",
+  "images": [
+   "/static/catalog/ol-4805364.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL45809W",
+  "title": "James and the Giant Peach",
+  "authors": [
+   "Roald Dahl"
+  ],
+  "languages": [
+   "chi",
+   "dut",
+   "tur",
+   "wel",
+   "heb",
+   "ger",
+   "spa",
+   "eng",
+   "fre"
+  ],
+  "year": 1961,
+  "subjects": [
+   "Christian Books",
+   "Roald Dahl",
+   "Children's",
+   "Kid's",
+   "Tweens",
+   "Adolescent"
+  ],
+  "query": "subject:children's literature",
+  "images": [
+   "/static/catalog/ol-8252454.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL1846076W",
+  "title": "The Giver",
+  "authors": [
+   "Lois Lowry"
+  ],
+  "languages": [
+   "chi",
+   "tha",
+   "nor",
+   "hun",
+   "ita",
+   "cat",
+   "heb",
+   "ger",
+   "hrv",
+   "spa",
+   "jpn",
+   "pol",
+   "eng",
+   "glg",
+   "fre"
+  ],
+  "year": 1993,
+  "subjects": [
+   "Social control",
+   "Control (Psychology)",
+   "Juvenile fiction",
+   "Fiction",
+   "Science fiction",
+   "Memory"
+  ],
+  "query": "subject:children's literature",
+  "images": [
+   "/static/catalog/ol-8352502.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL15155002W",
+  "title": "The Ugly Duckling",
+  "authors": [
+   "Hans Christian Andersen"
+  ],
+  "languages": [
+   "jpn",
+   "dan",
+   "fre",
+   "pol",
+   "spa",
+   "eng"
+  ],
+  "year": 1851,
+  "subjects": [
+   "Ducklings",
+   "Swans",
+   "Juvenile literature",
+   "Fairy tales",
+   "Translations into English",
+   "Children's stories, Danish"
+  ],
+  "query": "subject:children's literature",
+  "images": [
+   "/static/catalog/ol-446546.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL465360W",
+  "title": "Where the Red Fern Grows",
+  "authors": [
+   "Wilson Rawls"
+  ],
+  "languages": [
+   "chi",
+   "eng",
+   "fre"
+  ],
+  "year": 1961,
+  "subjects": [
+   "Social Issues - Friendship",
+   "Juvenile Fiction",
+   "Children's Books/Ages 9-12 Fiction",
+   "Children: Grades 4-6",
+   "Social Situations - Adolescence",
+   "Social Issues - Adolescence"
+  ],
+  "query": "subject:children's literature",
+  "images": [
+   "/static/catalog/ol-7996608.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL679358W",
+  "title": "Coraline",
+  "authors": [
+   "Neil Gaiman"
+  ],
+  "languages": [
+   "fre",
+   "baq",
+   "pol",
+   "ger",
+   "por",
+   "spa",
+   "eng",
+   "ita"
+  ],
+  "year": 2001,
+  "subjects": [
+   "Fantasy",
+   "Paranormal fiction",
+   "Juvenile fiction",
+   "Graphic novels",
+   "Children's literature",
+   "Fiction"
+  ],
+  "query": "subject:children's literature",
+  "images": [
+   "/static/catalog/ol-14171421.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL59121W",
+  "title": "Chicka chicka boom boom",
+  "authors": [
+   "Bill Martin Jr.",
+   "John Archambault"
+  ],
+  "languages": [
+   "spa",
+   "eng",
+   "fre",
+   "chi"
+  ],
+  "year": 1989,
+  "subjects": [
+   "Stories in rhyme",
+   "Alphabet",
+   "Fiction",
+   "Alphabet rhymes",
+   "Alphabet books",
+   "Juvenile literature"
+  ],
+  "query": "subject:children's literature",
+  "images": [
+   "/static/catalog/ol-1320266.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL12129731W",
+  "title": "Aesop's Fables",
+  "authors": [
+   "Aesop"
+  ],
+  "languages": [
+   "eng",
+   "grc",
+   "mul"
+  ],
+  "year": 1848,
+  "subjects": [
+   "Fables",
+   "Animals",
+   "great_books_of_the_western_world",
+   "open_syllabus_project",
+   "Children's stories",
+   "Juvenile literature"
+  ],
+  "query": "subject:children's literature",
+  "images": [
+   "/static/catalog/ol-3043711.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL8400950W",
+  "title": "The Blade Itself",
+  "authors": [
+   "Joe Abercrombie"
+  ],
+  "languages": [
+   "eng"
+  ],
+  "year": 2001,
+  "subjects": [
+   "Fiction, fantasy, general",
+   "Fantasy fiction",
+   "Fantasy",
+   "Fiction"
+  ],
+  "query": "subject:fantasy",
+  "images": [
+   "/static/catalog/ol-14543422.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL5738154W",
+  "title": "The Hero of Ages",
+  "authors": [
+   "Brandon Sanderson"
+  ],
+  "languages": [
+   "pol",
+   "spa",
+   "eng"
+  ],
+  "year": 2008,
+  "subjects": [
+   "Fiction",
+   "Fantasy",
+   "Epic Fantasy",
+   "Fantasy fiction",
+   "Fiction, fantasy, general",
+   "Children's fiction"
+  ],
+  "query": "subject:fantasy",
+  "images": [
+   "/static/catalog/ol-14658094.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL8369445W",
+  "title": "The Lies of Locke Lamora",
+  "authors": [
+   "Scott Lynch"
+  ],
+  "languages": [
+   "rus",
+   "spa",
+   "eng"
+  ],
+  "year": 2001,
+  "subjects": [
+   "Fiction, fantasy, general",
+   "Fantasy",
+   "Fiction",
+   "American Science Fiction And Fantasy",
+   "Fiction - Fantasy",
+   "Fantasy - Epic"
+  ],
+  "query": "subject:fantasy",
+  "images": [
+   "/static/catalog/ol-6307636.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL17546674W",
+  "title": "The Assassin’s Blade",
+  "authors": [
+   "Sarah J. Maas"
+  ],
+  "languages": [
+   "dut",
+   "ita",
+   "ger",
+   "spa",
+   "pol",
+   "eng"
+  ],
+  "year": 2014,
+  "subjects": [
+   "Fiction, fantasy, collections & anthologies",
+   "Female assassins in fiction",
+   "Young adult fiction, fantasy, dark fantasy",
+   "[series:Throne_of_Glass]",
+   "Fantasy",
+   "Assassins"
+  ],
+  "query": "subject:fantasy",
+  "images": [
+   "/static/catalog/ol-7794980.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL2010436W",
+  "title": "Wizard's First Rule",
+  "authors": [
+   "Terry Goodkind"
+  ],
+  "languages": [
+   "gre",
+   "ger",
+   "eng",
+   "fre"
+  ],
+  "year": 1994,
+  "subjects": [
+   "Fiction",
+   "Wizards",
+   "Wizards in fiction",
+   "Fiction, fantasy, general",
+   "Fiction, fantasy, epic",
+   "Amnell, kahlan (fictitious character), fiction"
+  ],
+  "query": "subject:fantasy",
+  "images": [
+   "/static/catalog/ol-1005963.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL2577486W",
+  "title": "Krew elfów",
+  "authors": [
+   "Andrzej Sapkowski"
+  ],
+  "languages": [
+   "ger",
+   "cze",
+   "pol",
+   "spa",
+   "eng"
+  ],
+  "year": 1994,
+  "subjects": [
+   "Fantasy",
+   "Fiction",
+   "Fiction, fantasy, general",
+   "Science fiction, fantasy, horror",
+   "Assassins",
+   "Polish Fantasy fiction"
+  ],
+  "query": "subject:fantasy",
+  "images": [
+   "/static/catalog/ol-8457619.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL7924103W",
+  "title": "The Eye of the World",
+  "authors": [
+   "Robert Jordan"
+  ],
+  "languages": [
+   "fre",
+   "chi",
+   "por",
+   "ger",
+   "spa",
+   "eng",
+   "tur"
+  ],
+  "year": 1990,
+  "subjects": [
+   "series:The Wheel of Time",
+   "Fantasy fiction",
+   "Rand al'Thor (Fictitious character)",
+   "Fiction",
+   "Reader recommended, 2001-02",
+   "Fantasy ."
+  ],
+  "query": "subject:fantasy",
+  "images": [
+   "/static/catalog/ol-980232.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL486967W",
+  "title": "The Princess Bride",
+  "authors": [
+   "William Goldman"
+  ],
+  "languages": [
+   "eng"
+  ],
+  "year": 1973,
+  "subjects": [
+   "Castles",
+   "Fiction",
+   "Princesses",
+   "Good and evil",
+   "Princes",
+   "Fiction, action & adventure"
+  ],
+  "query": "subject:fantasy",
+  "images": [
+   "/static/catalog/ol-9284881.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL14909099W",
+  "title": "Debt",
+  "authors": [
+   "David Graeber"
+  ],
+  "languages": [
+   "fre",
+   "tur",
+   "spa",
+   "rum",
+   "ita",
+   "ger",
+   "eng"
+  ],
+  "year": 2011,
+  "subjects": [
+   "Money",
+   "Debt",
+   "Financial crises",
+   "History",
+   "Financial crisis",
+   "Money, history"
+  ],
+  "query": "subject:history",
+  "images": [
+   "/static/catalog/ol-6299464.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL1073898W",
+  "title": "The Story of Philosophy",
+  "authors": [
+   "Will Durant",
+   "讀書新聞社"
+  ],
+  "languages": [
+   "hun",
+   "chi",
+   "kor",
+   "ger",
+   "dan",
+   "heb",
+   "spa",
+   "fin",
+   "eng",
+   "urd"
+  ],
+  "year": 1926,
+  "subjects": [
+   "Philosophers",
+   "Philosophy",
+   "History",
+   "Biography",
+   "Philosophie",
+   "Philosophes"
+  ],
+  "query": "subject:history",
+  "images": [
+   "/static/catalog/ol-405360.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL50283W",
+  "title": "A People's History of the United States",
+  "authors": [
+   "Howard Zinn",
+   "Kathy Emery",
+   "Ellen Reeves"
+  ],
+  "languages": [
+   "spa",
+   "eng",
+   "chi",
+   "jpn",
+   "heb"
+  ],
+  "year": 1980,
+  "subjects": [
+   "nyt:paperback_nonfiction=2010-05-16",
+   "New York Times bestseller",
+   "History",
+   "Historia",
+   "Civilización",
+   "História dos estados unidos"
+  ],
+  "query": "subject:history",
+  "images": [
+   "/static/catalog/ol-10592817.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL18170596W",
+  "title": "Ringkasan sejarat filsafat",
+  "authors": [
+   "K. Bertens"
+  ],
+  "languages": [
+   "eng"
+  ],
+  "year": 1975,
+  "subjects": [
+   "Philosophy",
+   "History"
+  ],
+  "query": "subject:history",
+  "images": [
+   "/static/catalog/ol-8333070.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL47181W",
+  "title": "The Rise and Fall of the Third Reich",
+  "authors": [
+   "William L. Shirer"
+  ],
+  "languages": [
+   "rus",
+   "chi",
+   "ara",
+   "heb",
+   "ger",
+   "jpn",
+   "eng",
+   "fre"
+  ],
+  "year": 1734,
+  "subjects": [
+   "National Book Award Winner",
+   "Third Reich",
+   "National socialism",
+   "History",
+   "World War, 1939-1945",
+   "Germany, history, 1933-1945"
+  ],
+  "query": "subject:history",
+  "images": [
+   "/static/catalog/ol-6558536.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL15683250W",
+  "title": "Capitalist Realism",
+  "authors": [
+   "Mark Fisher",
+   "MARK FISHER"
+  ],
+  "languages": [
+   "por",
+   "rum",
+   "ita",
+   "eng"
+  ],
+  "year": 2009,
+  "subjects": [
+   "Accelerationism",
+   "Capitalism / History / 21st century",
+   "Postmoderne",
+   "Capitalism",
+   "Capitalism / History / 20th century",
+   "Politics"
+  ],
+  "query": "subject:history",
+  "images": [
+   "/static/catalog/ol-6707037.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL1810842W",
+  "title": "The great conversation",
+  "authors": [
+   "Norman Melchert"
+  ],
+  "languages": [
+   "eng"
+  ],
+  "year": 1991,
+  "subjects": [
+   "Textbooks",
+   "Philosophy",
+   "Introductions",
+   "History",
+   "Filosofie",
+   "Philosophy, history"
+  ],
+  "query": "subject:history",
+  "images": [
+   "/static/catalog/ol-1454089.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL17075811W",
+  "title": "Sapiens",
+  "authors": [
+   "Yuval Noah Harari"
+  ],
+  "languages": [
+   "tur",
+   "rum",
+   "ita",
+   "urd",
+   "ger",
+   "hrv",
+   "por",
+   "kor",
+   "spa",
+   "jpn",
+   "pol",
+   "eng",
+   "fre"
+  ],
+  "year": 2011,
+  "subjects": [
+   "Technology and civilization",
+   "Human beings",
+   "Historical Chronology",
+   "Historia universal",
+   "Historia",
+   "Civilization"
+  ],
+  "query": "subject:history",
+  "images": [
+   "/static/catalog/ol-8634250.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL1874827W",
+  "title": "On Cooking",
+  "authors": [
+   "Sarah R. Labensky",
+   "Alan M. Hause",
+   "Priscilla A. Martel"
+  ],
+  "languages": [
+   "eng"
+  ],
+  "year": 1994,
+  "subjects": [
+   "Recipes",
+   "Culinary",
+   "Cooking Techniques",
+   "Education",
+   "Cookery",
+   "Cooking"
+  ],
+  "query": "subject:cooking",
+  "images": [
+   "/static/catalog/ol-92630.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL1897582W",
+  "title": "How to Cook Everything",
+  "authors": [
+   "Mark Bittman"
+  ],
+  "languages": [
+   "eng"
+  ],
+  "year": 1998,
+  "subjects": [
+   "Cookery",
+   "Cooking & Food",
+   "Nonfiction",
+   "Cooking",
+   "Cookbooks",
+   "Quick and easy cooking"
+  ],
+  "query": "subject:cooking",
+  "images": [
+   "/static/catalog/ol-307073.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL1798750W",
+  "title": "Boston Cooking-School cook book",
+  "authors": [
+   "Fannie Merritt Farmer",
+   "Lincoln, Mary Johnson Bailey \"Mrs. D. A. Lincoln,\"",
+   "James B. Herndon "
+  ],
+  "languages": [
+   "eng",
+   "fre"
+  ],
+  "year": 1896,
+  "subjects": [
+   "American Cookery",
+   "American Cooking",
+   "Cookery",
+   "Cooking",
+   "Cooking, american, massachusetts",
+   "Cooking, american"
+  ],
+  "query": "subject:cooking",
+  "images": [
+   "/static/catalog/ol-8246263.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL20768475W",
+  "title": "Self Heal by Design",
+  "authors": [
+   "Barbara O'Neill",
+   "Shane Winfield",
+   "Andrew Genn"
+  ],
+  "languages": [
+   "eng"
+  ],
+  "year": 2014,
+  "subjects": [
+   "Health",
+   "Cooking"
+  ],
+  "query": "subject:cooking",
+  "images": [
+   "/static/catalog/ol-13271436.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL267968W",
+  "title": "Joy of Cooking",
+  "authors": [
+   "Irma S. Rombauer",
+   "Marion Rombauer Becker",
+   "Ethan Becker"
+  ],
+  "languages": [
+   "swe",
+   "eng",
+   "yid"
+  ],
+  "year": 1931,
+  "subjects": [
+   "Cookbook",
+   "American Cookery",
+   "Appetizers",
+   "Barbecue cookery",
+   "Breakfasts",
+   "Brunches"
+  ],
+  "query": "subject:cooking",
+  "images": [
+   "/static/catalog/ol-475157.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL18147901W",
+  "title": "Salt, Fat, Acid, Heat",
+  "authors": [
+   "Samin Nosrat"
+  ],
+  "languages": [
+   "eng",
+   "spa"
+  ],
+  "year": 2017,
+  "subjects": [
+   "Cooking",
+   "regional & ethnic cooking",
+   "cooking methods",
+   "reference",
+   "nyt:advice-how-to-and-miscellaneous=2017-05-14",
+   "New York Times bestseller"
+  ],
+  "query": "subject:cooking",
+  "images": [
+   "/static/catalog/ol-8315567.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL16568759W",
+  "title": "Why Nations Fail",
+  "authors": [
+   "Daron Acemoglu",
+   "James A. Robinson"
+  ],
+  "languages": [
+   "ukr",
+   "ger",
+   "spa",
+   "eng"
+  ],
+  "year": 2012,
+  "subjects": [
+   "Revolutions",
+   "Economic development",
+   "Economics",
+   "Social policy",
+   "Poverty",
+   "Economic policy"
+  ],
+  "query": "subject:economics",
+  "images": [
+   "/static/catalog/ol-7253519.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL1935800W",
+  "title": "Basic economics",
+  "authors": [
+   "Thomas Sowell"
+  ],
+  "languages": [
+   "chi",
+   "eng"
+  ],
+  "year": 2000,
+  "subjects": [
+   "Economics",
+   "Economic conditions",
+   "Economics, study and teaching",
+   "Economic history"
+  ],
+  "query": "subject:economics",
+  "images": [
+   "/static/catalog/ol-1468594.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL1622912W",
+  "title": "Small Is Beautiful",
+  "authors": [
+   "E. F. Schumacher"
+  ],
+  "languages": [
+   "ger",
+   "fre",
+   "chi",
+   "eng",
+   "cze",
+   "spa"
+  ],
+  "year": 1905,
+  "subjects": [
+   "Economics",
+   "Economic policy",
+   "Economic development",
+   "Microeconomics",
+   "Aesthetics",
+   "Appropriate technology"
+  ],
+  "query": "subject:economics",
+  "images": [
+   "/static/catalog/ol-6738557.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL14909866W",
+  "title": "Superfreakonomics",
+  "authors": [
+   "Steven D. Levitt",
+   "Stephen J. Dubner"
+  ],
+  "languages": [
+   "chi",
+   "spa",
+   "eng",
+   "jpn"
+  ],
+  "year": 2009,
+  "subjects": [
+   "Economics",
+   "Sociological aspects",
+   "Sociological aspects of Economics",
+   "Psychological aspects",
+   "Psychological aspects of Economics",
+   "Business"
+  ],
+  "query": "subject:economics",
+  "images": [
+   "/static/catalog/ol-6304875.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL21679891W",
+  "title": "Your Next Five Moves",
+  "authors": [
+   "Patrick Bet-David",
+   "Greg Dinkin"
+  ],
+  "languages": [
+   "eng"
+  ],
+  "year": 2020,
+  "subjects": [
+   "Economics"
+  ],
+  "query": "subject:economics",
+  "images": [
+   "/static/catalog/ol-10961423.jpg"
+  ]
+ },
+ {
+  "source": "openlibrary",
+  "source_url": "https://openlibrary.org/works/OL278022W",
+  "title": "Freakonomics",
+  "authors": [
+   "Steven D. Levitt",
+   "Stephen J. Dubner"
+  ],
+  "languages": [
+   "por",
+   "kor",
+   "spa",
+   "eng",
+   "chi"
+  ],
+  "year": 2005,
+  "subjects": [
+   "Economics",
+   "Economics -- Psychological aspects",
+   "Economics -- Sociological aspects",
+   "Finance",
+   "Nonfiction",
+   "Sociology"
+  ],
+  "query": "subject:economics",
+  "images": [
+   "/static/catalog/ol-11172914.jpg"
+  ]
+ }
+]

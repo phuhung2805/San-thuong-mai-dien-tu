@@ -51,19 +51,24 @@ def process_checkout(db: Session, buyer: User, req: CheckoutRequest):
     if not req.items:
         raise HTTPException(status_code=400, detail="Cart is empty")
 
+    # The same product on several cart lines is one purchase: check stock against the total.
+    quantities = defaultdict(int)
+    for item in req.items:
+        quantities[item.product_id] += item.quantity
+
     # 1. Group items by shop_id to support multi-vendor order split
     items_by_shop = defaultdict(list)
 
-    for item in req.items:
-        product = db.query(Product).filter(Product.id == item.product_id).first()
+    for product_id, quantity in quantities.items():
+        product = db.query(Product).filter(Product.id == product_id).first()
         if not product:
-            raise HTTPException(status_code=404, detail=f"Product #{item.product_id} not found")
-        if product.stock_quantity < item.quantity:
+            raise HTTPException(status_code=404, detail=f"Product #{product_id} not found")
+        if product.stock_quantity < quantity:
             raise HTTPException(status_code=400, detail=f"Sản phẩm '{product.name}' chỉ còn {product.stock_quantity} trong kho")
-        
+
         items_by_shop[product.shop_id].append({
             "product": product,
-            "quantity": item.quantity,
+            "quantity": quantity,
             "unit_price": product.price
         })
 
@@ -85,7 +90,9 @@ def process_checkout(db: Session, buyer: User, req: CheckoutRequest):
         final_amount = subtotal + shipping_fee
 
         # Initial status based on payment method
-        initial_status = OrderStatus.PAID_ESCROW if req.payment_method != PaymentMethod.COD else OrderStatus.PENDING
+        # Online payment is simulated: the gateway QR shown before checkout stands in for a real confirmation.
+        is_cod = req.payment_method == PaymentMethod.COD
+        initial_status = OrderStatus.PENDING if is_cod else OrderStatus.PAID_ESCROW
 
         new_order = Order(
             buyer_id=buyer.id,
@@ -106,7 +113,13 @@ def process_checkout(db: Session, buyer: User, req: CheckoutRequest):
         # Add Order Items & decrement stock
         for it in shop_items:
             prod = it["product"]
-            prod.stock_quantity -= it["quantity"]
+            # Conditional update: two buyers racing for the last unit cannot both get it.
+            taken = db.query(Product).filter(
+                Product.id == prod.id, Product.stock_quantity >= it["quantity"]
+            ).update({Product.stock_quantity: Product.stock_quantity - it["quantity"]}, synchronize_session=False)
+            if not taken:
+                db.rollback()
+                raise HTTPException(status_code=409, detail=f"Sản phẩm '{prod.name}' vừa hết hàng, vui lòng thử lại")
             order_item = OrderItem(
                 order_id=new_order.id,
                 product_id=prod.id,
@@ -124,7 +137,8 @@ def process_checkout(db: Session, buyer: User, req: CheckoutRequest):
             amount=final_amount,
             commission_fee=round(final_amount * (shop.commission_rate or 0.05), 2),
             net_payout=round(final_amount * (1 - (shop.commission_rate or 0.05)), 2),
-            status=EscrowStatus.HELD
+            # A COD order has no money yet: the shipper collects it on delivery.
+            status=EscrowStatus.AWAITING_COD if is_cod else EscrowStatus.HELD
         )
         db.add(escrow)
 
@@ -134,7 +148,9 @@ def process_checkout(db: Session, buyer: User, req: CheckoutRequest):
             old_status=None,
             new_status=new_order.status,
             changed_by_user_id=buyer.id,
-            notes=f"Đơn hàng được khởi tạo thành công với hình thức {req.payment_method}. Tiền ký quỹ đã được khóa tạm giữ trên sàn."
+            notes=(f"Đơn hàng được khởi tạo với hình thức {req.payment_method}. "
+                   + ("Tài xế sẽ thu tiền mặt khi giao; sàn giữ khoản này đến khi người mua kiểm tra xong hàng."
+                      if is_cod else "Tiền ký quỹ đang được sàn tạm giữ."))
         )
         db.add(history)
 
@@ -167,6 +183,22 @@ def process_checkout(db: Session, buyer: User, req: CheckoutRequest):
 
     db.commit()
     return created_orders
+
+def restore_stock_if_unshipped(db: Session, order: Order) -> bool:
+    """
+    On a refund, puts the goods back on sale if they never left the shop. Does not commit.
+    Returns True if stock was restored.
+    """
+    package = db.query(Package).filter(Package.order_id == order.id).first()
+    if package and package.status != PackageStatus.CREATED:
+        return False  # Already with a shipper or the buyer: the shop does not have the goods.
+    for item in order.items:
+        db.query(Product).filter(Product.id == item.product_id).update(
+            {Product.stock_quantity: Product.stock_quantity + item.quantity}, synchronize_session=False
+        )
+    if package:
+        package.status = PackageStatus.CANCELLED
+    return True
 
 def cancel_order_and_refund(db: Session, order_id: int, user: User, reason: str = "Khách hàng hủy đơn"):
     order = db.query(Order).filter(Order.id == order_id).first()
@@ -210,6 +242,8 @@ def cancel_order_and_refund(db: Session, order_id: int, user: User, reason: str 
     if escrow and escrow.status == EscrowStatus.HELD:
         escrow.status = EscrowStatus.REFUNDED
         refund_amount = escrow.amount
+    elif escrow and escrow.status == EscrowStatus.AWAITING_COD:
+        escrow.status = EscrowStatus.REFUNDED  # COD: nothing was collected, so nothing to give back.
 
     # Record status history
     history = OrderStatusHistory(

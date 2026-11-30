@@ -1,15 +1,78 @@
+import asyncio
+import contextlib
+import logging
 import os
+import secrets
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import HTMLResponse, FileResponse
 from app.config import settings
-from app.database import engine, Base, ensure_product_columns
+from app.database import engine, Base, SessionLocal, ensure_columns
 import app.models  # Ensure all models are registered
+from app.models import User
+from app.uploads import UPLOAD_DIR
 
-# Create database tables
-Base.metadata.create_all(bind=engine)
-ensure_product_columns(engine)
+# Preserve local setup for scripts and tests that import the app without a lifespan.
+if not settings.IS_PRODUCTION:
+    Base.metadata.create_all(bind=engine)
+    ensure_columns(engine)
+
+AUTO_RELEASE_INTERVAL_SECONDS = 600
+logger = logging.getLogger("uvicorn.error")
+
+
+def initialize_production_database():
+    from seed_data import seed
+    from seed_extra import seed_extra
+    from set_admin_password import apply_admin_password
+
+    with engine.begin() as connection:
+        if connection.dialect.name == "sqlite":
+            # Serialize the empty-database check with seeding, including across processes.
+            connection.exec_driver_sql("BEGIN IMMEDIATE")
+        Base.metadata.create_all(bind=connection)
+        ensure_columns(connection)
+        with SessionLocal(bind=connection) as db:
+            if db.query(User.id).first() is not None:
+                logger.info("Skipping demo seed because the database already has users.")
+                return
+            logger.info("Empty database detected. Loading demo data.")
+            seed(db)
+        summary = seed_extra(lambda: SessionLocal(bind=connection))
+        apply_admin_password(connection, settings.ADMIN_DEMO_PASSWORD or secrets.token_urlsafe(32))
+    logger.info("Demo seed completed. Extra demo data: %s", summary)
+    if settings.ADMIN_DEMO_PASSWORD is None:
+        logger.info("Demo admin password was randomized. Use set_admin_password.py --prompt to set it.")
+
+
+async def auto_release_loop():
+    """Pays shops for orders whose inspection window ended, even if nobody opens a page."""
+    from app.modules.escrow.service import release_due_escrows
+
+    def release_once():
+        with SessionLocal() as db:
+            release_due_escrows(db)
+
+    while True:
+        try:
+            await asyncio.to_thread(release_once)  # Database work must not block the event loop.
+        except Exception:
+            logging.getLogger(__name__).exception("Automatic escrow release failed")
+        await asyncio.sleep(AUTO_RELEASE_INTERVAL_SECONDS)
+
+
+@contextlib.asynccontextmanager
+async def lifespan(_app):
+    if settings.IS_PRODUCTION:
+        await asyncio.to_thread(initialize_production_database)
+    task = asyncio.create_task(auto_release_loop())
+    try:
+        yield
+    finally:
+        task.cancel()
+        with contextlib.suppress(asyncio.CancelledError):
+            await task
 
 # Import module routers
 from app.modules.auth.router import router as auth_router
@@ -32,9 +95,10 @@ app = FastAPI(
     ### Key Security Innovations:
     1. **Dynamic Anti-Tamper QR Tokenization**: Cryptographically sealed using HMAC-SHA256 (order_id + shop_secret + timestamp + salt).
     2. **4-Party RBAC Handshake**: Admin, Shop, Shipper, Buyer validation.
-    3. **Automated Escrow Fund Release**: Money is held in EscrowWallets and released ONLY upon valid buyer camera QR verification.
+    3. **Escrow with an inspection window**: Money is held from checkout until the buyer has scanned the parcel AND either confirmed the goods or let the inspection window pass without a dispute.
     4. **Supply Chain Fraud Defense**: Immediate dispute freeze, fraud score penalty, and privacy-masked shipping waybills.
-    """
+    """,
+    lifespan=lifespan
 )
 
 # CORS setup
@@ -50,6 +114,7 @@ app.add_middleware(
 static_dir = os.path.join(os.path.dirname(__file__), "static")
 if not os.path.exists(static_dir):
     os.makedirs(static_dir)
+app.mount("/static/uploads", StaticFiles(directory=UPLOAD_DIR), name="uploads")
 app.mount("/static", StaticFiles(directory=static_dir), name="static")
 
 # Register all 10 sub-module routers

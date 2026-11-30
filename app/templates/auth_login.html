@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Đăng Nhập - AnTâm Mart</title>
+  <title>Đăng Nhập - Bình An Mart</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="/static/js/theme.js"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -17,7 +17,7 @@
           🛡️
         </div>
         <div>
-          <span class="font-bold text-sm tracking-tight text-white block">AnTâm Mart</span>
+          <span class="font-bold text-sm tracking-tight text-white block">Bình An Mart</span>
           <span class="text-[10px] text-slate-400">Sàn TMĐT Ký Quỹ & QR Chống Tráo Hàng</span>
         </div>
       </a>
@@ -89,7 +89,7 @@
 
   <!-- Footer -->
   <footer class="py-4 text-center text-[11px] text-slate-400 border-t border-slate-200 bg-white">
-    © 2026 AnTâm Mart • Bảo mật chuỗi cung ứng & Chống tráo hàng COD
+    © 2026 Bình An Mart • Bảo mật chuỗi cung ứng & Chống tráo hàng COD
   </footer>
 
   <script>
@@ -127,13 +127,15 @@
         // Save to localStorage
         localStorage.setItem('escrow_token', data.access_token);
         localStorage.setItem('escrow_user', JSON.stringify(data));
-        // Set cookie
-        document.cookie = `access_token=Bearer ${data.access_token}; path=/; max-age=86400; SameSite=Lax`;
-
-        // Check redirect url param
         const urlParams = new URLSearchParams(window.location.search);
-        const redirectUrl = urlParams.get('redirect') || '/';
-        window.location.href = redirectUrl;
+        let destination = '/';
+        try {
+          const redirect = new URL(urlParams.get('redirect') || '/', window.location.origin);
+          if (redirect.origin === window.location.origin) destination = redirect.href;
+        } catch {
+          // Ignore a malformed redirect parameter.
+        }
+        window.location.href = destination;
       } catch (err) {
         errBox.innerText = err.message;
         errBox.classList.remove('hidden');

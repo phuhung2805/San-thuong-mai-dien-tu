@@ -1,5 +1,5 @@
 // Keeps the shipper app openable on a weak connection. API data is never cached.
-const CACHE = 'antam-shipper-v1';
+const CACHE = 'binh-an-shipper-v1';
 const SHELL = ['/shipper', '/static/js/shipper_dashboard.js', '/static/icons/shipper-192.png'];
 
 self.addEventListener('install', (event) => {

@@ -1,9 +1,10 @@
 """
-Handshake 2: the buyer scans the QR label on delivery and escrow is released to the shop.
-Covers valid, forged, wrong-order, expired, replayed and simultaneous scans.
+Handshake 2: the buyer checks and accepts the parcel; escrow is released when the buyer confirms
+or the inspection window ends. Covers valid, forged, wrong-order, expired, replayed and simultaneous scans.
 Runs in-process against the throwaway database set up by conftest.py.
 """
 import base64
+import datetime
 import hashlib
 import hmac
 import json
@@ -16,7 +17,8 @@ from fastapi.testclient import TestClient
 from app.config import settings
 from app.database import SessionLocal
 from app.main import app
-from app.models import AuditLog, Package, Product, Shop, WalletTransaction
+from app.models import AuditLog, EscrowWallet, Order, Package, Product, Shop, WalletTransaction
+from app.modules.escrow.service import release_due_escrows
 from app.security import generate_package_token
 from seed_data import seed
 
@@ -90,7 +92,11 @@ def tamper_logged(order_id):
         return db.query(AuditLog).filter_by(order_id=order_id, event_type="TAMPER_DETECTED").count() > 0
 
 
-def test_valid_scan_delivers_and_pays_shop_minus_commission(auth):
+def confirm(auth, order_id):
+    return client.post(f"/api/buyer/orders/{order_id}/confirm-receipt", headers=auth["buyer"])
+
+
+def test_valid_scan_delivers_but_holds_money_until_buyer_confirms(auth):
     order_id, token = order_in_transit(auth)
     before = wallet(auth)
 
@@ -98,8 +104,71 @@ def test_valid_scan_delivers_and_pays_shop_minus_commission(auth):
 
     assert res.status_code == 200
     assert res.json()["order_status"] == "DELIVERED_VERIFIED"
-    assert res.json()["escrow_released"] is True
+    assert res.json()["escrow_released"] is False
+    assert res.json()["release_at"]
+    assert wallet(auth) == before  # Not paid while the buyer inspects the goods.
+
+    res = confirm(auth, order_id)
+    assert res.status_code == 200
+    assert res.json()["order_status"] == "COMPLETED"
     assert wallet(auth) == pytest.approx(before + res.json()["net_payout"])
+
+
+def test_check_package_moves_nothing(auth):
+    order_id, token = order_in_transit(auth)
+    before = wallet(auth)
+
+    res = client.post("/api/buyer/check-package", json={"qr_token": token}, headers=auth["buyer"])
+
+    assert res.status_code == 200
+    assert res.json()["genuine"] is True and res.json()["order_id"] == order_id
+    assert res.json()["order_status"] == "IN_TRANSIT"
+    assert scan(auth, token).json()["order_status"] == "DELIVERED_VERIFIED"  # Still acceptable afterwards.
+    assert wallet(auth) == before
+
+
+def test_check_package_rejects_forged_label(auth):
+    order_id, _ = order_in_transit(auth)
+    shop_id, _ = shop_secret_of(order_id)
+    res = client.post("/api/buyer/check-package", json={"qr_token": sign_token(order_id, shop_id, "wrong")},
+                      headers=auth["buyer"])
+    assert res.status_code == 400
+    assert tamper_logged(order_id)
+
+
+def test_inspection_window_ends_with_automatic_payout(auth):
+    order_id, token = order_in_transit(auth)
+    before = wallet(auth)
+    assert scan(auth, token).status_code == 200
+
+    with SessionLocal() as db:
+        release_due_escrows(db)
+        assert wallet(auth) == before  # Window still open: nothing paid.
+        late = datetime.datetime.utcnow() + datetime.timedelta(days=settings.INSPECTION_DAYS, minutes=1)
+        assert release_due_escrows(db, now=late) >= 1
+
+    with SessionLocal() as db:
+        assert db.query(Order).get(order_id).status == "COMPLETED"
+        payouts = db.query(WalletTransaction).filter_by(order_id=order_id, transaction_type="PAYOUT_RELEASE").all()
+        assert len(payouts) == 1
+    assert wallet(auth) > before
+
+
+def test_cod_order_holds_no_money_until_the_parcel_is_received(auth):
+    product_id = client.get("/api/shop/products", headers=auth["shop"]).json()[0]["id"]
+    res = client.post("/api/orders/checkout", json={
+        "items": [{"product_id": product_id, "quantity": 1}],
+        "shipping_address": "Số 1 Cầu Giấy, Hà Nội", "phone": "0912345678", "payment_method": "COD",
+    }, headers=auth["buyer"])
+    order_id = res.json()["orders"][0]["order_id"]
+    with SessionLocal() as db:
+        assert db.query(EscrowWallet).filter_by(order_id=order_id).one().status == "AWAITING_COD"
+
+    token = client.post(f"/api/shop/orders/{order_id}/pack", headers=auth["shop"]).json()["qr_code_data"]
+    client.post("/api/shipper/handshake-pickup", json={"qr_token": token}, headers=auth["shipper"])
+    assert scan(auth, token).status_code == 200
+    with SessionLocal() as db:
+        assert db.query(EscrowWallet).filter_by(order_id=order_id).one().status == "HELD"
 
 
 def test_token_signed_with_wrong_key_is_rejected(auth):
@@ -147,11 +216,13 @@ def test_expired_token_is_rejected(auth):
 
 
 def test_replaying_a_used_label_does_not_pay_again(auth):
-    _, token = order_in_transit(auth)
+    order_id, token = order_in_transit(auth)
     assert scan(auth, token).status_code == 200
+    assert confirm(auth, order_id).status_code == 200
     paid = wallet(auth)
 
     assert scan(auth, token).status_code == 200  # Idempotent: reports it was already verified.
+    assert confirm(auth, order_id).status_code == 200  # And confirming twice pays once.
     assert wallet(auth) == paid
 
 
@@ -169,6 +240,14 @@ def test_simultaneous_scans_pay_the_shop_exactly_once(auth):
 
     assert 200 in codes
     assert all(code in (200, 409) for code in codes), codes
+
+    def concurrent_confirm(_):
+        with TestClient(app) as thread_client:
+            return thread_client.post(f"/api/buyer/orders/{order_id}/confirm-receipt",
+                                      headers=auth["buyer"]).status_code
+
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        assert all(code == 200 for code in pool.map(concurrent_confirm, range(5)))
     with SessionLocal() as db:
         payouts = db.query(WalletTransaction).filter_by(order_id=order_id, transaction_type="PAYOUT_RELEASE").all()
         assert len(payouts) == 1

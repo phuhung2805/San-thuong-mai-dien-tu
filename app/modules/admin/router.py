@@ -53,6 +53,17 @@ def get_flagged_users(
     users = db.query(User).filter(User.fraud_score > 0).order_by(User.fraud_score.desc()).all()
     return users
 
+@router.post("/release-due-escrows")
+def release_due_escrows_now(
+    current_user: User = Depends(require_role([UserRole.ADMIN])),
+    db: Session = Depends(get_db)
+):
+    """
+    Pays out every order whose inspection window has ended. The server also does this every 10 minutes.
+    """
+    from app.modules.escrow.service import release_due_escrows
+    return {"released_count": release_due_escrows(db)}
+
 @router.post("/recalculate-fraud-scores")
 def recalculate_fraud_scores(
     current_user: User = Depends(require_role([UserRole.ADMIN])),

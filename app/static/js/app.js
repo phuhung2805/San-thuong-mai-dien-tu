@@ -284,7 +284,8 @@ function hideSuggestions() {
 // ----------------- STOREFRONT HOME, FILTERS & SHOP VIEW -----------------
 const STORE_CATEGORIES = [
   "Điện tử & Công nghệ", "Thời trang nam & nữ", "Nhà cửa & Đời sống",
-  "Mỹ phẩm & Chăm sóc cá nhân", "Sách & Văn phòng phẩm"
+  "Mỹ phẩm & Chăm sóc cá nhân", "Sách & Văn phòng phẩm",
+  "Bách hóa & Thực phẩm", "Thể thao & Dã ngoại", "Đồng hồ & Phụ kiện"
 ];
 
 function currentFilters() {
@@ -980,7 +981,8 @@ const ORDER_TABS = [
   { key: 'PAY', label: 'Chờ xác nhận', statuses: ['PENDING', 'PAID_ESCROW'] },
   { key: 'PACK', label: 'Chờ lấy hàng', statuses: ['PACKED'] },
   { key: 'SHIP', label: 'Đang giao', statuses: ['IN_TRANSIT', 'DELIVERY_FAILED'] },
-  { key: 'DONE', label: 'Hoàn thành', statuses: ['DELIVERED_VERIFIED', 'COMPLETED'] },
+  { key: 'CHECK', label: 'Kiểm tra hàng', statuses: ['DELIVERED_VERIFIED'] },
+  { key: 'DONE', label: 'Hoàn thành', statuses: ['COMPLETED'] },
   { key: 'DISPUTE', label: 'Khiếu nại', statuses: ['DISPUTED'] },
   { key: 'CANCEL', label: 'Đã hủy', statuses: ['CANCELLED'] }
 ];
@@ -990,7 +992,7 @@ const ORDER_STATUS_TEXT = {
   PAID_ESCROW: 'Sàn đang giữ tiền • Chờ Shop đóng gói',
   PACKED: 'Đã đóng gói • Chờ tài xế lấy hàng',
   IN_TRANSIT: 'Đang giao hàng',
-  DELIVERED_VERIFIED: 'Đã nhận hàng',
+  DELIVERED_VERIFIED: 'Đã nhận kiện • Đang kiểm tra hàng',
   COMPLETED: 'Hoàn thành',
   DELIVERY_FAILED: 'Giao không thành công',
   DISPUTED: 'Đang khiếu nại',
@@ -1048,10 +1050,10 @@ function renderBuyerOrders() {
 function orderTimelineHtml(ord) {
   const reached = {
     PENDING: 1, PAID_ESCROW: 2, PACKED: 3, IN_TRANSIT: 4, DELIVERY_FAILED: 4, DISPUTED: 4,
-    DELIVERED_VERIFIED: 5, COMPLETED: 5
+    DELIVERED_VERIFIED: 5, COMPLETED: 6
   }[ord.status];
   if (!reached) return '';
-  const steps = ['Đặt hàng', 'Sàn giữ tiền', 'Đóng gói', 'Đang giao', 'Đã nhận'];
+  const steps = ['Đặt hàng', 'Sàn giữ tiền', 'Đóng gói', 'Đang giao', 'Đã nhận kiện', 'Hoàn thành'];
   return `
     <div class="flex py-3 border-b border-slate-100">
       ${steps.map((label, i) => `
@@ -1092,7 +1094,8 @@ function orderCardHtml(ord) {
       </div>
 
       ${failedReason ? `<div class="text-xs text-rose-600 bg-rose-50 px-3 py-2 mb-2">Lý do giao không thành công: ${escapeAttr(failedReason)}</div>` : ''}
-      ${ord.status === 'IN_TRANSIT' ? `<div class="text-xs text-amber-800 bg-amber-50 px-3 py-2 mb-2">Hãy mở hộp kiểm tra trong lúc quay video trước khi xác nhận. Khi quét tem, tiền sẽ được chuyển cho Shop.</div>` : ''}
+      ${ord.status === 'IN_TRANSIT' ? `<div class="text-xs text-amber-800 bg-amber-50 px-3 py-2 mb-2">Khi tài xế đến, hãy quét tem trước khi nhận kiện hoặc trả tiền COD: hệ thống cho biết kiện có đúng của bạn không. Nhận kiện chưa chuyển tiền cho Shop.</div>` : ''}
+      ${ord.status === 'DELIVERED_VERIFIED' ? `<div class="text-xs text-emerald-800 bg-emerald-50 px-3 py-2 mb-2">Bạn đã nhận kiện. Hãy mở hộp và quay video kiểm tra hàng. Sàn đang giữ tiền${ord.release_at ? ` đến ${new Date(ord.release_at + 'Z').toLocaleString('vi-VN')}` : ''}; nếu hàng có vấn đề, hãy khiếu nại trước thời điểm đó.</div>` : ''}
 
       <div class="flex items-center justify-between gap-2 py-2 border-t border-slate-100 text-xs text-slate-500">
         <span class="truncate">Giao đến: ${escapeAttr(ord.shipping_address)} • ${escapeAttr(ord.masked_phone || '')}</span>
@@ -1101,14 +1104,17 @@ function orderCardHtml(ord) {
 
       <footer class="flex flex-wrap items-center justify-end gap-2 pb-3 text-xs">
         <button onclick="openOrderHistoryModal(${ord.id})" class="px-3 py-2 border border-slate-300 rounded-sm text-slate-700 hover:bg-slate-50">Lịch sử đơn</button>
-        ${['IN_TRANSIT', 'DELIVERED_VERIFIED'].includes(ord.status) ? `
+        ${['IN_TRANSIT', 'DELIVERY_FAILED', 'DELIVERED_VERIFIED'].includes(ord.status) ? `
           <button onclick="openDisputeModal(${ord.id})" class="px-3 py-2 border border-slate-300 rounded-sm text-slate-700 hover:bg-slate-50">Khiếu nại</button>
         ` : ''}
         ${['PENDING', 'PAID_ESCROW', 'PACKED'].includes(ord.status) ? `
           <button onclick="cancelBuyerOrder(${ord.id})" class="px-3 py-2 border border-slate-300 rounded-sm text-slate-700 hover:bg-slate-50">Hủy đơn</button>
         ` : ''}
+        ${['DELIVERED_VERIFIED', 'COMPLETED'].includes(ord.status) ? `
+          <button onclick="openReviewModal(${ord.id}, ${ord.items[0]?.product_id || 1})" class="px-3 py-2 border border-slate-300 rounded-sm text-slate-700 hover:bg-slate-50">Đánh giá</button>
+        ` : ''}
         ${ord.status === 'DELIVERED_VERIFIED' ? `
-          <button onclick="openReviewModal(${ord.id}, ${ord.items[0]?.product_id || 1})" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-sm">Đánh giá</button>
+          <button onclick="confirmOrderReceipt(${ord.id})" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-sm">Đã nhận đúng hàng</button>
         ` : ''}
         ${ord.status === 'IN_TRANSIT' ? `
           <button onclick="openBuyerScannerModal()" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-sm flex items-center gap-1.5"><i data-lucide="qr-code" class="w-4 h-4"></i> Quét tem nhận hàng</button>
@@ -1116,6 +1122,25 @@ function orderCardHtml(ord) {
       </footer>
     </article>
   `;
+}
+
+async function confirmOrderReceipt(orderId) {
+  if (!confirm("Bạn đã kiểm tra và hàng đúng như mô tả? Tiền sẽ được chuyển ngay cho Shop và bạn không thể khiếu nại đơn này nữa.")) return;
+  try {
+    const res = await fetch(`/api/buyer/orders/${orderId}/confirm-receipt`, {
+      method: 'POST',
+      headers: { 'Authorization': `Bearer ${STATE.token}` }
+    });
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.detail || "Không thể xác nhận");
+    }
+    const data = await res.json();
+    showToast(data.message, "success");
+    loadBuyerOrders();
+  } catch (err) {
+    showToast(err.message, "error");
+  }
 }
 
 async function cancelBuyerOrder(orderId) {
@@ -1161,7 +1186,7 @@ async function openOrderHistoryModal(orderId) {
           <div class="w-3 h-3 rounded-full bg-brand-600 mt-1 shrink-0"></div>
           <div>
             <div class="font-bold text-slate-900">${h.new_status}</div>
-            <div class="text-slate-600 text-[11px]">${h.notes || 'Cập nhật trạng thái'}</div>
+            <div class="text-slate-600 text-[11px]">${escapeAttr(h.notes || 'Cập nhật trạng thái')}</div>
             <div class="text-slate-400 text-[10px]">${new Date(h.created_at).toLocaleString('vi-VN')}</div>
           </div>
         `;
@@ -1245,7 +1270,7 @@ async function loadShopData() {
               <div class="mt-0.5 space-y-0.5">
                 ${ord.items.map(it => `<div>• Sản phẩm #${it.product_id} (SL: ${it.quantity})</div>`).join('')}
               </div>
-              <div class="mt-1 text-slate-600">Địa chỉ: <span class="font-medium">${ord.shipping_address}</span></div>
+              <div class="mt-1 text-slate-600">Địa chỉ: <span class="font-medium">${escapeAttr(ord.shipping_address)}</span></div>
             </div>
             <div class="flex flex-col justify-end items-end gap-1.5">
               ${!isPacked ? `
@@ -1330,7 +1355,7 @@ async function loadShopProducts(lowStockOnly = false) {
             </span>
           ` : ''}
         </div>
-        <div class="font-bold text-slate-900 truncate">${p.name}</div>
+        <div class="font-bold text-slate-900 truncate">${escapeAttr(p.name)}</div>
         <div class="flex justify-between text-slate-500">
           <span>Tồn: <b class="${p.low_stock_warning ? 'text-rose-600 font-bold' : 'text-slate-900'}">${p.stock_quantity}</b> (Bán: ${p.sold_count})</span>
           <span class="font-extrabold text-brand-600">${formatCurrency(p.price)}</span>
@@ -1412,7 +1437,7 @@ async function openWalletLedgerModal() {
           <td class="py-2 px-3 font-bold text-slate-800">${t.transaction_type}</td>
           <td class="py-2 px-3 font-bold text-emerald-600">+${formatCurrency(t.amount)}</td>
           <td class="py-2 px-3 font-extrabold text-slate-900">${formatCurrency(t.balance_after)}</td>
-          <td class="py-2 px-3 text-slate-600 max-w-xs truncate">${t.description || ''}</td>
+          <td class="py-2 px-3 text-slate-600 max-w-xs truncate">${escapeAttr(t.description || '')}</td>
         `;
         table.appendChild(tr);
       });
@@ -1538,7 +1563,7 @@ async function filterShipperStatus(statusFilter) {
           <span class="font-bold text-slate-900">Kiện Hàng #${pkg.package_id} (Đơn #${pkg.order_id})</span>
           ${badge}
         </div>
-        <div class="text-slate-600">Kho Shop: <b class="text-slate-900">${pkg.shop_name}</b> (${pkg.shop_address})</div>
+        <div class="text-slate-600">Kho Shop: <b class="text-slate-900">${escapeAttr(pkg.shop_name)}</b> (${escapeAttr(pkg.shop_address)})</div>
         <div class="text-slate-600">Giao đến: <span class="text-slate-800">${pkg.delivery_address}</span> (Khách: <span class="font-mono text-brand-600 font-bold">${pkg.masked_phone}</span>)</div>
         ${pkg.failed_reason ? `<div class="text-rose-600 font-bold bg-rose-50 p-1.5 rounded">Lý do thất bại: ${pkg.failed_reason}</div>` : ''}
         <div class="pt-2 flex justify-between items-center border-t">
@@ -1766,8 +1791,8 @@ async function loadAdminDisputes() {
           <span class="font-bold text-slate-900">Khiếu nại Đơn Hàng #${d.order_id} - ${d.reporter_name}</span>
           <span class="badge-disputed px-2 py-0.5 rounded font-bold text-[10px]">${d.status}</span>
         </div>
-        <div class="text-rose-700 font-semibold">Lý do: ${d.reason}</div>
-        <div class="text-slate-600">Ghi chú: ${d.notes || 'Không có ghi chú'}</div>
+        <div class="text-rose-700 font-semibold">Lý do: ${escapeAttr(d.reason)}</div>
+        <div class="text-slate-600">Ghi chú: ${escapeAttr(d.notes || 'Không có ghi chú')}</div>
         ${d.proof_image ? `<div>Ảnh bằng chứng: <a href="${d.proof_image}" target="_blank" class="text-brand-600 underline font-semibold">Xem hình ảnh</a></div>` : ''}
         ${d.status === 'OPEN' ? `
           <div class="pt-2 flex flex-wrap gap-2 border-t">
@@ -1828,7 +1853,7 @@ async function loadAdminFraudUsers() {
       card.className = "p-3 rounded-xl border border-rose-200 bg-rose-50/50 flex justify-between items-center text-xs";
       card.innerHTML = `
         <div>
-          <div class="font-bold text-slate-900">${u.full_name} (${u.role})</div>
+          <div class="font-bold text-slate-900">${escapeAttr(u.full_name)} (${escapeAttr(u.role)})</div>
           <div class="text-slate-500">${u.email} • SĐT: ${u.phone || 'N/A'}</div>
           <div class="text-rose-600 font-extrabold mt-0.5">⚠️ Fraud Score: ${u.fraud_score} điểm</div>
         </div>
@@ -2006,6 +2031,31 @@ async function submitShipperPickup(qrToken) {
 
 async function submitBuyerVerification(qrToken) {
   try {
+    // Step 1: check the label. This moves no money and changes nothing.
+    const checkRes = await fetch('/api/buyer/check-package', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${STATE.token}`
+      },
+      body: JSON.stringify({ qr_token: qrToken })
+    });
+    if (!checkRes.ok) {
+      const err = await checkRes.json();
+      throw new Error(err.detail || "Tem không hợp lệ");
+    }
+    const info = await checkRes.json();
+    const items = info.items.map(it => `  - ${it.product_name} x${it.quantity}`).join('\n');
+    const cod = info.cod_amount ? `\n• Tiền COD cần trả tài xế: ${formatCurrency(info.cod_amount)}` : '\n• Đã thanh toán qua sàn, không trả thêm tiền cho tài xế';
+    if (info.order_status !== 'IN_TRANSIT') {
+      alert(`✅ TEM HỢP LỆ\n\n${info.message}\n\nTrạng thái đơn: ${ORDER_STATUS_TEXT[info.order_status] || info.order_status}`);
+      return;
+    }
+    if (!confirm(`✅ TEM HỢP LỆ\n\n${info.message}\n\n• Gian hàng: ${info.shop_name}\n• Sản phẩm:\n${items}${cod}\n\nXác nhận NHẬN KIỆN này? Tiền vẫn do sàn giữ trong thời gian bạn kiểm tra hàng.`)) {
+      return;
+    }
+
+    // Step 2: accept the parcel. The inspection window starts; the shop is not paid yet.
     const res = await fetch('/api/buyer/verify-package', {
       method: 'POST',
       headers: {
@@ -2021,7 +2071,7 @@ async function submitBuyerVerification(qrToken) {
     }
 
     const data = await res.json();
-    alert(`🎉 XÁC THỰC THÀNH CÔNG!\n\n${data.message}\n\n• Kiện hàng: #${data.package_id}\n• Trạng thái: ${data.order_status}\n• Tiền ký quỹ Escrow: Đã giải ngân cho Shop (+${formatCurrency(data.net_payout)})`);
+    alert(`📦 ĐÃ NHẬN KIỆN\n\n${data.message}`);
     loadBuyerOrders();
   } catch (err) {
     alert("❌ CẢNH BÁO AN TOÀN:\n\n" + err.message);
@@ -2164,7 +2214,13 @@ async function submitChangePassword() {
       const err = await res.json();
       throw new Error(err.detail || "Đổi mật khẩu thất bại");
     }
-    showToast("Đổi mật khẩu thành công!", "success");
+    const data = await res.json();
+    if (data.access_token) {
+      // The old token was revoked with the old password; keep this device signed in.
+      STATE.token = data.access_token;
+      localStorage.setItem('escrow_token', data.access_token);
+    }
+    showToast(data.message || "Đổi mật khẩu thành công!", "success");
     closeChangePasswordModal();
   } catch (err) {
     showToast(err.message, "error");

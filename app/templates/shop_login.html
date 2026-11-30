@@ -122,7 +122,6 @@
         // Save shop session
         localStorage.setItem('shop_token', data.access_token);
         localStorage.setItem('shop_user', JSON.stringify(data));
-        document.cookie = `access_token=Bearer ${data.access_token}; path=/; max-age=86400; SameSite=Lax`;
 
         window.location.href = '/shop';
       } catch (err) {

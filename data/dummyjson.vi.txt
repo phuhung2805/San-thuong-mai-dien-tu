@@ -1,0 +1,179 @@
+1|249|Mascara làm dày mi Essence Lash Princess|Đầu cọ của Lash Princess giúp tán mascara từ chân đến ngọn mi. Dùng một lớp cho kiểu trang điểm nhẹ hoặc chải thêm để mi trông dày hơn.
+2|289|Bảng phấn mắt Glamour Beauty kèm gương|Các ô màu trong cùng một hộp thuận tiện khi phối màu mắt. Gương gắn trong nắp giúp dễ dặm lại khi ra ngoài.
+3|229|Phấn phủ dạng bột Velvet Touch|Phấn dạng bột dùng để phủ nhẹ sau lớp nền. Tập trung ở vùng trán và mũi nếu muốn giữ hiệu ứng mịn ở vùng chữ T.
+4|259|Son đỏ Chic Cosmetics|Sắc đỏ làm điểm nhấn cho lớp trang điểm đơn giản. Có thể tán nhẹ ở lòng môi hoặc tô đầy viền để màu lên rõ hơn.
+5|99|Sơn móng đỏ Nail Couture|Màu đỏ nổi bật trên cả móng tay ngắn và dài. Đợi lớp đầu khô rồi sơn thêm lớp thứ hai nếu muốn màu đều hơn.
+6|1190|Nước hoa unisex Calvin Klein CK One|CK One mở đầu với hương cam chanh tươi sáng. Phong cách nhẹ và thoáng dễ dùng vào ban ngày.
+7|3290|Nước hoa Chanel Coco Noir|Coco Noir kết hợp sắc hương cam chanh với nền gỗ và hoắc hương. Mùi trầm ấm phù hợp với những buổi tối.
+8|2990|Nước hoa Dior J’adore|J’adore mang phong cách bó hoa với sắc hương nhài và ngọc lan tây. Chai dáng giọt nước cũng thích hợp làm quà.
+9|1790|Nước hoa Dolce & Gabbana Dolce Shine|Dolce Shine gợi hương xoài và hoa trắng trong một mùi hương sáng. Hợp với những ai thích nước hoa trái cây pha hoa.
+10|2690|Nước hoa Gucci Bloom|Hương hoa trắng của Bloom nổi bật với hoa huệ và hoa nhài. Dùng khi muốn mùi hoa rõ ràng xuyên suốt lớp hương.
+11|46900|Giường Annibale Colombo|Đầu giường cao tạo điểm tựa khi ngồi đọc sách. Dáng giường lớn thích hợp làm điểm nhấn cho phòng ngủ rộng.
+12|39900|Sofa Annibale Colombo|Kiểu sofa dài phù hợp với phòng khách có chỗ kê thoáng. Có thể phối thêm gối tựa để thay đổi màu sắc theo mùa.
+13|1990|Tủ đầu giường màu gỗ anh đào Furniture Co.|Mặt tủ là chỗ để đèn đọc sách, điện thoại hoặc cốc nước. Sắc nâu đỏ dễ phối với giường và sàn tông ấm.
+14|18900|Ghế phòng họp Knoll Saarinen Executive|Lưng ghế cong ôm người ngồi trong các buổi họp. Dáng ghế cũng hợp đặt quanh bàn ăn hoặc dùng ở góc làm việc.
+15|6290|Bộ tủ lavabo gỗ kèm gương Bath Trends|Bộ tủ và gương giúp hoàn thiện khu vực rửa mặt theo cùng một tông. Khoang bên dưới tạo chỗ cất các vật dụng phòng tắm.
+16|39|Táo đỏ tươi|Táo có thể cắt lát ăn trực tiếp hoặc trộn cùng sữa chua. Để lạnh trước khi ăn nếu thích miếng táo mát và giòn.
+17|139|Thịt bò cắt miếng áp chảo|Miếng bò cắt sẵn tiện cho bữa tối với chảo nóng. Để thịt nghỉ vài phút sau khi áp chảo rồi mới thái.
+18|89|Thức ăn hạt cho mèo|Thức ăn dạng hạt dễ đong theo từng bữa. Đặt bát nước sạch cạnh chỗ ăn để mèo có thể uống khi cần.
+19|79|Thịt gà tươi sơ chế|Phần thịt đã sơ chế có thể ướp để nướng, kho hoặc xào. Bảo quản lạnh và nấu chín kỹ trước khi dùng.
+20|59|Dầu ăn thực vật|Dầu dùng cho các món xào rau, chiên trứng và áp chảo. Đậy nắp sau khi rót và cất ở nơi tránh ánh nắng.
+21|19|Dưa leo tươi|Dưa leo cắt lát ăn kèm bánh mì hoặc dùng trộn gỏi. Rửa sạch và để ráo trước khi sơ chế.
+22|89|Thức ăn hạt cho chó|Hạt khô dễ chia khẩu phần và cất sau khi mở. Chọn lượng ăn theo cân nặng và hướng dẫn trên bao bì.
+23|38|Trứng gà tươi|Trứng dùng để luộc, chiên hoặc làm bánh. Giữ trong ngăn mát và tách riêng quả có vỏ nứt.
+24|119|Cá cắt khoanh dùng áp chảo|Khoanh cá đã cắt sẵn giúp giảm thời gian sơ chế. Có thể ướp với tiêu và chút chanh rồi áp chảo hai mặt.
+25|32|Ớt chuông xanh|Ớt chuông xanh có độ giòn, hợp với món bò xào hoặc xiên nướng. Bỏ cuống và hạt trước khi cắt.
+26|19|Ớt xanh tươi|Ớt xanh tạo vị cay cho nước chấm và các món kho. Có thể thái lát hoặc để nguyên trái tùy lượng cay mong muốn.
+27|129|Mật ong đóng hũ|Mật ong có thể pha với nước ấm hoặc rưới lên bánh mì. Dùng thìa sạch và khô để lấy mật khỏi hũ.
+28|49|Kem lạnh tráng miệng|Kem dùng ngay từ ngăn đông và có thể ăn kèm trái cây. Chờ vài phút ở ngoài để dễ múc thành viên.
+29|25|Nước ép trái cây đóng chai|Chai nhỏ dễ mang theo khi đi học hoặc đi làm. Ướp lạnh và lắc nhẹ trước khi uống.
+30|59|Kiwi tươi|Kiwi có vị chua ngọt, hợp với sữa chua hoặc salad trái cây. Bổ đôi và dùng thìa xúc trực tiếp nếu không muốn gọt vỏ.
+31|25|Chanh vàng tươi|Nước cốt chanh dùng pha đồ uống hoặc làm sốt trộn. Phần vỏ bào có thể thêm vào bột bánh để lấy hương thơm.
+32|36|Sữa tươi đóng hộp|Sữa có thể dùng cùng ngũ cốc cho bữa sáng hoặc thêm vào cà phê. Sau khi mở, giữ trong ngăn mát theo hướng dẫn trên hộp.
+33|59|Dâu tằm tươi|Quả dâu tằm nhỏ có vị chua ngọt, hợp làm siro hoặc mứt. Khi rửa nên thao tác nhẹ tay để quả không bị nát.
+34|89|Cà phê hòa tan Nescafé|Cà phê hòa tan tiện pha ngay tại bàn làm việc. Thêm đá hoặc sữa đặc tùy khẩu vị.
+35|29|Khoai tây vàng|Khoai tây thích hợp để nghiền, nướng hoặc nấu canh. Gọt vỏ và rửa trước khi cắt theo món.
+37|32|Hành tây tím|Hành tím cắt mỏng tạo màu cho salad và bánh mì kẹp. Có thể ngâm nhanh với giấm để giảm vị hăng.
+38|79|Gạo trắng nấu cơm|Gạo dùng nấu cơm hằng ngày hoặc nấu cháo. Điều chỉnh lượng nước theo độ mềm mong muốn.
+39|15|Nước ngọt Coca-Cola|Nước ngọt Coca-Cola thích hợp dùng lạnh cùng đồ ăn nhẹ. Có thể rót vào ly đá và thêm một lát chanh.
+40|89|Dâu tây tươi|Dâu có thể ăn tươi, trộn sữa chua hoặc dùng trang trí bánh. Rửa ngay trước khi ăn để trái giữ được độ ráo.
+41|29|Khăn giấy hộp rút|Miệng hộp cho phép rút từng tờ khi cần. Đặt trên bàn ăn, bàn học hoặc cạnh bồn rửa tay.
+42|8|Nước uống đóng chai|Chai có nắp vặn dễ mang theo khi ra ngoài. Để lạnh trước khi dùng nếu thích uống mát.
+43|499|Xích đu trang trí|Dáng xích đu tạo điểm nhấn cho góc ban công hoặc sân vườn. Chọn vị trí có khoảng trống xung quanh khi bố trí.
+44|349|Khung ảnh gia đình hình cây|Các khung nhỏ sắp theo hình tán cây dành cho ảnh của nhiều thành viên. Có thể chọn ảnh cùng tông để bộ khung nhìn liền mạch.
+45|119|Chậu cây giả trang trí để bàn|Chậu cây nhỏ thêm mảng xanh mà không cần tưới. Đặt cạnh sách hoặc trên kệ ở nơi ít ánh sáng tự nhiên.
+46|99|Chậu trồng cây trang trí|Chậu nhỏ phù hợp để bày cây trên bàn hoặc kệ. Có thể lót đĩa phía dưới để bảo vệ mặt bàn khi tưới.
+47|389|Đèn bàn chụp vải|Chụp đèn làm dịu ánh sáng ở góc đọc sách hoặc đầu giường. Dáng đèn gọn dễ bố trí cạnh các vật dụng nhỏ.
+48|49|Xẻng đảo thức ăn bằng tre|Bản xẻng phẳng giúp luồn dưới thức ăn khi đảo trên chảo. Rửa rồi hong khô trước khi cất.
+49|89|Cốc nhôm màu đen|Cốc nhẹ, thích hợp dùng ở bàn ăn hoặc mang đi dã ngoại. Miệng cốc rộng dễ tráng rửa sau khi dùng.
+50|59|Phới lồng màu đen|Phới dùng đánh trứng hoặc trộn hỗn hợp lỏng khi làm bánh. Hình lồng giúp đưa không khí vào khi đánh bằng tay.
+51|699|Máy xay sinh tố để bàn|Cối xay phù hợp cho sinh tố và sốt trái cây. Cắt nhỏ nguyên liệu trước để dễ xay đều hơn.
+52|469|Chảo sâu lòng thép carbon|Lòng chảo sâu có chỗ để đảo rau, mì và cơm. Lau khô sau khi rửa để bảo quản bề mặt thép carbon.
+53|129|Thớt sơ chế thực phẩm|Mặt thớt phẳng dành cho thao tác cắt rau củ và thái thịt. Nên dùng riêng thớt cho thực phẩm sống và chín.
+54|79|Dụng cụ vắt chanh màu vàng|Chóp vắt có rãnh để xoay nửa quả chanh khi ép bằng tay. Phần đế hứng nước cốt bên dưới.
+55|69|Dụng cụ cắt lát trứng luộc|Các dây cắt chia trứng thành lát đều để trình bày salad. Đặt trứng đã bóc vỏ vào rãnh rồi hạ khung cắt.
+56|549|Bếp điện đơn để bàn|Bếp một vùng nấu thích hợp cho góc bếp nhỏ. Có thể dùng để hâm món hoặc chuẩn bị một phần ăn.
+57|79|Rây lọc lưới mịn có tay cầm|Lưới mịn giữ lại bã khi lọc nước sốt hoặc đồ uống. Tay cầm giúp giữ rây ngay trên miệng bát.
+58|29|Nĩa ăn để bàn|Nĩa thích hợp dùng với mì, salad và trái cây cắt miếng. Có thể ghép cùng thìa và dao trong bộ đồ ăn hằng ngày.
+59|39|Ly thủy tinh uống nước|Thân ly trong giúp nhìn rõ màu đồ uống. Dùng đựng nước, trà đá hoặc nước ép.
+60|89|Bàn bào rau củ dạng hộp tay cầm đen|Mặt bào dùng làm nhỏ phô mai hoặc rau củ để rắc lên món ăn. Đặt đế phẳng trên thớt hoặc đĩa trước khi bào.
+61|499|Máy xay cầm tay|Đầu xay đưa trực tiếp vào nồi súp hoặc cốc nguyên liệu. Hợp để làm sốt hoặc xay một lượng nhỏ.
+62|49|Khay làm đá viên|Khay chia đều nước thành nhiều ô để lấy từng viên đá. Có thể cho lá bạc hà vào ô trước khi đổ nước.
+63|89|Rây bột làm bánh|Rây giúp tách phần bột vón trước khi trộn bột bánh. Cũng có thể dùng để phủ đường bột lên mặt bánh.
+64|149|Dao bếp sơ chế thực phẩm|Lưỡi dao dùng thái nguyên liệu trên thớt khi chuẩn bị bữa ăn. Rửa và lau khô trước khi cất vào giá dao.
+65|129|Hộp cơm mang đi|Hộp giúp gom phần cơm, thức ăn hoặc trái cây cho bữa trưa. Kiểm tra hướng dẫn trên hộp trước khi đưa vào lò vi sóng.
+66|1590|Lò vi sóng để bàn|Lò hỗ trợ hâm thức ăn và rã đông nguyên liệu. Dùng đồ đựng có ký hiệu phù hợp với lò vi sóng.
+67|179|Giá treo cốc dạng cây|Các nhánh treo giữ cốc có quai ở tư thế dễ lấy. Chân đế đặt gọn trên quầy pha cà phê.
+68|259|Chảo rán cán dài|Mặt chảo rộng cho thao tác lật trứng hoặc áp chảo miếng thịt. Cán dài giúp cầm chảo khi nhấc khỏi bếp.
+69|49|Đĩa tròn đựng thức ăn|Đĩa dùng bày khẩu phần riêng hoặc món ăn kèm. Hình tròn đơn giản dễ xếp trên bàn.
+70|79|Kẹp gắp thức ăn màu đỏ|Kẹp giúp trở miếng thịt hoặc gắp rau khi bày món. Màu đỏ dễ nhận ra giữa các dụng cụ trong bếp.
+71|349|Nồi màu bạc kèm nắp kính|Nắp kính cho phép quan sát nước sôi khi đang nấu. Lòng nồi phù hợp với món canh hoặc luộc rau.
+72|69|Xẻng lật thức ăn có khe thoát dầu|Các khe trên mặt xẻng cho dầu thừa chảy xuống khi nhấc thức ăn. Bản dẹt tiện lật cá hoặc trứng.
+73|289|Kệ đựng lọ gia vị|Kệ gom các lọ gia vị một chỗ để nhìn nhãn và lấy nhanh khi nấu. Đặt trên quầy khô ráo cạnh khu sơ chế.
+74|29|Thìa ăn để bàn|Thìa dùng với cơm, súp hoặc món tráng miệng. Dáng đơn giản dễ phối với bộ đồ ăn sẵn có.
+75|129|Khay bưng đồ ăn|Mặt khay phẳng gom cốc, bát nhỏ và đồ ăn nhẹ vào một lượt. Dùng khi phục vụ trà hoặc dọn bàn.
+76|79|Cây cán bột bằng gỗ|Thân gỗ tròn giúp dàn bột đều khi làm bánh quy hoặc vỏ bánh. Rắc ít bột áo trước khi cán để hạn chế dính.
+77|49|Dao bào vỏ rau củ màu vàng|Dao bào lấy lớp vỏ mỏng của khoai, cà rốt hoặc dưa leo. Cầm ở tay nắm khi kéo lưỡi dọc theo củ.
+78|28990|MacBook Pro 14 inch màu xám không gian|Màn hình 14 inch cân bằng giữa diện tích làm việc và tính cơ động. Hợp cho người cần làm việc với ảnh hoặc video trong macOS.
+79|26990|Laptop hai màn hình ASUS Zenbook Pro Duo|Màn hình phụ đặt phía trên bàn phím có thể dùng để ghim bảng công cụ. Màn hình chính dành cho bản vẽ hoặc bản xem trước.
+80|20990|Laptop Huawei MateBook X Pro|MateBook X Pro có kiểu dáng gọn cho người hay di chuyển. Màn hình dành nhiều không gian theo chiều dọc khi đọc tài liệu.
+81|8990|Laptop gập xoay Lenovo Yoga 920|Bản lề gập xoay cho phép dựng máy để xem nội dung hoặc chuyển sang kiểu máy tính bảng. Đây là mẫu đời cũ phù hợp cho tác vụ nhẹ.
+82|11990|Laptop Dell XPS 13 9300|XPS 13 9300 có màn hình viền mỏng trong thân máy nhỏ. Mẫu đời cũ này phù hợp với việc soạn thảo và học trực tuyến.
+83|279|Áo sơ mi caro xanh đen Fashion Trends|Các ô caro xanh và đen tạo điểm nhấn trên áo. Mặc riêng hoặc khoác ngoài áo thun trơn khi đi chơi.
+84|269|Áo thun nam Gigabyte AORUS|Áo thun in dấu hiệu nhận diện AORUS phù hợp với người thích phụ kiện gaming. Kiểu cổ tròn dễ mặc cùng quần jeans.
+85|289|Áo sơ mi caro đỏ đen Classic Wear|Họa tiết kẻ ô cho phong cách thường ngày. Có thể xắn tay và mặc cùng quần kaki khi đi làm hoặc đi chơi.
+86|249|Áo sơ mi tay ngắn Casual Comfort|Tay ngắn thuận tiện cho những ngày nóng. Kiểu sơ mi dễ phối với quần shorts hoặc quần dài trơn.
+87|309|Áo sơ mi caro xanh rêu Urban Chic|Áo kẻ ô dành cho những bộ đồ thường ngày. Phối cùng quần một màu để họa tiết rõ hơn.
+88|3490|Giày Nike Air Jordan 1 đỏ đen|Phối màu đỏ đen làm nổi bật phom Air Jordan 1. Hợp để phối cùng quần jeans ống rộng hoặc quần thể thao.
+89|1890|Giày bóng chày đế đinh Nike|Đế đinh được thiết kế cho sân bóng chày. Phối màu trắng xanh giúp dễ nhận ra trên sân.
+90|1590|Giày thể thao Puma Future Rider|Future Rider có kiểu dáng lấy cảm hứng từ giày chạy cổ điển. Dễ phối với trang phục thường ngày khi đi bộ hoặc đi chơi.
+91|5990|Giày thể thao Off-White phối trắng đỏ|Thân giày tông trắng với điểm nhấn đỏ tạo tương phản rõ. Hợp làm điểm nhấn cho trang phục màu trung tính.
+93|649|Đồng hồ dây da nâu Fashion Timepieces|Dây nâu và mặt số đơn giản phù hợp khi mặc sơ mi. Khóa dây cho phép chỉnh độ ôm theo cổ tay.
+94|42900|Đồng hồ Longines Master Collection|Mặt số mang phong cách cổ điển của dòng Master Collection. Kiểu dáng hợp với trang phục công sở và các dịp trang trọng.
+95|275000|Đồng hồ Rolex Cellini Date mặt đen|Mặt đen tương phản với vạch chỉ giờ sáng. Thiết kế Cellini Date thiên về phong cách lịch sự khi đi cùng áo vest.
+96|469000|Đồng hồ Rolex Cellini Moonphase|Ô hiển thị pha Mặt Trăng là điểm nhấn của mặt số Cellini. Dây đeo phối với vỏ đồng hồ theo kiểu cổ điển.
+97|249000|Đồng hồ Rolex Datejust|Ô lịch ngày có kính phóng đại là đặc điểm dễ nhận ra của Datejust. Mẫu này hợp với người thích dáng đồng hồ cổ điển.
+98|289000|Đồng hồ Rolex Submariner|Vòng bezel và cọc số lớn tạo dáng thể thao đặc trưng của Submariner. Mặt số tương phản cao giúp đọc giờ nhanh.
+99|1890|Loa thông minh Amazon Echo Plus|Echo Plus dùng để phát nhạc và nhận lệnh qua Alexa. Kiểm tra khả năng hỗ trợ ngôn ngữ và vùng tài khoản trước khi thiết lập.
+100|1890|Tai nghe không dây Apple AirPods|Tai nghe đi kèm hộp sạc để cất gọn sau khi nghe. Thiết lập thuận tiện khi dùng cùng iPhone hoặc iPad.
+101|10990|Tai nghe chụp tai Apple AirPods Max màu bạc|AirPods Max có đệm ôm quanh tai và chế độ chống ồn chủ động. Màu bạc dễ nhận ra trên phần chụp hai bên.
+103|2190|Loa Apple HomePod mini màu xám không gian|Loa hình cầu nhỏ gọn phù hợp để đặt trên bàn hoặc kệ. HomePod mini phát nhạc qua AirPlay và hỗ trợ Siri.
+104|490|Củ sạc Apple cho iPhone|Củ sạc cắm ổ điện phù hợp để cố định ở bàn làm việc hoặc đầu giường. Chọn dây sạc có đầu nối tương thích với điện thoại.
+105|1290|Pin sạc dự phòng Apple MagSafe Battery Pack|Pin gắn vào lưng iPhone tương thích MagSafe bằng nam châm. Dáng nhỏ phù hợp khi cần sạc bổ sung lúc di chuyển.
+106|2490|Đồng hồ thông minh Apple Watch Series 4 màu vàng|Series 4 hỗ trợ xem thông báo và theo dõi vận động khi ghép với iPhone. Kiểm tra khả năng tương thích với phiên bản iOS trước khi chọn mẫu đời cũ này.
+107|1090|Tai nghe Bluetooth Beats Flex|Hai bên tai nghe nối với nhau bằng dây đeo quanh cổ. Kiểu dáng thuận tiện để tháo tai nghe tạm thời khi di chuyển.
+108|699|Ốp silicone MagSafe Apple cho iPhone 12 màu mận|Ốp màu mận có vòng nam châm để gắn phụ kiện MagSafe tương thích. Chọn đúng dòng iPhone trước khi lắp.
+109|349|Chân máy ảnh một chân TechGear|Chân đơn giúp đỡ máy khi cần đổi vị trí nhanh. Phù hợp ở nơi khó mở rộng chân máy ba chân.
+110|329|Đèn vòng selfie kèm giá điện thoại GadgetMaster|Đèn vòng chiếu sáng mặt khi quay video hoặc gọi trực tuyến. Giá giữ điện thoại đặt máy ở giữa vùng sáng.
+111|229|Gậy chụp ảnh selfie SnapTech|Gậy nối dài khung hình khi chụp nhóm bằng điện thoại. Thu gọn thân gậy để cất sau khi dùng.
+112|7890|Chân đỡ máy quay trường quay ProVision|Chân đỡ dùng để đặt máy quay trong bố cục trường quay. Kiểm tra tải trọng và ngàm máy trước khi lắp.
+118|239|Nước rửa tay Attitude Super Leaves|Xà phòng dạng lỏng thuận tiện đặt cạnh bồn rửa. Tạo bọt với nước rồi rửa sạch sau khi dùng.
+119|219|Sữa tắm bơ hạt mỡ Olay Ultra Moisture|Sữa tắm Olay Ultra Moisture có bơ hạt mỡ. Dùng trong lúc tắm và xả sạch với nước.
+120|179|Sữa dưỡng da mặt và cơ thể Vaseline Men|Một chai dùng được cho cả mặt và cơ thể theo hướng dẫn trên nhãn. Thoa lượng vừa đủ sau khi tắm hoặc khi da khô.
+121|890|Điện thoại Apple iPhone 5s đời cũ|iPhone 5s có thân máy nhỏ và nút Home tích hợp Touch ID. Mẫu cũ phù hợp cho nhu cầu cơ bản hoặc sưu tầm.
+122|1090|Điện thoại Apple iPhone 6 đời cũ|iPhone 6 có màn hình 4,7 inch và thân bo cạnh. Nên kiểm tra phiên bản iOS hỗ trợ trước khi chọn ứng dụng.
+123|11990|Điện thoại Apple iPhone 13 Pro|iPhone 13 Pro có màn hình ProMotion và ba camera sau. Phù hợp với người cần một máy nhỏ hơn bản Pro Max.
+124|2990|Điện thoại Apple iPhone X đời cũ|iPhone X dùng màn hình OLED và mở khóa bằng Face ID. Đây là mẫu đời cũ dành cho người thích kích thước màn hình vừa tay.
+125|2490|Điện thoại OPPO A57|OPPO A57 thuộc dòng điện thoại phổ thông cho liên lạc và xem nội dung. Có thể dùng làm máy phụ khi đi học hoặc đi làm.
+126|3990|Điện thoại OPPO F19 Pro+ 5G|F19 Pro+ hỗ trợ mạng 5G và có kiểu dáng mỏng. Đây là mẫu đời cũ phù hợp cho xem video và liên lạc hằng ngày.
+127|1590|Điện thoại OPPO K1 đời cũ|OPPO K1 có cảm biến vân tay dưới màn hình. Hợp với người cần máy phụ giá thấp để nhắn tin và nghe gọi.
+128|2190|Điện thoại realme C35|realme C35 có thân vuông và màn hình lớn để đọc nội dung. Đây là lựa chọn phổ thông cho việc liên lạc và học trực tuyến.
+129|1990|Điện thoại realme X đời cũ|Camera selfie bật lên giúp màn hình realme X không có tai thỏ. Mẫu này hợp với người thích xem nội dung trên màn hình liền mạch.
+130|2190|Điện thoại realme XT đời cũ|realme XT có màn hình AMOLED và cụm nhiều camera phía sau. Mẫu đời cũ phù hợp cho nhu cầu chụp ảnh và giải trí cơ bản.
+131|1290|Điện thoại Samsung Galaxy S7 đời cũ|Galaxy S7 có màn hình nhỏ, dễ dùng bằng một tay. Nên kiểm tra hỗ trợ ứng dụng nếu dùng làm máy chính.
+132|1790|Điện thoại Samsung Galaxy S8 đời cũ|Màn hình cong hai cạnh tạo kiểu dáng đặc trưng cho Galaxy S8. Máy có giắc tai nghe cho phụ kiện âm thanh có dây.
+133|3290|Điện thoại Samsung Galaxy S10 đời cũ|Galaxy S10 có màn hình AMOLED và cảm biến vân tay trong màn hình. Dùng cho nhu cầu xem nội dung và chụp ảnh hằng ngày.
+134|2190|Điện thoại vivo S1 đời cũ|vivo S1 có màn hình AMOLED và cảm biến vân tay trên màn hình. Kiểu máy phù hợp với nhu cầu mạng xã hội và xem video.
+135|1490|Điện thoại vivo V9 đời cũ|vivo V9 có màn hình rộng với phần khuyết chứa camera trước. Máy phù hợp với tác vụ liên lạc và giải trí nhẹ.
+136|1690|Điện thoại vivo X21 đời cũ|Cảm biến vân tay trong màn hình là đặc điểm của vivo X21. Đây là lựa chọn cho người cần một máy Android đời cũ để dùng cơ bản.
+137|299|Bóng bầu dục kiểu Mỹ|Quả bóng thuôn hai đầu dùng cho các bài tập chuyền và bắt bóng. Đường dây nổi giúp định vị ngón tay khi ném.
+138|99|Bóng chày tập luyện|Quả bóng có đường chỉ nổi để cầm khi tập ném. Dùng cùng găng và bố trí khu vực đủ rộng.
+139|459|Găng bắt bóng chày|Lòng găng có túi đón bóng khi tập bắt. Chọn găng theo tay đeo và kích cỡ bàn tay.
+140|329|Bóng rổ tập luyện|Bề mặt có rãnh để điều khiển bóng khi rê và chuyền. Kiểm tra áp suất trước mỗi buổi tập.
+141|399|Vành rổ tập ném|Vành dùng lắp vào bảng rổ để tập ném tại chỗ. Kiểm tra điểm bắt vít và độ chắc trước khi sử dụng.
+142|119|Bóng cricket tập ném|Quả bóng có đường ráp nổi hỗ trợ đặt ngón khi tập ném. Nên tập ở khu vực có lưới hoặc khoảng trống an toàn.
+143|569|Gậy cricket tập đánh bóng|Mặt gậy phẳng dùng đón bóng trong bài tập cricket. Chọn chiều dài phù hợp với chiều cao người chơi.
+144|689|Mũ bảo hộ cricket có lưới mặt|Khung lưới chắn phía trước trong khi vẫn để tầm nhìn ra sân. Thử độ vừa đầu và chỉnh quai trước khi tập.
+145|349|Bộ cọc wicket chơi cricket|Các cọc tạo đích cho bài tập ném và đánh bóng cricket. Dựng bộ cọc trên mặt sân bằng phẳng.
+146|199|Quả cầu lông vũ tập luyện|Quả cầu lông vũ dùng cho các buổi đánh cầu trên sân. Cất trong ống để giữ dáng lông giữa các buổi tập.
+147|289|Bóng đá tập luyện|Quả bóng dùng tập chuyền, sút và dẫn bóng. Kiểm tra độ căng phù hợp với hướng dẫn trước khi ra sân.
+148|59|Bóng golf tập đánh|Bóng có các hõm nhỏ đặc trưng trên bề mặt. Hợp cho việc tập đánh ở sân tập hoặc thảm golf.
+149|699|Gậy golf sắt tập luyện|Đầu gậy sắt dùng tập các cú đánh từ mặt cỏ. Chọn độ dài và góc mặt gậy theo bài tập.
+150|489|Gậy bóng chày kim loại|Thân kim loại và tay nắm dài phù hợp cho bài tập đánh bóng. Dùng trong khu vực tập có khoảng cách an toàn.
+151|79|Bóng tennis tập luyện|Lớp nỉ ngoài giúp người tập dễ quan sát đường bóng. Dùng cho bài tập giao bóng hoặc đánh qua lại.
+152|699|Vợt tennis tập luyện|Vợt có mặt căng dây dành cho các buổi tập cơ bản. Kiểm tra cỡ cán và độ căng dây trước khi chọn.
+153|289|Bóng chuyền tập luyện|Quả bóng dùng cho bài tập đệm, chuyền và phát bóng. Bơm theo mức áp suất ghi trên bóng để giữ độ nảy.
+154|289|Kính râm gọng đen Fashion Shades|Gọng đen đi cùng tròng tối tạo dáng dễ phối. Hợp với trang phục đơn giản khi ra ngoài.
+155|269|Kính râm dáng cổ điển Fashion Shades|Kiểu gọng cổ điển dễ kết hợp với áo sơ mi và áo thun. Cất trong hộp để hạn chế trầy tròng.
+156|289|Kính gọng xanh đen Fashion Shades|Hai tông xanh và đen tạo điểm nhấn quanh mắt. Màu gọng nổi hơn khi phối với trang phục trung tính.
+157|99|Kính tạo kiểu dự tiệc Fashion Fun|Gọng kiểu cách dùng làm phụ kiện trang phục và chụp ảnh. Phối cùng đồ dự tiệc hoặc bộ hóa trang.
+158|259|Kính râm Fashion Shades tròng màu|Tròng có màu tạo điểm nhấn cho trang phục khi đi chơi. Lau tròng bằng khăn mềm sau khi dùng.
+159|8990|Apple iPad mini 2021 màu Starlight|Thân máy nhỏ thuận tiện khi cầm đọc sách hoặc ghi chú. Cổng USB-C giúp dùng chung với nhiều phụ kiện tương thích.
+160|11990|Máy tính bảng Samsung Galaxy Tab S8+ màu xám|Màn hình lớn phù hợp xem phim và mở tài liệu cạnh ứng dụng ghi chú. Máy hỗ trợ bút S Pen cho thao tác viết và phác thảo.
+161|1890|Máy tính bảng Samsung Galaxy Tab màu trắng|Mẫu Galaxy Tab màu trắng hợp với nhu cầu đọc và xem nội dung nhẹ. Kiểm tra phiên bản Android trước khi cài các ứng dụng mới.
+162|329|Đầm xanh dáng xòe|Chân váy xòe tạo độ rủ khi di chuyển. Có thể phối với giày bệt cho buổi đi chơi.
+163|299|Đầm mùa hè cho bé gái|Kiểu đầm dành cho những ngày thời tiết ấm. Có thể mặc cùng sandal và mũ rộng vành khi ra ngoài.
+164|349|Đầm xám nữ|Tông xám dễ phối với giày hoặc túi màu đen. Kiểu đầm có thể mặc đi chơi hoặc dùng trong dịp nhẹ nhàng.
+165|319|Đầm ngắn dáng xòe|Chân đầm ngắn tạo dáng gọn khi mặc. Phối với giày bệt hoặc giày thể thao tùy dịp.
+166|389|Đầm họa tiết caro tartan|Sọc caro đan màu là điểm nhấn của chiếc đầm. Hợp đi cùng áo khoác và phụ kiện trơn.
+172|489|Túi xách nữ màu xanh Fashionista|Màu xanh làm điểm nhấn cho trang phục tông sáng. Dùng để mang theo điện thoại, ví và những thứ cần trong ngày.
+173|1090|Túi da nữ Heshe|Kiểu túi da dễ phối với trang phục công sở. Dáng túi dành cho các vật dụng nhỏ khi đi làm hoặc gặp bạn.
+174|29900|Túi xách nữ Prada|Dáng túi Prada hợp phối với trang phục tối giản. Có thể dùng làm điểm nhấn khi đi làm hoặc đi tiệc.
+175|429|Balo giả da trắng Urban Chic|Balo màu trắng với kiểu dáng gọn cho những chuyến đi ngắn. Lau nhẹ bề mặt sau khi dùng để giữ màu sáng.
+176|469|Túi xách đen Elegance Collection|Tông đen dễ phối với nhiều kiểu trang phục. Dáng túi tiện mang các vật dụng hằng ngày.
+177|599|Đầm dạ hội đen dáng dài|Tông đen và đường váy dài hợp với những dịp trang trọng. Có thể phối cùng túi nhỏ và giày cao gót.
+178|549|Bộ áo corset da và chân váy|Chi tiết corset tạo đường nét rõ ở phần eo. Hai món có thể phối cùng nhau hoặc kết hợp riêng với đồ trơn.
+179|499|Bộ áo corset và chân váy đen|Chân váy đen tạo nền cho dáng áo corset. Có thể khoác thêm blazer khi đi chơi buổi tối.
+180|389|Đầm chấm bi|Họa tiết chấm bi tạo nhịp điệu trên thân đầm. Phối với giày và túi trơn để giữ điểm nhấn.
+181|6490|Bộ đồ nữ Marni phối đỏ đen|Hai tông đỏ và đen tạo mảng màu rõ trên trang phục. Có thể mặc theo bộ hoặc phối từng món cùng đồ trung tính.
+182|159|Bông tai đính pha lê xanh|Viên pha lê xanh bắt sáng khi chuyển động. Hợp với kiểu tóc buộc hoặc búi để lộ dáng bông tai.
+183|149|Bông tai xanh dáng oval|Dáng oval làm mềm các đường nét của phụ kiện. Sắc xanh dễ nổi bật khi đi cùng áo màu kem hoặc trắng.
+184|149|Bông tai họa tiết nhiệt đới|Họa tiết nhiệt đới tạo điểm nhấn cho trang phục mùa hè. Có thể phối với đầm trơn hoặc áo cổ mở.
+185|229|Dép nữ phối đen nâu Comfort Trends|Phối đen nâu dễ đi cùng đồ hằng ngày. Dáng dép tiện mang và tháo khi ra vào nhà.
+186|1290|Giày cao gót Calvin Klein|Dáng cao gót hợp với quần tây hoặc đầm dự tiệc. Chọn cỡ theo chiều dài bàn chân để thoải mái hơn khi đi.
+187|429|Giày nữ ánh vàng Fashion Diva|Bề mặt ánh vàng bắt sáng khi đi tiệc. Phối cùng váy một màu để giày trở thành điểm nhấn.
+188|349|Giày nữ Pampi|Dáng giày Pampi dùng cho các bộ đồ thường ngày. Kiểm tra kích cỡ trước khi chọn để tránh chật ở mũi chân.
+189|389|Giày nữ màu đỏ Fashion Express|Màu đỏ nổi bật khi đi cùng quần hoặc váy tông tối. Dùng làm điểm nhấn cho trang phục đơn giản.
+190|219000|Đồng hồ IWC Ingenieur Automatic dây thép|Dây và vỏ thép tạo vẻ liền mạch đặc trưng của Ingenieur. Bộ máy tự động phù hợp với người thích đồng hồ cơ.
+193|649|Đồng hồ nữ tông vàng Fashion Gold|Vỏ tông vàng tạo điểm nhấn như một món trang sức. Có thể phối đơn giản với khuyên tai hoặc vòng tay nhỏ.
+194|499|Đồng hồ nữ Fashion Co.|Mặt đồng hồ nhỏ hợp với cổ tay thanh. Kiểu dáng nhẹ nhàng có thể dùng khi đi làm hoặc đi chơi.
