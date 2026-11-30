@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bình An Mart - Mua sắm an tâm, nhận hàng rồi mới trả tiền cho Shop</title>
+  <title>Bình An Mart - Giữ tiền ký quỹ khi bạn kiểm tra hàng</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="/static/js/theme.js"></script>
@@ -126,7 +126,7 @@
             <div class="md:col-span-2 relative rounded-sm overflow-hidden h-40 sm:h-56" id="hero-carousel">
               <button onclick="document.getElementById('trust').scrollIntoView({behavior:'smooth', block:'center'})" class="hero-slide absolute inset-0 w-full text-left bg-gradient-to-r from-brand-700 to-brand-400 text-white p-5 sm:p-8 flex flex-col justify-center">
                 <span class="text-xl sm:text-3xl font-extrabold">Tiền của bạn được giữ an toàn</span>
-                <span class="text-xs sm:text-sm mt-2 max-w-md text-white/90">Shop chỉ nhận tiền sau khi bạn quét tem xác nhận đã nhận hàng.</span>
+                <span class="text-xs sm:text-sm mt-2 max-w-md text-white/90">Shop nhận tiền khi bạn bấm “Đã nhận đúng hàng” hoặc hết 3 ngày kiểm tra mà không có khiếu nại.</span>
                 <span class="mt-3 text-xs sm:text-sm font-bold underline">Tìm hiểu thêm</span>
               </button>
               <button onclick="document.getElementById('flash-sale').scrollIntoView({behavior:'smooth', block:'center'})" class="hero-slide hidden absolute inset-0 w-full text-left bg-gradient-to-r from-rose-700 to-orange-400 text-white p-5 sm:p-8 flex-col justify-center">
@@ -155,7 +155,7 @@
 
           <!-- What protects the buyer -->
           <section id="trust" class="bg-white rounded-sm shadow-sm grid grid-cols-2 lg:grid-cols-4 gap-3 p-3 sm:p-4 text-xs scroll-mt-36">
-            <div class="flex items-start gap-2"><i data-lucide="lock" class="w-5 h-5 text-brand-600 shrink-0"></i><div><b class="text-slate-900">Giữ tiền ký quỹ</b><p class="text-slate-500 mt-0.5">Sàn giữ tiền đến khi bạn xác nhận nhận hàng</p></div></div>
+            <div class="flex items-start gap-2"><i data-lucide="lock" class="w-5 h-5 text-brand-600 shrink-0"></i><div><b class="text-slate-900">Giữ tiền ký quỹ</b><p class="text-slate-500 mt-0.5">Bạn có 3 ngày kiểm tra hàng sau khi nhận kiện</p></div></div>
             <div class="flex items-start gap-2"><i data-lucide="qr-code" class="w-5 h-5 text-brand-600 shrink-0"></i><div><b class="text-slate-900">Tem QR xác thực</b><p class="text-slate-500 mt-0.5">Quét tem để kiểm tra kiện đúng đơn, đúng shop</p></div></div>
             <div class="flex items-start gap-2"><i data-lucide="message-circle-warning" class="w-5 h-5 text-brand-600 shrink-0"></i><div><b class="text-slate-900">Khiếu nại kèm ảnh</b><p class="text-slate-500 mt-0.5">Sàn phân xử và hoàn tiền nếu bạn đúng</p></div></div>
             <div class="flex items-start gap-2"><i data-lucide="eye-off" class="w-5 h-5 text-brand-600 shrink-0"></i><div><b class="text-slate-900">Che thông tin cá nhân</b><p class="text-slate-500 mt-0.5">SĐT và địa chỉ được che trên tem vận đơn</p></div></div>
@@ -267,7 +267,7 @@
         <ul class="space-y-1.5">
           <li><a href="#trust" class="hover:text-brand-600">Vì sao mua ở đây an toàn?</a></li>
           <li><button onclick="handleNavOrdersClick()" class="hover:text-brand-600">Theo dõi đơn hàng</button></li>
-          <li><button onclick="openBuyerScannerModal()" class="hover:text-brand-600">Quét tem nhận hàng</button></li>
+          <li><button onclick="openBuyerScannerModal()" class="hover:text-brand-600">Kiểm tra tem QR</button></li>
         </ul>
       </div>
       <div>
@@ -324,7 +324,7 @@
               <option value="COD">Thanh toán khi nhận hàng (COD)</option>
             </select>
           </div>
-          <p class="text-[11px] text-emerald-700 flex items-start gap-1"><i data-lucide="lock" class="w-3.5 h-3.5 shrink-0"></i> Sàn giữ tiền và chỉ chuyển cho Shop sau khi bạn quét tem xác nhận đã nhận hàng.</p>
+          <p class="text-[11px] text-emerald-700 flex items-start gap-1"><i data-lucide="lock" class="w-3.5 h-3.5 shrink-0"></i> Quét tem để kiểm tra kiện trước khi nhận. Sàn chuyển tiền cho Shop khi bạn bấm “Đã nhận đúng hàng” hoặc hết 3 ngày kiểm tra mà không có khiếu nại.</p>
         </div>
       </div>
 
@@ -357,7 +357,7 @@
       </div>
 
       <div class="p-2 bg-emerald-50 rounded-xl border border-emerald-200 text-emerald-800 text-[11px]">
-        🛡️ Tiền của bạn sẽ được sàn tạm giữ an toàn 100% cho tới khi bạn quét QR nhận hàng chính hãng!
+        🛡️ Sau khi bạn nhận kiện, sàn giữ tiền để bạn kiểm tra hàng trong 3 ngày. Shop nhận tiền khi bạn bấm “Đã nhận đúng hàng” hoặc hết hạn mà không có khiếu nại.
       </div>
 
       <div class="pt-2 flex justify-end gap-2">

@@ -55,7 +55,7 @@
           🛡️ AN TOÀN COD
         </span>
         <span class="truncate text-[11px] font-medium text-amber-900">
-          Quy trình nhận hàng an toàn: Quét tem mã QR HMAC-SHA256 trên kiện hàng trước khi thanh toán COD để chống tráo ruột 100%.
+          Quét tem QR để kiểm tra kiện đúng đơn, đúng Shop trước khi nhận kiện hoặc trả tiền COD.
         </span>
       </div>
       <div class="flex items-center gap-2 shrink-0">
@@ -270,7 +270,7 @@
             </div>
             <div>
               <span class="font-extrabold text-amber-950 text-sm">CẢNH BÁO BẢO MẬT GIAO HÀNG & COD:</span>
-              <p class="text-slate-600 mt-0.5">Vui lòng yêu cầu Shipper đưa kiện hàng và <span class="font-bold text-indigo-700">quét tem QR bảo mật trên hộp</span> để xác thực xuất xứ chính hãng trước khi thanh toán tiền mặt!</p>
+              <p class="text-slate-600 mt-0.5">Vui lòng yêu cầu Shipper đưa kiện hàng và <span class="font-bold text-indigo-700">quét tem QR bảo mật trên hộp</span> để kiểm tra kiện đúng đơn, đúng Shop trước khi trả tiền COD.</p>
             </div>
           </div>
           <button onclick="openBuyerScannerModal()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs whitespace-nowrap shadow flex items-center gap-1.5 shrink-0">
@@ -281,10 +281,10 @@
         <div class="flex items-center justify-between">
           <div>
             <h2 class="text-base font-bold text-slate-900">Theo Dõi Đơn Hàng & Xác Thực Nhận Hàng An Toàn</h2>
-            <p class="text-xs text-slate-500">Mã QR tem niêm phong vật lý trên hộp hàng sẽ giải ngân tiền ký quỹ khi bạn quét bằng camera</p>
+            <p class="text-xs text-slate-500">Quét tem để kiểm tra kiện trước khi nhận. Sau khi bạn nhận kiện, sàn giữ tiền để bạn kiểm tra hàng trong 3 ngày.</p>
           </div>
           <button onclick="openBuyerScannerModal()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs rounded-xl flex items-center gap-2 shadow-lg shadow-emerald-500/20">
-            <i data-lucide="qr-code" class="w-4 h-4"></i> Quét Mã QR Nhận Hàng (Camera)
+            <i data-lucide="qr-code" class="w-4 h-4"></i> Kiểm tra tem QR bằng camera
           </button>
         </div>
 
@@ -388,7 +388,7 @@
         <div>
           <label class="font-semibold text-slate-700 block mb-1">Hình thức thanh toán Ký Quỹ Escrow:</label>
           <select id="checkout-payment-method" class="w-full p-2 bg-slate-50 border rounded-xl">
-            <option value="WALLET_ESCROW">Ví Điện Tử Sàn (Ký quỹ tạm giữ cho đến khi quét QR)</option>
+            <option value="WALLET_ESCROW">Ví của sàn (tiền được giữ trong thời gian kiểm tra hàng)</option>
             <option value="VNPAY_ESCROW">VNPAY Escrow Tạm Giữ (Có mã QR chuyển khoản)</option>
             <option value="MOMO_ESCROW">Momo Escrow Tạm Giữ (Có mã QR Momo)</option>
             <option value="COD">COD Escrow (Shipper thu tiền mặt - Khách quét QR trước khi giao tiền)</option>
@@ -424,7 +424,7 @@
       </div>
 
       <div class="p-2 bg-emerald-50 rounded-xl border border-emerald-200 text-emerald-800 text-[11px]">
-        🛡️ Tiền của bạn sẽ được sàn tạm giữ an toàn 100% cho tới khi bạn quét QR nhận hàng chính hãng!
+        🛡️ Sau khi bạn nhận kiện, sàn giữ tiền để bạn kiểm tra hàng trong 3 ngày. Shop nhận tiền khi bạn bấm “Đã nhận đúng hàng” hoặc hết hạn mà không có khiếu nại.
       </div>
 
       <div class="pt-2 flex justify-end gap-2">
@@ -858,7 +858,7 @@
                 Bảo Hộ Ký Quỹ & QR Chống Tráo
               </div>
               <p class="text-[10px] text-emerald-700 leading-snug">
-                Tiền tạm giữ trong Escrow. Chỉ giải ngân cho Shop khi bạn quét tem QR niêm phong nhận hàng!
+                Quét tem để kiểm tra kiện trước khi nhận. Sàn chuyển tiền cho Shop khi bạn bấm “Đã nhận đúng hàng” hoặc hết 3 ngày kiểm tra mà không có khiếu nại.
               </p>
             </div>
           </div>

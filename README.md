@@ -1,3 +1,5 @@
+[![CI](https://github.com/phuhung2805/San-thuong-mai-dien-tu/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/phuhung2805/San-thuong-mai-dien-tu/actions/workflows/ci.yml)
+
 # SECURE MULTI-VENDOR E-COMMERCE PLATFORM v2.0
 ## End-to-End Anti-Tamper Packaging & Escrow Verification System
 

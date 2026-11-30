@@ -7,7 +7,7 @@ import 'api_client.dart';
 import 'models.dart';
 
 class DeviceStore {
-  final _preferences = SharedPreferencesAsync();
+  late final _preferences = SharedPreferencesAsync();
   final _secure = const FlutterSecureStorage();
 
   Future<Uri?> readServer() async {
@@ -17,6 +17,26 @@ class DeviceStore {
 
   Future<void> saveServer(Uri server) =>
       _preferences.setString('server_address', server.toString());
+
+  String _recentAddressesKey(Uri server, int buyerId) =>
+      'checkout_recent_addresses:$server:$buyerId';
+
+  Future<List<String>> readRecentAddresses(Uri server, int buyerId) async =>
+      await _preferences.getStringList(_recentAddressesKey(server, buyerId)) ??
+      [];
+
+  Future<void> saveRecentAddress(
+    Uri server,
+    int buyerId,
+    String address,
+  ) async {
+    final previous = await readRecentAddresses(server, buyerId);
+    final recent = {address, ...previous}.take(3).toList();
+    await _preferences.setStringList(
+      _recentAddressesKey(server, buyerId),
+      recent,
+    );
+  }
 
   Future<DriverSession?> readSession(Uri server) async {
     final saved = await _secure.read(key: 'mart_session');

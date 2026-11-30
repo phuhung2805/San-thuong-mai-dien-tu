@@ -34,7 +34,7 @@ function productCardHtml(p) {
       </div>
       <div class="p-2 flex flex-col gap-1 flex-1">
         <h3 class="text-xs text-slate-800 leading-4 h-8 overflow-hidden line-clamp-2">${name}</h3>
-        <span class="self-start text-[10px] text-emerald-700 border border-emerald-600/50 px-1 rounded-sm">Giữ tiền đến khi nhận</span>
+        <span class="self-start text-[10px] text-emerald-700 border border-emerald-600/50 px-1 rounded-sm">3 ngày kiểm tra hàng</span>
         <div class="mt-auto pt-1 flex items-baseline gap-1 flex-wrap">
           <span class="text-brand-600 font-semibold text-sm">${formatVnd(p.price)}</span>
           ${p.discount_percent > 0 ? `<span class="text-slate-400 text-[11px] line-through">${formatVnd(p.original_price)}</span>` : ''}

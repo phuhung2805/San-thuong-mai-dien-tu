@@ -1117,7 +1117,7 @@ function orderCardHtml(ord) {
           <button onclick="confirmOrderReceipt(${ord.id})" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-sm">Đã nhận đúng hàng</button>
         ` : ''}
         ${ord.status === 'IN_TRANSIT' ? `
-          <button onclick="openBuyerScannerModal()" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-sm flex items-center gap-1.5"><i data-lucide="qr-code" class="w-4 h-4"></i> Quét tem nhận hàng</button>
+          <button onclick="openBuyerScannerModal()" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-sm flex items-center gap-1.5"><i data-lucide="qr-code" class="w-4 h-4"></i> Kiểm tra tem QR</button>
         ` : ''}
       </footer>
     </article>
@@ -1898,7 +1898,7 @@ function openBuyerScannerModal() {
   STATE.currentScannerTarget = 'buyer';
   document.getElementById('scanner-title').innerHTML = `
     <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
-    Khách Hàng Quét Tem QR Nhận Hàng (Handshake 2)
+    Kiểm tra tem QR trên kiện hàng
   `;
   document.getElementById('scanner-modal').classList.remove('hidden');
   startWebcamScanner();

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../api_client.dart';
 import '../cart_state.dart';
+import '../device_store.dart';
 import '../market_api.dart';
 import '../market_models.dart';
 import '../market_scope.dart';
@@ -245,11 +246,73 @@ class CheckoutScreen extends StatefulWidget {
 
 class _CheckoutScreenState extends State<CheckoutScreen> {
   final _form = GlobalKey<FormState>();
+  final _store = DeviceStore();
   final _address = TextEditingController();
   final _phone = TextEditingController();
+  MarketApi? _prefillApi;
+  List<String> _recentAddresses = [];
+  bool _addressEdited = false;
+  bool _phoneEdited = false;
   String _method = 'COD';
   bool _busy = false;
   String? _error;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final scope = MarketScope.of(context);
+    final api = scope.api;
+    final buyer = scope.session;
+    if (api == _prefillApi) return;
+    _prefillApi = buyer?.role == 'Buyer' ? api : null;
+    if (api == null || buyer == null || buyer.role != 'Buyer') return;
+    _prefillPhone(api);
+    _prefillAddress(api, buyer.userId);
+  }
+
+  bool _canPrefill(MarketApi api) => mounted && identical(_prefillApi, api);
+
+  Future<void> _prefillPhone(MarketApi api) async {
+    try {
+      final profile = await api.get('/api/auth/me');
+      if (_canPrefill(api) && !_busy && !_phoneEdited) {
+        final phone = profile['phone'];
+        if (phone is String) _phone.text = phone.trim();
+      }
+    } on ApiException {
+      // The buyer can enter a phone number manually.
+    }
+  }
+
+  Future<void> _prefillAddress(MarketApi api, int buyerId) async {
+    var recent = <String>[];
+    if (buyerId > 0) {
+      try {
+        recent = await _store.readRecentAddresses(api.server, buyerId);
+      } catch (_) {
+        // Try order history when local storage is unavailable.
+      }
+    }
+    if (!_canPrefill(api)) return;
+    if (recent.isNotEmpty) {
+      setState(() => _recentAddresses = recent);
+      if (!_busy && !_addressEdited) _address.text = recent.first;
+      return;
+    }
+    try {
+      // The buyer orders endpoint returns orders from newest to oldest.
+      final orders = await api.list('/api/buyer/orders');
+      if (_canPrefill(api) && !_busy && !_addressEdited && orders.isNotEmpty) {
+        final address = orders.first['shipping_address'];
+        if (address is String) _address.text = address.trim();
+      }
+    } on ApiException {
+      // The buyer can enter an address manually.
+    }
+  }
+
+  static String _normalizePhone(String phone) => phone.replaceAll(' ', '');
+  static final _vietnamesePhone = RegExp(r'^0[0-9]{9}$');
 
   @override
   void dispose() {
@@ -259,10 +322,21 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   }
 
   Future<void> _place(Map<int, num> fees) async {
-    if (_busy || !_form.currentState!.validate()) return;
+    if (_busy) return;
     FocusScope.of(context).unfocus();
+    final invalid = _form.currentState!.validateGranularly();
+    if (invalid.isNotEmpty) {
+      await Scrollable.ensureVisible(
+        invalid.first.context,
+        duration: const Duration(milliseconds: 200),
+      );
+      return;
+    }
     final scope = MarketScope.of(context);
     final api = scope.api!;
+    final buyerId = scope.session?.userId ?? 0;
+    final address = _address.text.trim();
+    final phone = _normalizePhone(_phone.text);
     if (widget.lines.any((line) => !fees.containsKey(line.product.shopId))) {
       setState(
         () => _error = 'Không báo được phí vận chuyển cho một gian hàng. Vui lòng kiểm tra giỏ hàng.',
@@ -274,6 +348,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       _error = null;
     });
     var checkoutSent = false;
+    var checkoutSucceeded = false;
     try {
       if (_method == 'VNPAY_ESCROW' || _method == 'MOMO_ESCROW') {
         final total =
@@ -334,11 +409,19 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       checkoutSent = true;
       final result = await api.post('/api/orders/checkout', {
         'items': widget.lines.map((line) => line.toOrder()).toList(),
-        'shipping_address': _address.text.trim(),
-        'phone': _phone.text.trim(),
+        'shipping_address': address,
+        'phone': phone,
         'payment_method': _method,
         ...MarketApi.deliveryLocation,
       });
+      checkoutSucceeded = true;
+      if (buyerId > 0) {
+        try {
+          await _store.saveRecentAddress(api.server, buyerId, address);
+        } catch (_) {
+          // A local storage failure does not undo a successful order.
+        }
+      }
       if (widget.fromCart) scope.cart.purchased(widget.lines);
       if (!mounted) return;
       Navigator.of(context).pushReplacement(
@@ -356,7 +439,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         );
       }
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (mounted && !checkoutSucceeded) setState(() => _busy = false);
     }
   }
 
@@ -371,84 +454,114 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           load: () => api.quote(widget.lines.map((line) => line.product.id)),
           builder: (fees, _) => Form(
             key: _form,
-            child: ListView(
+            child: SingleChildScrollView(
               padding: const EdgeInsets.all(14),
-              children: [
-                const Text(
-                  'Địa chỉ nhận hàng',
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
-                ),
-                const SizedBox(height: 10),
-                TextFormField(
-                  controller: _address,
-                  minLines: 1,
-                  maxLines: 3,
-                  enabled: !_busy,
-                  decoration: const InputDecoration(
-                    labelText: 'Số nhà, đường, phường/xã, tỉnh/thành',
+              child: ListBody(
+                children: [
+                  const Text(
+                    'Địa chỉ nhận hàng',
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
                   ),
-                  validator: (v) => (v ?? '').trim().length < 5
-                      ? 'Vui lòng nhập địa chỉ nhận hàng.'
-                      : null,
-                ),
-                const SizedBox(height: 8),
-                TextFormField(
-                  controller: _phone,
-                  enabled: !_busy,
-                  keyboardType: TextInputType.phone,
-                  autofillHints: const [AutofillHints.telephoneNumber],
-                  decoration: const InputDecoration(labelText: 'Số điện thoại'),
-                  validator: (v) =>
-                      RegExp(r'^[+0-9][0-9 .-]{7,16}$')
-                          .hasMatch((v ?? '').trim())
-                      ? null
-                      : 'Vui lòng nhập số điện thoại hợp lệ.',
-                ),
-                const SizedBox(height: 20),
-                const Text(
-                  'Phương thức thanh toán',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
-                ),
-                const SizedBox(height: 8),
-                DropdownButtonFormField<String>(
-                  initialValue: _method,
-                  isExpanded: true,
-                  items: [
-                    for (final method in paymentLabels.entries)
-                      DropdownMenuItem(
-                        value: method.key,
-                        child: Text(method.value),
-                      ),
+                  const SizedBox(height: 10),
+                  TextFormField(
+                    controller: _address,
+                    minLines: 1,
+                    maxLines: 3,
+                    enabled: !_busy,
+                    onChanged: (_) => _addressEdited = true,
+                    decoration: const InputDecoration(
+                      labelText: 'Số nhà, đường, phường/xã, tỉnh/thành',
+                    ),
+                    validator: (v) => (v ?? '').trim().characters.length < 10
+                        ? 'Vui lòng nhập địa chỉ có ít nhất 10 ký tự.'
+                        : null,
+                  ),
+                  if (_recentAddresses.isNotEmpty) ...[
+                    const SizedBox(height: 8),
+                    const Text('Địa chỉ gần đây'),
+                    Wrap(
+                      spacing: 8,
+                      children: [
+                        for (final address in _recentAddresses)
+                          ActionChip(
+                            label: Text(
+                              address,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            tooltip: address,
+                            onPressed: _busy
+                                ? null
+                                : () {
+                                    _addressEdited = true;
+                                    _address.text = address;
+                                  },
+                          ),
+                      ],
+                    ),
                   ],
-                  onChanged: _busy
-                      ? null
-                      : (value) => setState(() => _method = value!),
-                ),
-                const SizedBox(height: 14),
-                for (final line in widget.lines)
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(line.product.name),
-                    subtitle: Text('${line.product.shop} · ×${line.quantity}'),
-                    trailing: Text(money(line.total)),
+                  const SizedBox(height: 8),
+                  TextFormField(
+                    controller: _phone,
+                    enabled: !_busy,
+                    onChanged: (_) => _phoneEdited = true,
+                    keyboardType: TextInputType.phone,
+                    autofillHints: const [AutofillHints.telephoneNumber],
+                    decoration: const InputDecoration(
+                      labelText: 'Số điện thoại',
+                    ),
+                    validator: (v) =>
+                        _vietnamesePhone.hasMatch(_normalizePhone(v ?? ''))
+                        ? null
+                        : 'Nhập số điện thoại gồm 10 chữ số, bắt đầu bằng 0.',
                   ),
-                Totals(items: widget.lines, fees: fees),
-                const SizedBox(height: 16),
-                if (_error != null)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: Text(
-                      _error!,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.error,
+                  const SizedBox(height: 20),
+                  const Text(
+                    'Phương thức thanh toán',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+                  ),
+                  const SizedBox(height: 8),
+                  DropdownButtonFormField<String>(
+                    initialValue: _method,
+                    isExpanded: true,
+                    items: [
+                      for (final method in paymentLabels.entries)
+                        DropdownMenuItem(
+                          value: method.key,
+                          child: Text(method.value),
+                        ),
+                    ],
+                    onChanged: _busy
+                        ? null
+                        : (value) => setState(() => _method = value!),
+                  ),
+                  const SizedBox(height: 14),
+                  for (final line in widget.lines)
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(line.product.name),
+                      subtitle: Text(
+                        '${line.product.shop} · ×${line.quantity}',
+                      ),
+                      trailing: Text(money(line.total)),
+                    ),
+                  Totals(items: widget.lines, fees: fees),
+                  const SizedBox(height: 16),
+                  if (_error != null)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: Text(
+                        _error!,
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.error,
+                        ),
                       ),
                     ),
+                  FilledButton(
+                    onPressed: _busy ? null : () => _place(fees),
+                    child: Text(_busy ? 'Đang xử lý…' : 'Đặt hàng'),
                   ),
-                FilledButton(
-                  onPressed: _busy ? null : () => _place(fees),
-                  child: Text(_busy ? 'Đang xử lý…' : 'Đặt hàng'),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

@@ -152,8 +152,8 @@ def process_buyer_verification(db: Session, buyer: User, qr_token: str, notes: s
         old_status=old_status,
         new_status=OrderStatus.DELIVERED_VERIFIED,
         changed_by_user_id=buyer.id,
-        notes=(f"Người mua đã quét tem nhận kiện.{cod_note} Sàn tiếp tục giữ tiền trong thời gian kiểm tra hàng "
-               f"({settings.INSPECTION_DAYS} ngày), sau đó mới giải ngân cho Shop.")
+        notes=(f"Người mua đã nhận kiện.{cod_note} Sàn chuyển tiền cho Shop khi người mua xác nhận "
+               f"đã nhận đúng hàng hoặc hết {settings.INSPECTION_DAYS} ngày kiểm tra mà không có khiếu nại.")
     ))
     db.add(AuditLog(
         event_type="HANDSHAKE_DELIVERY",
@@ -175,9 +175,8 @@ def process_buyer_verification(db: Session, buyer: User, qr_token: str, notes: s
 
     return {
         "success": True,
-        "message": (f"Đã nhận kiện! Tem hợp lệ, đúng đơn và đúng Shop. Hãy mở hộp kiểm tra hàng. "
-                    f"Sàn giữ tiền thêm {settings.INSPECTION_DAYS} ngày: nếu hàng có vấn đề, hãy gửi khiếu nại "
-                    f"trong thời gian này; nếu hàng đúng, bấm 'Đã nhận đúng hàng' để trả tiền cho Shop."),
+        "message": (f"Đã nhận kiện. Sàn giữ tiền để bạn có {settings.INSPECTION_DAYS} ngày kiểm tra hàng. "
+                    "Shop nhận tiền khi bạn bấm “Đã nhận đúng hàng” hoặc hết hạn mà không có khiếu nại."),
         "package_id": package.id,
         "order_id": order.id,
         "status": package.status,
