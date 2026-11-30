@@ -1,8 +1,9 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:http/http.dart' as http;
+import 'package:http/io_client.dart';
 
 import 'api_client.dart';
 import 'cart_state.dart';
@@ -32,7 +33,10 @@ class MartApp extends StatefulWidget {
 
 class _MartAppState extends State<MartApp> {
   final _store = DeviceStore();
-  final _http = http.Client();
+  final _http = IOClient(
+    HttpClient()..connectionTimeout = const Duration(seconds: 10),
+  );
+  final _slowRequests = ValueNotifier<int>(0);
   final _navigator = GlobalKey<NavigatorState>();
   final _messenger = GlobalKey<ScaffoldMessengerState>();
   Uri? _server;
@@ -53,7 +57,12 @@ class _MartAppState extends State<MartApp> {
   void dispose() {
     _cart.dispose();
     _http.close();
+    _slowRequests.dispose();
     super.dispose();
+  }
+
+  void _updateSlowRequests(bool waiting) {
+    if (mounted) _slowRequests.value += waiting ? 1 : -1;
   }
 
   Future<CartState> _loadCart(Uri? server) async {
@@ -102,6 +111,7 @@ class _MartAppState extends State<MartApp> {
             server,
             _http,
             session: session,
+            onSlowRequest: _updateSlowRequests,
             onSessionExpired: session == null
                 ? null
                 : () => _endSession(session, notice: sessionExpired),
@@ -199,6 +209,7 @@ class _MartAppState extends State<MartApp> {
             final session = await MarketApi(
               server,
               _http,
+              onSlowRequest: _updateSlowRequests,
             ).login(email, password, driverOnly: false);
             await _saveSession(session);
             if (context.mounted) Navigator.pop(context, true);
@@ -295,7 +306,32 @@ class _MartAppState extends State<MartApp> {
       changePassword: _changePassword,
       logout: _logout,
       settings: _openSettings,
-      child: child!,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(child: child!),
+          ValueListenableBuilder(
+            valueListenable: _slowRequests,
+            builder: (context, count, _) {
+              if (count == 0) return const SizedBox.shrink();
+              return Material(
+                color: Theme.of(context).colorScheme.primaryContainer,
+                child: SafeArea(
+                  top: false,
+                  minimum: const EdgeInsets.all(12),
+                  child: Semantics(
+                    liveRegion: true,
+                    child: const Text(
+                      serverStarting,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ],
+      ),
     ),
     home: _home(),
   );

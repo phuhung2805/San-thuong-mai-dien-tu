@@ -21,7 +21,9 @@ class ServerScreen extends StatefulWidget {
 
 class _ServerScreenState extends State<ServerScreen> {
   final _form = GlobalKey<FormState>();
-  late final _address = TextEditingController(text: widget.current?.toString());
+  late final _address = TextEditingController(
+    text: widget.current?.toString() ?? defaultServerAddress,
+  );
   bool _checking = false;
   bool _saving = false;
   String? _message;
@@ -40,7 +42,8 @@ class _ServerScreenState extends State<ServerScreen> {
     setState(() {
       _checking = !save;
       _saving = save;
-      _message = null;
+      _error = false;
+      _message = !save && server.scheme == 'https' ? serverStarting : null;
     });
     try {
       if (save) {
@@ -92,7 +95,7 @@ class _ServerScreenState extends State<ServerScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Icon(
-                        Icons.wifi_rounded,
+                        Icons.public,
                         size: 52,
                         color: theme.colorScheme.primary,
                       ),
@@ -106,7 +109,8 @@ class _ServerScreenState extends State<ServerScreen> {
                       ),
                       const SizedBox(height: 10),
                       const Text(
-                        'Kết nối điện thoại cùng Wi-Fi với máy chạy máy chủ, rồi nhập địa chỉ IP của máy đó.',
+                        'Máy chủ công khai mặc định là $defaultServerAddress. '
+                        'Khi trình diễn trên mạng nội bộ, bạn có thể dùng địa chỉ như http://192.168.1.10:8000.',
                       ),
                       const SizedBox(height: 22),
                       TextFormField(
@@ -117,20 +121,36 @@ class _ServerScreenState extends State<ServerScreen> {
                         keyboardType: TextInputType.url,
                         decoration: const InputDecoration(
                           labelText: 'Địa chỉ máy chủ',
-                          hintText: 'http://192.168.1.10:8000',
+                          hintText: defaultServerAddress,
                           prefixIcon: Icon(Icons.link),
                         ),
                         validator: (value) =>
                             parseServerAddress(value ?? '') == null
-                            ? 'Nhập địa chỉ dạng http://192.168.1.10:8000.'
+                            ? 'Nhập địa chỉ máy chủ bắt đầu bằng https:// hoặc http://.'
                             : null,
                         onChanged: (_) {
                           if (_message != null) setState(() => _message = null);
                         },
                       ),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: TextButton(
+                          onPressed: _checking || _saving
+                              ? null
+                              : () => setState(() {
+                                  _address.text = defaultServerAddress;
+                                  _form.currentState!.validate();
+                                  _message = null;
+                                }),
+                          child: const Text('Dùng máy chủ mặc định'),
+                        ),
+                      ),
                       if (_message case final message?) ...[
                         const SizedBox(height: 16),
-                        MessagePanel(message, error: _error),
+                        Semantics(
+                          liveRegion: true,
+                          child: MessagePanel(message, error: _error),
+                        ),
                       ],
                       const SizedBox(height: 20),
                       OutlinedButton.icon(

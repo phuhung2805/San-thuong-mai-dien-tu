@@ -1,6 +1,9 @@
+import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:binh_an_mart/api_client.dart';
+import 'package:binh_an_mart/market_api.dart';
 import 'package:binh_an_mart/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -213,41 +216,144 @@ void main() {
     ]);
   });
 
-  test('Thông báo rõ khi mất kết nối hoặc máy chủ phản hồi quá chậm', () async {
-    final offline = DriverApi(
-      server,
-      MockClient((request) async {
-        throw http.ClientException('Mất kết nối', request.url);
-      }),
-    );
-    await expectLater(
-      offline.checkHealth(),
-      throwsA(
-        isA<ApiException>().having(
-          (error) => error.message,
-          'kết nối',
-          contains('Wi-Fi'),
+  for (final failure in [
+    const SocketException('Failed host lookup'),
+    http.ClientException('Connection refused'),
+  ]) {
+    test('Báo lỗi Internet ngay và không thử lại khi gặp $failure', () async {
+      var attempts = 0;
+      final api = DriverApi(
+        Uri.parse(defaultServerAddress),
+        MockClient((_) async {
+          attempts++;
+          throw failure;
+        }),
+      );
+      await expectLater(
+        api.checkHealth(),
+        throwsA(
+          isA<ApiException>().having(
+            (error) => error.message,
+            'kết nối',
+            contains('Kiểm tra kết nối Internet'),
+          ),
         ),
-      ),
-    );
+      );
+      expect(attempts, 1);
+    });
+  }
 
-    final slow = DriverApi(
-      server,
-      MockClient((_) async {
-        await Future<void>.delayed(const Duration(milliseconds: 35));
-        return reply({'status': 'healthy'});
+  testWidgets('Kiểm tra máy chủ chờ được 60 giây để Render khởi động', (
+    tester,
+  ) async {
+    final response = Completer<http.Response>();
+    var attempts = 0;
+    final events = <bool>[];
+    final api = DriverApi(
+      Uri.parse(defaultServerAddress),
+      MockClient((_) {
+        attempts++;
+        return response.future;
       }),
-      timeout: const Duration(milliseconds: 1),
+      onSlowRequest: events.add,
     );
-    await expectLater(
-      slow.checkHealth(),
+    final health = api.checkHealth();
+    await tester.pump(const Duration(seconds: 60));
+    expect(attempts, 1);
+    expect(events, [true]);
+    response.complete(reply({'status': 'healthy'}));
+    await health;
+    expect(events, [true, false]);
+  });
+
+  testWidgets('GET thử lại một lần sau khi hết thời gian chờ', (tester) async {
+    final requests = <http.Request>[];
+    final api = MarketApi(
+      Uri.parse(defaultServerAddress),
+      MockClient((request) async {
+        requests.add(request);
+        return requests.length == 1
+            ? Completer<http.Response>().future
+            : reply({'items': []});
+      }),
+      session: driver,
+    );
+    final result = api.get('/api/products', query: {'page': '1'});
+    await tester.pump(const Duration(seconds: 69));
+    expect(requests, hasLength(1));
+    await tester.pump(const Duration(seconds: 1));
+    expect(await result, {'items': []});
+    expect(requests, hasLength(2));
+    expect(requests.last.method, 'GET');
+    expect(requests.last.url, requests.first.url);
+    expect(requests.last.headers['authorization'], 'Bearer token-demo');
+  });
+
+  testWidgets('Kiểm tra kết nối báo lỗi sau hai lần hết thời gian chờ', (
+    tester,
+  ) async {
+    var attempts = 0;
+    final api = DriverApi(
+      Uri.parse(defaultServerAddress),
+      MockClient((_) {
+        attempts++;
+        return Completer<http.Response>().future;
+      }),
+    );
+    final failure = expectLater(
+      api.checkHealth(),
       throwsA(
         isA<ApiException>().having(
           (error) => error.message,
           'quá hạn',
-          contains('quá chậm'),
+          contains('Kiểm tra kết nối Internet'),
         ),
       ),
     );
+    await tester.pump(const Duration(seconds: 82));
+    await failure;
+    expect(attempts, 2);
+  });
+
+  testWidgets('Đăng nhập chờ được 60 giây và chỉ gửi một lần', (tester) async {
+    final response = Completer<http.Response>();
+    var attempts = 0;
+    final api = DriverApi(
+      Uri.parse(defaultServerAddress),
+      MockClient((_) {
+        attempts++;
+        return response.future;
+      }),
+    );
+    final login = api.login('shipper@fastship.vn', 'Password123!');
+    await tester.pump(const Duration(seconds: 60));
+    response.complete(reply(driver.toJson()));
+    expect((await login).token, driver.token);
+    expect(attempts, 1);
+  });
+
+  testWidgets('POST hết thời gian chờ không được gửi lại', (tester) async {
+    var attempts = 0;
+    final api = DriverApi(
+      Uri.parse(defaultServerAddress),
+      MockClient((_) {
+        attempts++;
+        return Completer<http.Response>().future;
+      }),
+      session: driver,
+    );
+    final failure = expectLater(
+      api.pickup('demo'),
+      throwsA(
+        isA<ApiException>().having(
+          (error) => error.message,
+          'xác nhận kết quả',
+          contains('kiểm tra kết quả trước khi thử lại'),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(seconds: 82));
+    await failure;
+    expect(attempts, 1);
   });
 }

@@ -16,6 +16,11 @@ class ApiException implements Exception {
 
 const sessionExpired =
     'Phiên đăng nhập đã hết hiệu lực. Vui lòng đăng nhập lại.';
+const defaultServerAddress = 'https://binh-an-mart.onrender.com';
+const serverStarting = 'Máy chủ đang khởi động, có thể mất tới 1 phút…';
+
+const _shortTimeout = Duration(seconds: 12);
+const _wakeTimeout = Duration(seconds: 70);
 
 Uri? parseServerAddress(String input) {
   final uri = Uri.tryParse(input.trim());
@@ -39,13 +44,16 @@ class DriverApi {
     this.client, {
     this.session,
     this.onSessionExpired,
-    this.timeout = const Duration(seconds: 12),
-  });
+    this.onSlowRequest,
+    Duration? timeout,
+  }) : timeout =
+           timeout ?? (server.scheme == 'https' ? _wakeTimeout : _shortTimeout);
 
   final Uri server;
   final http.Client client;
   final DriverSession? session;
   final void Function()? onSessionExpired;
+  final void Function(bool waiting)? onSlowRequest;
   final Duration timeout;
 
   Future<void> checkHealth() async {
@@ -116,25 +124,57 @@ class DriverApi {
     http.MultipartFile? file,
   }) async {
     final uri = server.replace(path: path, queryParameters: query);
-    final request = file == null
-        ? http.Request(method, uri)
-        : (http.MultipartRequest(method, uri)..files.add(file));
-    request.followRedirects = false;
-    request.headers['Accept'] = 'application/json';
-    final token = session?.token;
-    if (authenticated && token != null) {
-      request.headers['Authorization'] = 'Bearer $token';
-    }
-    if (body != null && request is http.Request) {
-      request.headers['Content-Type'] = 'application/json; charset=utf-8';
-      request.body = jsonEncode(body);
-    }
-
-    try {
-      final response = await client
+    Future<http.Response> send(Duration limit) {
+      final abort = Completer<void>();
+      final http.BaseRequest request = file == null
+          ? http.AbortableRequest(method, uri, abortTrigger: abort.future)
+          : (http.AbortableMultipartRequest(
+              method,
+              uri,
+              abortTrigger: abort.future,
+            )..files.add(file));
+      request.followRedirects = false;
+      request.headers['Accept'] = 'application/json';
+      final token = session?.token;
+      if (authenticated && token != null) {
+        request.headers['Authorization'] = 'Bearer $token';
+      }
+      if (body != null && request is http.Request) {
+        request.headers['Content-Type'] = 'application/json; charset=utf-8';
+        request.body = jsonEncode(body);
+      }
+      return client
           .send(request)
           .then(http.Response.fromStream)
-          .timeout(timeout);
+          .timeout(
+            limit,
+            onTimeout: () {
+              abort.complete();
+              throw TimeoutException('API request timed out', limit);
+            },
+          );
+    }
+
+    final connectionHint = server.scheme == 'https'
+        ? 'Kiểm tra kết nối Internet'
+        : 'Kiểm tra kết nối mạng nội bộ';
+    final slowCallback = onSlowRequest;
+    var slow = false;
+    final slowTimer = server.scheme == 'https' && slowCallback != null
+        ? Timer(const Duration(seconds: 4), () {
+            slow = true;
+            slowCallback(true);
+          })
+        : null;
+
+    try {
+      http.Response response;
+      try {
+        response = await send(timeout);
+      } on TimeoutException {
+        if (method != 'GET' || file != null) rethrow;
+        response = await send(_shortTimeout);
+      }
       if (response.statusCode == 401 && authenticated) {
         onSessionExpired?.call();
         throw const ApiException(sessionExpired, statusCode: 401);
@@ -146,22 +186,28 @@ class DriverApi {
     } on TimeoutException {
       final message = authenticated && method == 'POST'
           ? 'Máy chủ phản hồi chậm. Hãy tải lại danh sách để kiểm tra kết quả trước khi thử lại.'
-          : 'Máy chủ phản hồi quá chậm. Hãy kiểm tra Wi-Fi và thử lại.';
+          : 'Máy chủ phản hồi quá chậm. $connectionHint và thử lại.';
       throw ApiException(message);
-    } on SocketException {
-      throw const ApiException(_connectionMessage);
-    } on http.ClientException {
-      throw const ApiException(_connectionMessage);
     } on FormatException {
       throw const ApiException(_invalidResponse);
     } on TypeError {
       throw const ApiException(_invalidResponse);
+    } catch (error) {
+      if (error is SocketException ||
+          error is http.ClientException ||
+          error is TlsException) {
+        throw ApiException(
+          'Không kết nối được máy chủ. $connectionHint và địa chỉ máy chủ.',
+        );
+      }
+      rethrow;
+    } finally {
+      slowTimer?.cancel();
+      if (slow) slowCallback!(false);
     }
   }
 }
 
-const _connectionMessage =
-    'Không kết nối được máy chủ. Hãy kiểm tra Wi-Fi và địa chỉ máy chủ.';
 const _invalidResponse = 'Máy chủ trả về dữ liệu không hợp lệ.';
 
 ApiException _responseError(http.Response response) {

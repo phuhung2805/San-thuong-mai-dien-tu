@@ -9,6 +9,7 @@ class MarketApi extends DriverApi {
     super.client, {
     super.session,
     super.onSessionExpired,
+    super.onSlowRequest,
   });
 
   static const location = {'buyer_lat': '21.0360', 'buyer_lon': '105.7950'};
