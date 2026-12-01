@@ -513,6 +513,6 @@ Bảng 4.5 của báo cáo v4 ghi phép đo ngày 30/11/2026 trên Intel Core i5
 
 **B5. Câu hỏi — Lỗi nào em tìm ra ở lần rà soát cuối?**
 
-**Trả lời gợi ý.** Từ chối gian hàng lại chuyển nhầm sang tạm khoá và người bán không gửi lại được hồ sơ; đặt hàng với địa chỉ trống vẫn được; tìm không dấu không ra kết quả. Ngoài ra web hiện [object Object] khi máy chủ báo lỗi dữ liệu và ứng dụng kiểm tra số điện thoại khác máy chủ. Tất cả đã sửa và có test đi kèm (báo cáo v6, bảng 4.4, mục 26–31).
+**Trả lời gợi ý.** Từ chối gian hàng lại chuyển nhầm sang tạm khoá và người bán không gửi lại được hồ sơ; đặt hàng với địa chỉ trống vẫn được; tìm không dấu không ra kết quả. Ngoài ra web hiện [object Object] khi máy chủ báo lỗi dữ liệu và ứng dụng kiểm tra số điện thoại khác máy chủ. Khi đo lại hiệu năng, em còn thấy danh sách sản phẩm chậm đi (P95 khoảng 716 ms) vì máy chủ dựng đủ dữ liệu cho mọi sản phẩm rồi mới cắt trang; sửa xong còn khoảng 106 ms. Tất cả đã sửa và có test đi kèm (báo cáo v6, bảng 4.4, mục 26–32).
 
 **Mở code ở đâu.** `tests/test_seller_portal.py, tests/test_search_and_checkout_input.py`

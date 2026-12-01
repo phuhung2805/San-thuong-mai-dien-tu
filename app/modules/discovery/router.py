@@ -1,5 +1,6 @@
 import json
 import re
+from types import SimpleNamespace
 from typing import List, Optional
 from fastapi import APIRouter, Depends, Query, HTTPException, Response
 from sqlalchemy.orm import Session, joinedload, selectinload
@@ -174,28 +175,11 @@ def search_and_discover_products(
         if not matching_prices:
             continue
         price = min(matching_prices)
-
-        results.append(ProductResponse(
-            id=p.id,
-            shop_id=p.shop_id,
-            name=p.name,
-            description=p.description,
-            price=price,
-            original_price=p.original_price,
-            discount_percent=discount_percent(p, price),
-            stock_quantity=stock,
-            sold_count=p.sold_count or 0,
-            category=p.category,
-            category_id=p.category_id,
-            variants=p.variants,
-            images=p.images,
+        # Keep only what filtering and sorting need; the full response is built for the requested page only.
+        results.append(SimpleNamespace(
+            product=p, shop=shop, price=price, discount_percent=discount_percent(p, price), stock_quantity=stock,
+            sold_count=p.sold_count or 0, distance_km=dist, avg_rating=avg_rating, review_count=review_count,
             images_list=images_list,
-            shop_name=shop.shop_name if shop else None,
-            shop_location=shop_location(shop.address) if shop else None,
-            distance_km=dist,
-            avg_rating=avg_rating,
-            review_count=review_count,
-            low_stock_warning=(stock <= 5)
         ))
 
     if on_sale:
@@ -215,6 +199,17 @@ def search_and_discover_products(
     elif sort_by == "rating_desc":
         results.sort(key=lambda x: x.avg_rating, reverse=True)
 
+    def build(r):
+        p, shop = r.product, r.shop
+        return ProductResponse(
+            id=p.id, shop_id=p.shop_id, name=p.name, description=p.description, price=r.price,
+            original_price=p.original_price, discount_percent=r.discount_percent, stock_quantity=r.stock_quantity,
+            sold_count=r.sold_count, category=p.category, category_id=p.category_id, variants=p.variants,
+            images=p.images, images_list=r.images_list, shop_name=shop.shop_name if shop else None,
+            shop_location=shop_location(shop.address) if shop else None, distance_km=r.distance_km,
+            avg_rating=r.avg_rating, review_count=r.review_count, low_stock_warning=(r.stock_quantity <= 5),
+        )
+
     total_count = len(results)
     response.headers["X-Total-Count"] = str(total_count)
     response.headers["Access-Control-Expose-Headers"] = "X-Total-Count, X-Total-Pages, X-Current-Page, X-Page-Size"
@@ -227,9 +222,9 @@ def search_and_discover_products(
 
         start_idx = (page - 1) * limit
         end_idx = start_idx + limit
-        return results[start_idx:end_idx]
+        return [build(r) for r in results[start_idx:end_idx]]
 
-    return results
+    return [build(r) for r in results]
 
 @router.get("/waybill/{order_id}")
 def generate_privacy_waybill(

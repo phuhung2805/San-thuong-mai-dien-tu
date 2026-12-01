@@ -59,6 +59,8 @@ def main():
         results["GET /api/products/{id} (chi tiết)"] = timed(lambda: client.get(f"/api/products/{product_id}"))
         results["GET /api/discovery/products (trang 30 sản phẩm)"] = timed(
             lambda: client.get("/api/discovery/products?page=1&limit=30&sort_by=sold_desc"), repeat=30)
+        results["GET /api/discovery/products?q=dien thoai (tìm không dấu)"] = timed(
+            lambda: client.get("/api/discovery/products?q=dien%20thoai&page=1&limit=30"), repeat=30)
         results["POST /api/orders/shipping-quote"] = timed(
             lambda: client.post("/api/orders/shipping-quote", json={"product_ids": [product_id]}))
         results["POST /api/auth/login (bcrypt)"] = timed(
@@ -73,6 +75,7 @@ def main():
             res = client.post("/api/orders/checkout", json=checkout_body, headers=buyer)
             res.raise_for_status()
             order_id = res.json()["orders"][0]["order_id"]
+            client.post(f"/api/shop/orders/{order_id}/confirm", headers=shop).raise_for_status()
             token = client.post(f"/api/shop/orders/{order_id}/pack", headers=shop).json()["qr_code_data"]
             client.post("/api/shipper/handshake-pickup", json={"qr_token": token}, headers=shipper).raise_for_status()
             tokens.append(token)
