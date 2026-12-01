@@ -14,6 +14,12 @@ class ApiException implements Exception {
   final bool isTamper;
 }
 
+class OtpRequired implements Exception {
+  const OtpRequired(this.token);
+
+  final String token;
+}
+
 const sessionExpired =
     'Phiên đăng nhập đã hết hiệu lực. Vui lòng đăng nhập lại.';
 const defaultServerAddress = 'https://binh-an-mart.onrender.com';
@@ -78,7 +84,7 @@ class DriverApi {
     final session = await request(
       'POST',
       '/api/auth/login',
-      (json) => DriverSession.fromJson(json as Map<String, dynamic>),
+      _loginSession,
       authenticated: false,
       body: {'email': email, 'password': password},
     );
@@ -86,6 +92,22 @@ class DriverApi {
       throw const ApiException('Vui lòng đăng nhập bằng tài khoản tài xế.');
     }
     return session;
+  }
+
+  Future<DriverSession> loginOtp(String token, String code) => request(
+    'POST',
+    '/api/auth/login/otp',
+    _loginSession,
+    authenticated: false,
+    body: {'otp_token': token, 'code': code},
+  );
+
+  DriverSession _loginSession(dynamic json) {
+    final response = json as Map<String, dynamic>;
+    if (response['otp_required'] == true) {
+      throw OtpRequired(response['otp_token'] as String);
+    }
+    return DriverSession.fromJson(response);
   }
 
   Future<List<DeliveryPackage>> packages(PackageFilter filter) => request(
@@ -216,6 +238,13 @@ ApiException _responseError(http.Response response) {
     final body = jsonDecode(utf8.decode(response.bodyBytes));
     if (body is Map && body['detail'] is String) {
       detail = body['detail'] as String;
+    } else if (body is Map && body['detail'] is List) {
+      // FastAPI validation errors: [{"msg": "Value error, ..."}, ...]
+      final messages = (body['detail'] as List)
+          .whereType<Map>()
+          .map((e) => '${e['msg'] ?? ''}'.replaceFirst('Value error, ', ''))
+          .where((m) => m.isNotEmpty);
+      if (messages.isNotEmpty) detail = messages.join(' ');
     }
   } on FormatException {
     // Máy chủ có thể trả trang lỗi thay cho JSON.

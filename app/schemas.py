@@ -1,6 +1,7 @@
 import datetime
+import re
 from typing import List, Literal, Optional
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, EmailStr, Field, field_validator
 
 # ----------------- Auth & User Schemas -----------------
 class UserRegister(BaseModel):
@@ -22,6 +23,19 @@ class TokenResponse(BaseModel):
     email: str
     full_name: str
 
+class OtpRequired(BaseModel):
+    otp_required: Literal[True] = True
+    otp_token: str
+
+class OtpCode(BaseModel):
+    code: str = Field(pattern=r"^[0-9]{6}$")
+
+class OtpLogin(OtpCode):
+    otp_token: str
+
+class OtpDisable(OtpCode):
+    password: str
+
 class UserResponse(BaseModel):
     id: int
     email: str
@@ -29,6 +43,7 @@ class UserResponse(BaseModel):
     phone: Optional[str] = None
     role: str
     fraud_score: int
+    totp_enabled: bool = False
     created_at: datetime.datetime
 
     class Config:
@@ -61,19 +76,41 @@ class ShopResponse(BaseModel):
     latitude: float
     longitude: float
     commission_rate: float
-    wallet_balance: float
+    description: Optional[str] = None
+    phone: Optional[str] = None
+    logo: Optional[str] = None
+    status: str
+    reject_reason: Optional[str] = None
 
     class Config:
         from_attributes = True
 
 # ----------------- Product Schemas -----------------
+class VariantInput(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+    price: float = Field(gt=0, allow_inf_nan=False)
+    stock: int = Field(ge=0, le=2_147_483_647)
+    sku: str = Field(min_length=1, max_length=80)
+
+class VariantResponse(VariantInput):
+    id: int
+
+    class Config:
+        from_attributes = True
+
+class VariantEdit(VariantInput):
+    expected_stock: Optional[int] = Field(default=None, ge=0)
+
 class ProductCreate(BaseModel):
     name: str
     description: Optional[str] = None
-    price: float = Field(..., gt=0)
-    stock_quantity: int = Field(..., ge=0)
+    price: float = Field(..., gt=0, allow_inf_nan=False)
+    stock_quantity: int = Field(..., ge=0, le=2_147_483_647)
     category: str
+    category_id: Optional[int] = None
     images: Optional[str] = None # JSON array string or comma separated URLs
+    original_price: Optional[float] = Field(default=None, gt=0, allow_inf_nan=False)
+    is_visible: bool = True
 
 class ProductResponse(BaseModel):
     id: int
@@ -86,6 +123,8 @@ class ProductResponse(BaseModel):
     stock_quantity: int
     sold_count: int = 0
     category: str
+    category_id: Optional[int] = None
+    variants: List[VariantResponse] = []
     images: Optional[str] = None
     images_list: List[str] = []
     shop_name: Optional[str] = None
@@ -94,6 +133,7 @@ class ProductResponse(BaseModel):
     avg_rating: float = 0.0
     review_count: int = 0
     low_stock_warning: bool = False
+    is_visible: bool = True
 
     class Config:
         from_attributes = True
@@ -101,12 +141,36 @@ class ProductResponse(BaseModel):
 # ----------------- Cart & Checkout Schemas -----------------
 class CartItemInput(BaseModel):
     product_id: int
+    variant_id: Optional[int] = None
     quantity: int = Field(..., gt=0)
 
-class CheckoutRequest(BaseModel):
+class VoucherSelection(BaseModel):
     items: List[CartItemInput]
-    shipping_address: str
-    phone: str
+    platform_voucher: Optional[str] = Field(default=None, max_length=40)
+    shop_vouchers: dict[int, str] = Field(default_factory=dict)
+
+VN_PHONE = r"^(0|\+84)(3|5|7|8|9)\d{8}$"
+
+
+class CheckoutRequest(VoucherSelection):
+    shipping_address: str = Field(..., min_length=10, max_length=255)
+    phone: str = Field(..., max_length=20)
+
+    @field_validator("shipping_address")
+    @classmethod
+    def address_not_blank(cls, value):
+        value = " ".join(value.split())
+        if len(value) < 10:
+            raise ValueError("Vui lòng nhập địa chỉ nhận hàng đầy đủ (số nhà, đường, phường/xã, tỉnh/thành).")
+        return value
+
+    @field_validator("phone")
+    @classmethod
+    def vietnamese_phone(cls, value):
+        digits = re.sub(r"[\s.\-]", "", value)
+        if not re.fullmatch(VN_PHONE, digits):
+            raise ValueError("Số điện thoại không hợp lệ (10 số, bắt đầu bằng 0).")
+        return digits
     buyer_latitude: Optional[float] = 21.0300
     buyer_longitude: Optional[float] = 105.8500
     payment_method: Literal["COD", "WALLET_ESCROW", "VNPAY_ESCROW", "MOMO_ESCROW"] = "WALLET_ESCROW"
@@ -256,8 +320,9 @@ class ReviewCreate(BaseModel):
     product_id: int
     order_id: int
     rating: int = Field(..., ge=1, le=5)
-    comment: Optional[str] = None
-    media_urls: Optional[str] = None
+    comment: Optional[str] = Field(default=None, max_length=3000)
+    media_urls: Optional[str] = Field(default=None, max_length=6000)
+    photo_urls: Optional[List[str]] = Field(default=None, max_length=3)
 
 class ReviewResponse(BaseModel):
     id: int
@@ -268,6 +333,8 @@ class ReviewResponse(BaseModel):
     rating: int
     comment: Optional[str] = None
     media_urls: Optional[str] = None
+    photo_urls: List[str] = []
+    moderation_status: str = "PUBLIC"
     is_verified_purchase: bool
     created_at: datetime.datetime
 
@@ -282,7 +349,6 @@ class ShopDetail(BaseModel):
     latitude: float
     longitude: float
     commission_rate: float
-    wallet_balance: Optional[float] = None
 
     class Config:
         from_attributes = True
@@ -298,6 +364,9 @@ class ProductDetailResponse(BaseModel):
     stock_quantity: int
     sold_count: int = 0
     category: str
+    category_id: Optional[int] = None
+    subcategory: Optional[str] = None
+    variants: List[VariantResponse] = []
     images: Optional[str] = None
     images_list: List[str] = []
     shop_info: Optional[ShopDetail] = None

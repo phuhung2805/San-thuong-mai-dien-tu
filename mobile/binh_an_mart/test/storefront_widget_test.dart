@@ -109,9 +109,12 @@ void main() {
           const CartScreen(),
           cart,
           MockClient(
-            (_) async => reply([
-              {'shop_id': 2, 'shipping_fee': 20000},
-            ]),
+            (request) async =>
+                request.url.path == '/api/orders/cart-availability'
+                ? reply([sample['id']])
+                : reply([
+                    {'shop_id': 2, 'shipping_fee': 20000},
+                  ]),
           ),
         ),
       );

@@ -14,11 +14,12 @@ Em chào cô. Em là Nguyễn Phú Hưng, lớp K59KMT.K01. Đề tài của em 
 
 Giải pháp của em gắn việc giao kiện với việc trả tiền cho gian hàng. Khi đặt hàng trả trước, sàn ghi nhận khoản ký quỹ. Khi shop đóng gói, máy chủ tạo một tem QR chứa mã xác thực HMAC-SHA256. Tài xế quét tem ở kho để nhận kiện. Khách kiểm tra tem để đối chiếu đúng đơn, đúng shop và số tiền thu hộ. Sau khi khách xác nhận nhận kiện, sàn vẫn giữ tiền trong ba ngày để khách mở hộp kiểm tra. Khách có thể xác nhận sớm để shop nhận tiền, hoặc gửi khiếu nại để quản trị viên xử lý.
 
-Bản mẫu có website, API FastAPI và ứng dụng Android Flutter dùng chung cho người mua, gian hàng và tài xế. Quản trị viên dùng web. Em có thể trình diễn một đơn hàng từ lúc đặt đến lúc ví shop tăng, và cho thấy hệ thống từ chối một mã tem sai. Báo cáo ghi nhận 61 ca kiểm thử backend đạt với độ phủ 88%. Giới hạn chính là tem chỉ xác thực mã trên kiện, còn nội dung trong hộp phải được người mua kiểm tra. Thanh toán và vận chuyển đều được mô phỏng.
+Bản mẫu có website, API FastAPI và ứng dụng Android Flutter dùng chung cho người mua, gian hàng và tài xế. Quản trị viên dùng web. Em có thể trình diễn một đơn hàng từ lúc đặt đến lúc ví shop tăng, và cho thấy hệ thống từ chối một mã tem sai. Báo cáo ghi nhận 108 ca kiểm thử backend đạt với độ phủ 91%, và kiểm thử hệ thống 10 phân hệ đạt 154/154 tình huống. Giới hạn chính là tem chỉ xác thực mã trên kiện, còn nội dung trong hộp phải được người mua kiểm tra. Thanh toán và vận chuyển đều được mô phỏng.
 
 ## Sơ đồ nhanh luồng nghiệp vụ
 
 - **Đặt hàng** → nhóm món theo shop, chụp lại đơn giá, trừ tồn kho. Trả trước giả lập → đơn `PAID_ESCROW`, ký quỹ `HELD`. COD → đơn `PENDING`, ký quỹ `AWAITING_COD`.
+- **Làm sao tránh tạo 2 đơn khi bấm 2 lần?** Khi bắt đầu xử lý, ứng dụng đặt cờ đang gửi và vô hiệu hóa nút “Đặt hàng”. Nếu người mua bấm lần nữa trong lúc chờ, ứng dụng bỏ qua thao tác đó và chỉ gửi một yêu cầu tạo đơn.
 - **Shop đóng gói và in tem QR** → đơn `PACKED`, kiện `CREATED`. **Tài xế quét lấy hàng** → kiện `PICKED_UP`, đơn `IN_TRANSIT`, gán tài xế.
 - **Khách kiểm tra tem** → xem đơn, shop, món và số tiền thu hộ. Bước này giữ nguyên trạng thái đơn và tiền. **Khách xác nhận nhận kiện** → kiện `DELIVERED`, đơn `DELIVERED_VERIFIED`, COD chuyển `AWAITING_COD` → `HELD`, bắt đầu hạn kiểm tra.
 - **Kiểm tra hàng trong 3 ngày mặc định** → khách bấm **Đã nhận đúng hàng** hoặc máy chủ xử lý khi đến hạn → ký quỹ `RELEASED`, đơn `COMPLETED`, cộng tiền ròng vào ví shop sau khi trừ phí.
@@ -288,15 +289,15 @@ Bản mẫu có website, API FastAPI và ứng dụng Android Flutter dùng chun
 
 ### F Kiểm thử
 
-**38. Câu hỏi — Bộ 61 ca pytest được chia thế nào?**
+**38. Câu hỏi — Bộ 108 ca pytest được chia thế nào?**
 
-**Trả lời gợi ý.** Có 1 ca đầu cuối đi qua bốn vai trò, 11 ca giao nhận và xác thực tem, 37 ca hồi quy bảo mật và nghiệp vụ. Còn 9 ca API cửa hàng, 2 ca catalog và 1 ca seed bổ sung. Một hàm có thể sinh nhiều ca do pytest chạy với nhiều bộ tham số. Cấu hình kiểm thử trỏ sang SQLite tạm vì script seed cơ bản có thao tác xóa bảng.
+**Trả lời gợi ý.** Có 1 ca đầu cuối đi qua bốn vai trò, 11 ca giao nhận và xác thực tem, 37 ca hồi quy bảo mật và nghiệp vụ. Còn 9 ca API cửa hàng, 9 ca catalog, 1 ca seed bổ sung, 14 ca tính năng mới (OTP, danh mục, biến thể, voucher, hỏi đáp), 13 ca kênh người bán và 13 ca tìm kiếm không dấu và kiểm tra dữ liệu đặt hàng. Một hàm có thể sinh nhiều ca do pytest chạy với nhiều bộ tham số. Cấu hình kiểm thử trỏ sang SQLite tạm vì script seed cơ bản có thao tác xóa bảng.
 
 **Mở code ở đâu.** `conftest.py:6`, `test_system_flow.py:test_full_e2e_security_and_escrow_flow` và `tests/test_security_regressions.py:test_upload_rejects_non_images_and_oversized_files`.
 
-**39. Câu hỏi — Độ phủ 88% nghĩa là gì?**
+**39. Câu hỏi — Độ phủ 91% nghĩa là gì?**
 
-**Trả lời gợi ý.** Báo cáo đo phần mã Python trong thư mục app, với 2.165 câu lệnh tính độ phủ và 261 câu lệnh chưa được chạy trong các ca đo. Tỷ lệ phần được chạy làm tròn là 88%. Một dòng được chạy vẫn có thể xử lý sai, nên em nhìn thêm các kiểm tra kết quả cụ thể. Con số này dành cho backend trong lần đo của báo cáo.
+**Trả lời gợi ý.** Báo cáo đo phần mã Python trong thư mục app, với 3.284 câu lệnh tính độ phủ và 289 câu lệnh chưa được chạy trong các ca đo. Tỷ lệ phần được chạy làm tròn là 91%. Một dòng được chạy vẫn có thể xử lý sai, nên em nhìn thêm các kiểm tra kết quả cụ thể. Con số này dành cho backend trong lần đo của báo cáo.
 
 **Mở code ở đâu.** `test_system_flow.py:test_full_e2e_security_and_escrow_flow`. Xem thêm báo cáo v4 bảng 4.1.
 
@@ -312,9 +313,9 @@ Bản mẫu có website, API FastAPI và ứng dụng Android Flutter dùng chun
 
 **Mở code ở đâu.** `app/modules/auth/router.py:forgot_password_request` và `tests/test_security_regressions.py:test_forgot_password_response_does_not_contain_token`. Có thể mở commit `58b297f`.
 
-**42. Câu hỏi — 28 ca Flutter kiểm tra phần nào?**
+**42. Câu hỏi — 54 ca Flutter kiểm tra phần nào?**
 
-**Trả lời gợi ý.** Bộ này kiểm tra API client, đọc dữ liệu, giỏ và thao tác mua hàng, màn đăng nhập, giao hàng và giao diện cửa hàng. Ca giao hàng được lặp ở hai bề rộng màn hình. Một số ca dùng HTTP giả lập để kiểm nội dung yêu cầu và phản ứng của UI. Em vẫn chạy demo trên điện thoại để kiểm tra kết nối và camera thực.
+**Trả lời gợi ý.** Bộ này kiểm tra API client, mô hình dữ liệu, giỏ hàng, đăng nhập, giao nhận, kết nối máy chủ và giao diện cửa hàng. Trong đó có 7 ca về màn hình Thanh toán và lưu địa chỉ, gồm điền sẵn, kiểm tra dữ liệu và chặn bấm “Đặt hàng” hai lần. Ca giao hàng được lặp ở hai bề rộng màn hình. Một số ca dùng HTTP giả lập để kiểm nội dung yêu cầu và phản ứng của UI. Em vẫn chạy demo trên điện thoại để kiểm tra kết nối và camera thực.
 
 **Mở code ở đâu.** `mobile/binh_an_mart/test/api_client_test.dart:main`, `mobile/binh_an_mart/test/packages_screen_test.dart:main` và `mobile/binh_an_mart/test/storefront_widget_test.dart:main`.
 
@@ -456,10 +457,10 @@ Trong thẻ đơn thuộc **Kiểm tra hàng**, chỉ hạn đang hiển thị v
 
 | Chỉ số | Giá trị và căn cứ |
 | --- | --- |
-| Pytest | **61 ca** sau khi tính tham số hóa. Báo cáo v4 bảng 4.1 ghi 61 đạt. |
-| Coverage backend | **88%**, 2.165 câu lệnh, 261 chưa phủ. Báo cáo v4 bảng 4.1. |
+| Pytest | **108 ca** sau khi tính tham số hóa. Báo cáo v6 bảng 4.1 ghi 108 đạt. |
+| Coverage backend | **91%**, 3.284 câu lệnh, 289 chưa phủ. Báo cáo v6 bảng 4.1. |
 | Nhóm lỗi | **25 nhóm đã phát hiện và khắc phục** theo báo cáo v4 mục 4.3.3. Một nhóm có thể bao gồm nhiều lỗi. |
-| Flutter | **28 ca** theo mã test, gồm 12 API client, 1 đăng nhập, 5 nghiệp vụ mua hàng, 4 model, 2 giao hàng theo bề rộng, 4 widget cửa hàng. |
+| Flutter | **54 ca** đạt (thêm 11 ca: OTP, biến thể, voucher, kênh người bán), gồm 18 ca API client, 4 mô hình dữ liệu, 5 nghiệp vụ mua hàng, 7 về màn hình Thanh toán và lưu địa chỉ, 1 đăng nhập, 2 giao nhận theo bề rộng màn hình, 2 kết nối máy chủ và 4 widget cửa hàng. |
 | Catalog | **606 sản phẩm, 8 danh mục** trong `data/catalog.json:1`. Nạp 366 cơ bản và thêm 240. |
 | Shop | **12 shop mẫu**, 8 cơ bản và 4 bổ sung. `seed_data.py:_seed`, `seed_extra.py:seed_extra`. |
 | CSDL | **12 bảng ORM** trong `app/models.py:56`. Danh mục là thuộc tính sản phẩm. |
@@ -483,3 +484,35 @@ Bảng 4.5 của báo cáo v4 ghi phép đo ngày 30/11/2026 trên Intel Core i5
 | Xác nhận và giải ngân | 30 | 25,0 | 28,7 | 30,2 |
 | Danh sách trang 30 sản phẩm | 30 | 24,6 | 32,4 | 61,2 |
 | Đăng nhập bcrypt | 20 | 312,0 | 321,5 | 322,1 |
+
+## Bổ sung sau khi hoàn thiện 10 phân hệ
+
+**B1. Câu hỏi — Hệ thống đã đủ 10 phân hệ theo đề chưa? Em kiểm chứng thế nào?**
+
+**Trả lời gợi ý.** Đủ 10 phân hệ: Auth, Catalog, Search, Cart & Promotion, Order, Payment, Shipping, Seller Portal, Review, Admin. Em viết kịch bản kiểm thử hệ thống gửi yêu cầu HTTP thật tới máy chủ chạy trên bản sao cơ sở dữ liệu, mỗi phân hệ có luồng đúng và các tình huống cố ý sai. Lần rà đầu phát hiện 3 lỗi thật, sửa xong chạy lại đạt 154/154. Báo cáo v6 mục 4.5.4.
+
+**Mở code ở đâu.** `phan_he_8/e2e_all.py, phan_he_8/e2e_seller.py`
+
+**B2. Câu hỏi — Đăng nhập hai lớp hoạt động thế nào?**
+
+**Trả lời gợi ý.** Người dùng bật TOTP bằng ứng dụng như Google Authenticator. Khi đã bật, bước mật khẩu không trả phiên mà trả otp_token sống 5 phút; bước hai gửi otp_token và mã 6 số. Mỗi phiên OTP chỉ dùng một lần, tối đa 5 lần nhập sai. Bật hoặc tắt 2FA tăng token_version nên mọi phiên cũ hết hiệu lực.
+
+**Mở code ở đâu.** `app/modules/auth/router.py: login, login_otp, setup_totp`
+
+**B3. Câu hỏi — Voucher được tính và giới hạn lượt dùng thế nào?**
+
+**Trả lời gợi ý.** Máy chủ tự tính tiền giảm, không tin số liệu từ máy khách. Mỗi voucher có hạn dùng, đơn tối thiểu, tổng lượt và lượt mỗi người. Lượt được trừ bằng câu UPDATE có điều kiện used_count < usage_limit nên hai người không thể cùng dùng lượt cuối. Voucher sàn được chia theo tỷ lệ cho các đơn con; sàn chịu phần giảm này nên tiền shop nhận không bị giảm. Huỷ đơn thì trả lại lượt.
+
+**Mở code ở đâu.** `app/modules/order/vouchers.py: claim_voucher, split_discount`
+
+**B4. Câu hỏi — Vì sao gõ 'dien thoai' không dấu vẫn tìm ra 'điện thoại'?**
+
+**Trả lời gợi ý.** SQLite chỉ phân biệt hoa thường với chữ không dấu và không biết bỏ dấu. Em đăng ký hàm vn_fold() cho mọi kết nối SQLite: chuyển đ thành d, tách dấu bằng Unicode NFD rồi bỏ, chuyển chữ thường. Câu truy vấn so sánh vn_fold(cột) với từ khoá đã bỏ dấu. Ký tự % và _ trong từ khoá được escape để không thành ký tự đại diện.
+
+**Mở code ở đâu.** `app/textsearch.py, tests/test_search_and_checkout_input.py`
+
+**B5. Câu hỏi — Lỗi nào em tìm ra ở lần rà soát cuối?**
+
+**Trả lời gợi ý.** Từ chối gian hàng lại chuyển nhầm sang tạm khoá và người bán không gửi lại được hồ sơ; đặt hàng với địa chỉ trống vẫn được; tìm không dấu không ra kết quả. Ngoài ra web hiện [object Object] khi máy chủ báo lỗi dữ liệu và ứng dụng kiểm tra số điện thoại khác máy chủ. Tất cả đã sửa và có test đi kèm (báo cáo v6, bảng 4.4, mục 26–31).
+
+**Mở code ở đâu.** `tests/test_seller_portal.py, tests/test_search_and_checkout_input.py`

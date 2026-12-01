@@ -331,7 +331,7 @@ async function triggerRecalculateFraudScores() {
 }
 
 function switchAdminTab(tab) {
-  ['disputes', 'audit', 'fraud'].forEach(t => {
+  ['disputes', 'audit', 'fraud', 'moderation', 'shops'].forEach(t => {
     const btn = document.getElementById(`tab-admin-${t}`);
     const sec = document.getElementById(`admin-tab-${t}`);
     if (t === tab) {
@@ -342,6 +342,96 @@ function switchAdminTab(tab) {
       btn.className = "px-4 py-2 font-semibold rounded-xl text-slate-600 hover:bg-slate-100";
     }
   });
+  if (tab === 'moderation') loadModeration();
+  if (tab === 'shops') loadAdminShops();
+}
+
+async function loadAdminShops() {
+  const select = document.getElementById('admin-shop-status');
+  const status = select.value;
+  const container = document.getElementById('admin-shop-list');
+  container.textContent = 'Đang tải gian hàng…';
+  const actions = {
+    PENDING: [['approve', 'Duyệt'], ['reject', 'Từ chối']],
+    ACTIVE: [['suspend', 'Tạm ngưng']],
+    SUSPENDED: [['reactivate', 'Kích hoạt lại']],
+    REJECTED: [],
+  };
+  try {
+    const rows = await featureRequest(`/api/admin/shops?status=${status}`, {token: ADMIN_TOKEN});
+    if (select.value !== status) return;
+    container.innerHTML = rows.map(shop => `
+      <article class="border rounded-xl p-3 text-sm space-y-2">
+        <h3 class="font-bold">${escapeText(shop.shop_name)}</h3>
+        <p class="text-slate-600">${escapeText(shop.address)}${shop.phone ? ` · ${escapeText(shop.phone)}` : ''}</p>
+        ${shop.description ? `<p class="whitespace-pre-wrap">${escapeText(shop.description)}</p>` : ''}
+        ${shop.reject_reason ? `<p class="text-rose-700">Lý do: ${escapeText(shop.reject_reason)}</p>` : ''}
+        <div class="flex gap-2">${actions[status].map(([action, label]) =>
+          `<button class="border rounded-lg px-3 py-1 font-semibold" data-shop="${Number(shop.id)}" data-action="${action}">${label}</button>`).join('')}</div>
+      </article>`).join('') || '<p class="text-sm text-slate-500">Không có gian hàng trong mục này.</p>';
+    for (const button of container.querySelectorAll('button')) {
+      button.onclick = () => moderateShop(button);
+    }
+  } catch (err) {
+    if (select.value === status) container.textContent = err.message;
+  }
+}
+
+async function moderateShop(button) {
+  const {shop, action} = button.dataset;
+  let body;
+  if (action === 'reject' || action === 'suspend') {
+    const label = action === 'reject' ? 'từ chối' : 'tạm ngưng';
+    const reason = window.prompt(`Lý do ${label} gian hàng`);
+    if (reason === null) return;
+    if (!reason.trim() || reason.trim().length > 1000) {
+      showToast(`Vui lòng nhập lý do ${label} (tối đa 1000 ký tự).`, 'error');
+      return;
+    }
+    body = {reason: reason.trim()};
+  }
+  button.disabled = true;
+  try {
+    await featureRequest(`/api/admin/shops/${shop}/${action}`, {token: ADMIN_TOKEN, method: 'POST', body});
+    showToast('Đã cập nhật trạng thái gian hàng.', 'success');
+    await Promise.all([loadAdminShops(), loadAdminAuditLogs()]);
+  } catch (err) {
+    showToast(err.message, 'error');
+    button.disabled = false;
+  }
+}
+
+async function loadModeration() {
+  const container = document.getElementById('admin-tab-moderation');
+  const labels = {PUBLIC: 'Công khai', PENDING: 'Chờ duyệt', HIDDEN: 'Đã ẩn'};
+  try {
+    const rows = await featureRequest('/api/admin/moderation', {token: ADMIN_TOKEN});
+    container.innerHTML = rows.map(row => `<article class="border rounded p-3 text-sm space-y-2">
+      <h3 class="font-semibold">${row.type === 'review' ? 'Đánh giá' : 'Câu hỏi'} · Sản phẩm #${Number(row.product_id)} · ${labels[row.status]}</h3>
+      <p>${escapeText(row.text || '')}</p>
+      ${row.answer ? `<p>Trả lời: ${escapeText(row.answer)}</p>` : ''}
+      ${row.reports.map(report => `<p class="text-slate-600">Báo cáo${report.resolved ? ' (đã xử lý)' : ''}: ${escapeText(report.reason)}</p>`).join('')}
+      <button class="border rounded px-2 py-1" data-type="${row.type}" data-id="${Number(row.id)}" data-hidden="true">Ẩn</button>
+      <button class="border rounded px-2 py-1" data-type="${row.type}" data-id="${Number(row.id)}" data-hidden="false">${row.status === 'PUBLIC' ? 'Giữ công khai' : 'Duyệt / Bỏ ẩn'}</button>
+    </article>`).join('') || '<p class="text-sm text-slate-500">Chưa có báo cáo hoặc nội dung chờ duyệt.</p>';
+    for (const button of container.querySelectorAll('button')) {
+      button.onclick = async () => {
+        button.disabled = true;
+        try {
+          const {type, id, hidden} = button.dataset;
+          await featureRequest(`/api/admin/moderation/${type}/${id}`, {
+            token: ADMIN_TOKEN, method: 'PUT', body: {hidden: hidden === 'true'}
+          });
+          await loadModeration();
+        } catch (err) {
+          showToast(err.message, 'error');
+          button.disabled = false;
+        }
+      };
+    }
+  } catch (err) {
+    container.textContent = err.message;
+  }
 }
 
 // Text from users (names, reasons, addresses) must never be parsed as HTML.

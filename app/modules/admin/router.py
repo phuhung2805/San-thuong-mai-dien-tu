@@ -1,14 +1,56 @@
-from typing import List, Optional
+import json
+from typing import List, Literal, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 from sqlalchemy import or_
 from app.database import get_db
-from app.models import User, AuditLog, Dispute, UserRole
-from app.schemas import AdminDashboardStats, AuditLogResponse, UserResponse
+from app.models import User, AuditLog, Dispute, Shop, ShopStatus, UserRole
+from app.schemas import AdminDashboardStats, AuditLogResponse, ShopResponse, UserResponse
 from app.modules.auth.dependencies import require_role
 from app.modules.admin.service import get_admin_dashboard_metrics, recalculate_all_fraud_scores
+from app.modules.order.service import begin_order_write
+from app.modules.shop.inputs import RejectInput
 
 router = APIRouter(prefix="/api/admin", tags=["Module 10: Admin & Security Dashboard"])
+admin_only = require_role([UserRole.ADMIN])
+
+
+@router.get("/shops", response_model=list[ShopResponse])
+def list_shops(status: Literal["PENDING", "ACTIVE", "SUSPENDED", "REJECTED"] | None = None,
+               db: Session = Depends(get_db), user: User = Depends(admin_only)):
+    query = db.query(Shop)
+    if status:
+        query = query.filter(Shop.status == status)
+    return query.order_by(Shop.id.desc()).all()
+
+
+@router.post("/shops/{shop_id}/{action}", response_model=ShopResponse)
+def moderate_shop(shop_id: int, action: Literal["approve", "reject", "suspend", "reactivate"],
+                  req: RejectInput | None = None, db: Session = Depends(get_db), user: User = Depends(admin_only)):
+    transitions = {
+        "approve": (ShopStatus.PENDING, ShopStatus.ACTIVE),
+        "reject": (ShopStatus.PENDING, ShopStatus.REJECTED),
+        "suspend": (ShopStatus.ACTIVE, ShopStatus.SUSPENDED),
+        "reactivate": (ShopStatus.SUSPENDED, ShopStatus.ACTIVE),
+    }
+    begin_order_write(db)
+    shop = db.query(Shop).filter(Shop.id == shop_id).with_for_update().first()
+    if shop is None:
+        raise HTTPException(404, "Không tìm thấy gian hàng.")
+    previous, next_status = transitions[action]
+    if shop.status != previous:
+        raise HTTPException(409, "Trạng thái gian hàng không phù hợp với thao tác này.")
+    if action == "reject" and req is None:
+        raise HTTPException(422, "Vui lòng nhập lý do từ chối.")
+    reason = req.reason if req else None
+    shop.status = next_status
+    shop.reject_reason = reason if action in ("reject", "suspend") else None
+    db.add(AuditLog(event_type=f"SHOP_{action.upper()}", user_id=user.id, details=json.dumps({
+        "shop_id": shop.id, "shop_name": shop.shop_name, "old_status": previous,
+        "new_status": next_status, "reason": reason,
+    }, ensure_ascii=False)))
+    db.commit()
+    return shop
 
 @router.get("/metrics", response_model=AdminDashboardStats)
 def get_kpi_metrics(

@@ -140,13 +140,25 @@ Sao lưu cơ sở dữ liệu và dừng máy chủ trước khi chạy lệnh s
 .\venv\Scripts\python.exe refresh_catalog.py
 ```
 
-Lệnh giữ ID, cửa hàng và tồn kho của sản phẩm từng có đơn hàng hoặc đánh giá, đồng thời thay thông tin hiển thị bằng mục tương ứng trong danh mục. Lệnh xóa các sản phẩm ngoài danh mục nếu chưa có đơn hoặc đánh giá, rồi bổ sung các mục còn thiếu. Đơn hàng giữ đơn giá đã ghi lúc mua. Các lần chạy sau trên dữ liệu đã cập nhật sẽ báo 0 thay đổi.
+Lệnh giữ ID, cửa hàng và tồn kho của sản phẩm từng có đơn hàng, đánh giá hoặc câu hỏi, đồng thời thay thông tin hiển thị bằng mục tương ứng trong danh mục. Lệnh xóa các sản phẩm ngoài danh mục chưa có các liên kết này, rồi bổ sung các mục còn thiếu. Đơn hàng giữ đơn giá đã ghi lúc mua. Các lần chạy sau trên dữ liệu đã cập nhật sẽ báo 0 thay đổi.
+
+Danh mục mẫu có hai cấp và một số sản phẩm có tồn kho theo phân loại. `seed_extra.py` và `refresh_catalog.py` bổ sung phân loại, mã giảm giá và nội dung hỏi đáp mẫu. Tài khoản demo mặc định tắt xác thực hai bước.
+
+Mã mẫu `GIAM20K` giảm 20.000 ₫ cho đơn từ 150.000 ₫. Khi cập nhật dữ liệu mẫu, mã cũ đã được sử dụng vẫn giữ nguyên để bảo toàn lịch sử.
+
+#### Mã giảm giá và ký quỹ
+
+Người mua chọn tối đa một mã sàn cho giỏ hàng và một mã riêng cho từng gian hàng. Điều kiện của mã gian hàng dựa trên tiền hàng của gian hàng đó. Điều kiện của mã sàn dựa trên tiền hàng còn lại sau các mã gian hàng. Phần giảm của sàn được chia theo tỷ lệ tiền hàng còn lại của từng gian hàng và làm tròn đến đồng.
+
+- Mã gian hàng do gian hàng chịu. Phí hoa hồng và tiền trả cho gian hàng dựa trên tiền hàng sau mã gian hàng cộng phí giao hàng.
+- Mã sàn do sàn chịu. Người mua trả số tiền sau cả hai loại mã. Khi giải ngân, sàn bù phần giảm của mã sàn vào cơ sở tính tiền cho gian hàng.
+- Mỗi mã gian hàng dùng một lượt cho đơn của gian hàng đó. Mã sàn dùng một lượt cho cả lần thanh toán. Hủy đơn trước khi giao cho tài xế hoặc khi chưa thu tiền COD sẽ trả lượt mã gian hàng. Lượt mã sàn được trả khi tất cả đơn thuộc lần thanh toán đó đã được hủy theo điều kiện này.
 
 ### Bước 3: Chạy bộ kiểm thử tự động
 ```powershell
 .\venv\Scripts\python.exe -m pytest -q -p no:warnings
 ```
-61 ca kiểm thử bao gồm luồng đầu cuối, xác thực tem, ký quỹ, cửa hàng và tính toàn vẹn của danh mục khi nạp hoặc cập nhật dữ liệu. `conftest.py` buộc kiểm thử chạy trên cơ sở dữ liệu tạm nên không ảnh hưởng dữ liệu thật.
+Bộ kiểm thử bao gồm luồng đầu cuối, xác thực tem, ký quỹ, cửa hàng, dữ liệu danh mục, OTP, phân loại, mã giảm giá và kiểm duyệt. `conftest.py` chạy kiểm thử trên cơ sở dữ liệu tạm.
 
 Đo thời gian phản hồi khi máy chủ đang chạy:
 ```powershell

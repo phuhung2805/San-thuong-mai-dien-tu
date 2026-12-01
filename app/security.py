@@ -33,10 +33,10 @@ def create_access_token(data: dict, expires_delta: datetime.timedelta = None) ->
     to_encode.update({"exp": expire, "iat": datetime.datetime.utcnow()})
     return jwt.encode(to_encode, settings.SECRET_KEY, algorithm=settings.ALGORITHM)
 
-def decode_access_token(token: str) -> dict:
+def decode_access_token(token: str, purpose: str = "session") -> dict:
     try:
         payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])
-        return payload
+        return payload if payload.get("purpose", "session") == purpose else None
     except jwt.PyJWTError:
         return None
 

@@ -75,7 +75,8 @@
               </div>
               <button onclick="handleNavOrdersClick(); toggleUserDropdown(false);" class="w-full text-left px-3 py-2 hover:bg-slate-50">Đơn mua của tôi</button>
               <button onclick="openChangePasswordModal(); toggleUserDropdown(false);" class="w-full text-left px-3 py-2 hover:bg-slate-50">Đổi mật khẩu</button>
-              <button onclick="handleLogout()" class="w-full text-left px-3 py-2 hover:bg-slate-50 text-brand-600 border-t border-slate-100">Đăng xuất</button>
+              <button type="button" onclick="openAccountSecurity('escrow')" class="px-3 py-2 text-xs underline">Xác thực hai bước</button>
+          <button onclick="handleLogout()" class="w-full text-left px-3 py-2 hover:bg-slate-50 text-brand-600 border-t border-slate-100">Đăng xuất</button>
             </div>
           </div>
         </div>
@@ -195,12 +196,14 @@
         <!-- Shop banner, shown when browsing one shop -->
         <section id="shop-banner" class="hidden bg-white rounded-sm shadow-sm p-4 items-center gap-4"></section>
 
-        <div class="flex gap-4 items-start" id="suggestions">
-          <!-- Filters, shown for search results and categories -->
-          <aside id="filter-sidebar" class="hidden lg:block w-48 shrink-0 text-xs space-y-4 pt-1">
+        <div class="flex flex-col lg:flex-row gap-4 lg:items-start" id="suggestions">
+          <aside id="filter-sidebar" class="w-full lg:w-48 shrink-0 text-xs space-y-4 pt-1">
             <div>
               <h3 class="font-bold text-slate-800 pb-2 mb-2 border-b border-slate-200 flex items-center gap-1.5"><i data-lucide="list" class="w-3.5 h-3.5"></i>Danh mục</h3>
-              <div id="sidebar-categories" class="space-y-1.5 text-slate-600"></div>
+              <select id="sidebar-categories" aria-label="Danh mục sản phẩm" class="w-full border rounded p-1"
+                      onchange="selectTreeCategory()">
+                <option value="">Tất cả danh mục</option>
+              </select>
             </div>
             <div>
               <h3 class="font-bold text-slate-800 pb-2 mb-2 border-b border-slate-200 flex items-center gap-1.5"><i data-lucide="filter" class="w-3.5 h-3.5"></i>Khoảng giá</h3>
@@ -209,6 +212,18 @@
                 <span>-</span>
                 <input type="number" id="buyer-max-price" placeholder="Đến" class="w-full min-w-0 px-2 py-1 bg-white border border-slate-300 rounded-sm">
               </div>
+              <label class="block mt-2">Điểm đánh giá tối thiểu
+                <select id="buyer-min-rating" class="w-full border rounded p-1">
+                  <option value="">Bất kỳ</option><option value="3">3 sao</option>
+                  <option value="4">4 sao</option><option value="4.5">4,5 sao</option>
+                </select>
+              </label>
+              <label class="block mt-2">Gian hàng
+                <select id="buyer-shop-filter" class="w-full border rounded p-1">
+                  <option value="">Tất cả gian hàng</option>
+                </select>
+              </label>
+              <label class="block mt-2"><input type="checkbox" id="buyer-in-stock"> Chỉ còn hàng</label>
               <button onclick="loadBuyerProducts(true)" class="mt-2 w-full py-1.5 bg-brand-600 hover:bg-brand-700 text-white rounded-sm font-medium">Áp dụng</button>
               <button onclick="clearPriceFilter()" class="mt-1.5 w-full py-1.5 border border-slate-300 text-slate-600 hover:bg-white rounded-sm">Xóa tất cả</button>
             </div>
@@ -223,6 +238,7 @@
             <div class="bg-slate-200/70 rounded-sm px-3 py-2 flex items-center gap-2 text-xs overflow-x-auto">
               <span class="text-slate-600 shrink-0 hidden sm:inline">Sắp xếp theo</span>
               <button data-sort="sold_desc" onclick="setSort('sold_desc')" class="sort-tab shrink-0 px-3 py-1.5 rounded-sm">Bán chạy</button>
+              <button data-sort="newest" onclick="setSort('newest')" class="sort-tab shrink-0 px-3 py-1.5 rounded-sm">Mới nhất</button>
               <button data-sort="rating_desc" onclick="setSort('rating_desc')" class="sort-tab shrink-0 px-3 py-1.5 rounded-sm">Đánh giá cao</button>
               <button data-sort="discount_desc" onclick="setSort('discount_desc')" class="sort-tab shrink-0 px-3 py-1.5 rounded-sm">Giảm nhiều</button>
               <button data-sort="distance" onclick="setSort('distance')" class="sort-tab shrink-0 px-3 py-1.5 rounded-sm">Gần tôi</button>
@@ -304,6 +320,16 @@
         <div id="cart-items-container" class="space-y-2"></div>
 
         <div id="cart-checkout-form" class="bg-white rounded-sm p-3 space-y-2.5 text-xs">
+          <section class="space-y-2 border-b pb-3">
+            <h3 class="font-semibold">Mã giảm giá</h3>
+            <div id="checkout-vouchers" class="space-y-2"></div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="applyCartVouchers()" class="border rounded px-2 py-1">Áp dụng</button>
+              <button type="button" onclick="listCartVouchers()" class="underline px-2 py-1">Xem mã có thể dùng</button>
+            </div>
+            <p id="checkout-voucher-status" role="status"></p>
+            <div id="checkout-voucher-list" class="flex flex-wrap gap-2"></div>
+          </section>
           <div class="font-medium text-brand-600 flex items-center gap-1.5 text-sm"><i data-lucide="map-pin" class="w-4 h-4"></i> Thông tin nhận hàng</div>
           <div>
             <label for="checkout-address" class="text-slate-600 block mb-1">Địa chỉ giao hàng</label>
@@ -512,8 +538,8 @@
                     class="w-full p-2 bg-slate-50 border rounded-xl"></textarea>
         </div>
         <div>
-          <label class="font-semibold text-slate-700 block mb-1">Đính kèm ảnh thực tế sản phẩm (URL hoặc file):</label>
-          <input type="text" id="review-media" placeholder="Dán link ảnh chụp thực tế sản phẩm (nếu có)..." class="w-full p-2 bg-slate-50 border rounded-xl">
+          <label for="review-media" class="font-semibold text-slate-700 block mb-1">Ảnh sản phẩm (tối đa 3 ảnh)</label>
+          <input type="file" id="review-media" multiple accept="image/jpeg,image/png,image/webp" aria-label="Tải tối đa 3 ảnh đánh giá" class="w-full p-2 bg-slate-50 border rounded-xl">
         </div>
       </div>
 
@@ -786,6 +812,7 @@
 
   <!-- Main JavaScript App Logic -->
   <script src="/static/js/product_card.js"></script>
+  <script src="/static/js/account_security.js"></script>
   <script src="/static/js/app.js"></script>
 </body>
 </html>

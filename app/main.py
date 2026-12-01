@@ -128,6 +128,10 @@ app.include_router(discovery_router)
 app.include_router(dispute_router)
 app.include_router(review_router)
 app.include_router(admin_router)
+from app.modules.order.voucher_router import router as voucher_router
+from app.modules.review.community_router import router as community_router
+app.include_router(voucher_router)
+app.include_router(community_router)
 
 from typing import Optional
 from fastapi import Depends, Query

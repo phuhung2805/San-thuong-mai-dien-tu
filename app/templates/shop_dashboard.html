@@ -43,7 +43,8 @@
           <div id="shop-owner-name" class="font-bold text-slate-200">Đang tải...</div>
           <div class="text-[10px] text-indigo-400 font-medium">Gian Hàng Chính Hãng</div>
         </div>
-        <button onclick="handleShopLogout()" class="px-3 py-1.5 bg-slate-800 hover:bg-rose-900 text-slate-300 hover:text-white rounded-xl border border-slate-700 transition flex items-center gap-1 font-semibold">
+        <button type="button" onclick="openAccountSecurity('shop')" class="px-3 py-2 text-xs underline">Xác thực hai bước</button>
+          <button onclick="handleShopLogout()" class="px-3 py-1.5 bg-slate-800 hover:bg-rose-900 text-slate-300 hover:text-white rounded-xl border border-slate-700 transition flex items-center gap-1 font-semibold">
           <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Đăng xuất
         </button>
       </div>
@@ -52,22 +53,28 @@
 
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+    <div id="shop-status-banner" class="hidden rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+      <p id="shop-status-message" role="status"></p>
+      <button id="shop-resubmit" type="button" onclick="resubmitShopProfile(this)" class="hidden mt-2 rounded-lg border border-amber-400 px-3 py-1 font-semibold">Gửi lại hồ sơ</button>
+    </div>
     <!-- Shop Header Stats -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex items-center gap-4">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600">
+        <div class="w-12 h-12 shrink-0 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 overflow-hidden">
           <i data-lucide="store" class="w-6 h-6"></i>
+          <img id="shop-logo-display" class="hidden w-full h-full object-cover" alt="Logo gian hàng">
         </div>
         <div>
-          <div id="shop-name-display" class="font-bold text-slate-900">TechStore Official</div>
-          <div id="shop-address-display" class="text-xs text-slate-500">Số 123 Cầu Giấy, Hà Nội</div>
+          <div id="shop-name-display" class="font-bold text-slate-900"></div>
+          <div id="shop-address-display" class="text-xs text-slate-500"></div>
+          <button type="button" onclick="openShopProfile()" class="text-xs font-semibold text-indigo-700 underline mt-2">Sửa hồ sơ gian hàng</button>
         </div>
       </div>
 
       <div class="bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-2xl p-4 shadow-md flex items-center justify-between">
         <div>
-          <div class="text-xs font-medium text-emerald-100">Số Dư Ví Gian Hàng (Đã Giải Ngân)</div>
-          <div id="shop-wallet-balance" class="text-2xl font-extrabold mt-0.5">0 đ</div>
+          <div class="text-xs font-medium text-emerald-100">Doanh thu đã giải ngân</div>
+          <div id="shop-released-revenue" class="text-2xl font-extrabold mt-0.5">—</div>
           <button onclick="openWalletLedgerModal()" class="text-[11px] underline text-white/90 hover:text-white mt-1 font-semibold flex items-center gap-1">
             <i data-lucide="receipt" class="w-3 h-3"></i> Xem Lịch Sử Biến Động Số Dư
           </button>
@@ -89,6 +96,7 @@
       </div>
     </div>
 
+    <section id="shop-stats" class="grid grid-cols-1 md:grid-cols-3 gap-4" aria-label="Thống kê gian hàng"></section>
     <!-- Low Stock Warning Banner -->
     <div id="shop-low-stock-banner" class="hidden bg-amber-50 border border-amber-300 text-amber-900 px-4 py-3 rounded-2xl flex items-center justify-between text-xs">
       <div class="flex items-center gap-2">
@@ -101,13 +109,15 @@
     </div>
 
     <!-- Navigation Tabs -->
-    <div class="flex items-center gap-2 border-b border-slate-200 pb-3">
+    <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3">
       <button onclick="switchShopTab('orders')" id="tab-shop-orders" class="px-4 py-2 font-bold text-xs rounded-xl bg-indigo-600 text-white shadow">
         📦 Đơn Hàng Cần Xử Lý & Xuất Tem QR
       </button>
       <button onclick="switchShopTab('products')" id="tab-shop-products" class="px-4 py-2 font-semibold text-xs rounded-xl text-slate-600 hover:bg-slate-100">
         🛍️ Quản Lý Sản Phẩm & Tồn Kho
       </button>
+      <button onclick="switchShopTab('questions')" id="tab-shop-questions" class="px-4 py-2 text-xs rounded-xl">Hỏi đáp</button>
+      <button onclick="openVoucherManagement(SHOP_TOKEN)" class="px-4 py-2 text-xs rounded-xl bg-slate-100">Mã giảm giá</button>
       <button onclick="openWalletLedgerModal()" class="px-3.5 py-2 font-semibold text-xs rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center gap-1">
         <i data-lucide="history" class="w-3.5 h-3.5"></i> Sổ Biến Động Ví
       </button>
@@ -115,13 +125,11 @@
         <i data-lucide="plus" class="w-3.5 h-3.5"></i> Thêm Sản Phẩm Mới
       </button>
     </div>
+    <div id="shop-questions-section" class="hidden space-y-3"></div>
 
     <!-- Shop Orders Section -->
     <div id="shop-orders-section" class="space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="font-bold text-slate-900 text-sm">Danh Sách Đơn Hàng Cần Đóng Gói</h3>
-        <span class="text-xs text-slate-500">Bấm "Đóng gói & Tạo tem QR" để tạo chữ ký mật HMAC-SHA256 niêm phong kiện</span>
-      </div>
+      <nav id="shop-order-filters" class="flex flex-wrap gap-2" aria-label="Trạng thái đơn hàng"></nav>
       <div id="shop-orders-list" class="space-y-3">
         <!-- Dynamically populated -->
       </div>
@@ -160,17 +168,11 @@
         </div>
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="font-bold text-slate-700 block mb-1">Danh mục (*):</label>
-            <select id="ap-category" class="w-full p-2 bg-slate-50 border rounded-xl">
-              <option value="Điện tử & Công nghệ">Điện tử & Công nghệ</option>
-              <option value="Thời trang nam & nữ">Thời trang nam & nữ</option>
-              <option value="Nhà cửa & Đời sống">Nhà cửa & Đời sống</option>
-              <option value="Mỹ phẩm & Chăm sóc cá nhân">Mỹ phẩm & Chăm sóc cá nhân</option>
-              <option value="Sách & Văn phòng phẩm">Sách & Văn phòng phẩm</option>
-              <option value="Bách hóa & Thực phẩm">Bách hóa & Thực phẩm</option>
-              <option value="Thể thao & Dã ngoại">Thể thao & Dã ngoại</option>
-              <option value="Đồng hồ & Phụ kiện">Đồng hồ & Phụ kiện</option>
+            <label for="ap-category" class="font-bold text-slate-700 block mb-1">Danh mục (*):</label>
+            <select id="ap-category" class="w-full p-2 bg-slate-50 border rounded-xl" required>
+              <option value="">Chọn danh mục</option>
             </select>
+            <select id="ap-category-child" aria-label="Danh mục con" class="w-full p-2 mt-2 bg-slate-50 border rounded-xl" hidden></select>
           </div>
           <div>
             <label class="font-bold text-slate-700 block mb-1">Giá bán (VND) (*):</label>
@@ -191,6 +193,7 @@
         </div>
       </div>
 
+      <label class="block"><input type="checkbox" id="ap-visible" checked> Hiển thị khi gian hàng hoạt động</label>
       <div class="pt-2 border-t flex justify-end gap-2">
         <button onclick="closeAddProductModal()" class="px-3.5 py-1.5 text-xs text-slate-600 rounded-lg">Đóng</button>
         <button onclick="submitCreateProduct()" class="px-4 py-2 text-xs font-bold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow">
@@ -294,6 +297,8 @@
     </div>
   </div>
 
+  <script src="/static/js/account_security.js"></script>
+  <script src="/static/js/voucher_management.js"></script>
   <script src="/static/js/shop_dashboard.js"></script>
 </body>
 </html>

@@ -1,8 +1,9 @@
 from typing import List
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Body, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from app.database import get_db
-from app.models import User, Order, Package, UserRole, OrderStatusHistory
+from app.models import User, Order, Package, Product, UserRole, OrderStatusHistory
+from app.modules.discovery.availability import public_products
 from app.schemas import CheckoutRequest, CancelOrderRequest, OrderStatusHistoryResponse, ShippingQuoteRequest
 from app.modules.auth.dependencies import require_role, get_current_user
 from app.modules.order.service import process_checkout, cancel_order_and_refund, quote_shipping
@@ -30,6 +31,10 @@ def get_order_for_user(db: Session, order_id: int, user: User) -> Order:
 def get_shipping_quote(req: ShippingQuoteRequest, db: Session = Depends(get_db)):
     """Shipping fee per shop, so the cart shows the same amount checkout charges."""
     return quote_shipping(db, req)
+
+@router.post("/cart-availability")
+def cart_availability(product_ids: List[int] = Body(embed=True), db: Session = Depends(get_db)):
+    return [row.id for row in public_products(db).filter(Product.id.in_(product_ids)).with_entities(Product.id)]
 
 @router.post("/checkout")
 def checkout_cart(
@@ -63,6 +68,8 @@ def get_order_details(
         "shop_id": order.shop_id,
         "total_amount": order.total_amount,
         "shipping_fee": order.shipping_fee,
+        "shop_discount": order.shop_discount,
+        "platform_discount": order.platform_discount,
         "final_amount": order.final_amount,
         "status": order.status,
         "shipping_address": order.shipping_address,
@@ -74,6 +81,8 @@ def get_order_details(
                 "id": it.id,
                 "product_id": it.product_id,
                 "product_name": it.product.name if it.product else "",
+                "variant_id": it.variant_id,
+                "variant_name": it.variant_name,
                 "quantity": it.quantity,
                 "unit_price": it.unit_price
             } for it in order.items

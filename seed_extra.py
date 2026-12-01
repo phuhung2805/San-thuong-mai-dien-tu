@@ -16,6 +16,7 @@ from app.catalog import (
 )
 from app.config import settings
 from app.database import SessionLocal
+from app.demo_features import seed_demo_features
 from app.models import (
     AuditLog, Dispute, Order, OrderStatus, OrderStatusHistory, Package, PaymentMethod,
     Product, Review, Shop, User, UserRole,
@@ -24,7 +25,7 @@ from app.modules.buyer.service import confirm_receipt, process_buyer_verificatio
 from app.modules.dispute.service import file_dispute, resolve_dispute
 from app.modules.order.service import cancel_order_and_refund, process_checkout
 from app.modules.shipper.service import process_shipper_pickup, report_delivery_failed
-from app.modules.shop.service import pack_order_and_generate_qr
+from app.modules.shop.service import confirm_shop_order, pack_order_and_generate_qr
 from app.schemas import CartItemInput, CheckoutRequest, DisputeCreate, DisputeResolveRequest
 from app.security import hash_password
 
@@ -134,7 +135,7 @@ def _date_new_events(db, flush_context, instances):
 
 def _available_products(db, shop):
     return db.query(Product.id).filter(
-        Product.shop_id == shop.id, Product.price > 0, Product.stock_quantity >= 3,
+        Product.shop_id == shop.id, Product.price > 0, Product.stock_quantity >= 3, ~Product.variants.any(),
     )
 
 
@@ -173,6 +174,8 @@ def _seed_order(db, buyer, destination, shop, shipper, admin, outcome, now, inde
     if outcome in (OrderStatus.PENDING, OrderStatus.PAID_ESCROW):
         return
 
+    db.info["demo_event_time"] = created_at + timedelta(hours=1)
+    confirm_shop_order(db, shop, order.id, confirmed_at=db.info["demo_event_time"])
     db.info["demo_event_time"] = created_at + timedelta(hours=2)
     package, _ = pack_order_and_generate_qr(db, shop, order.id)
     if outcome == OrderStatus.PACKED:
@@ -297,6 +300,9 @@ def seed_extra(db_session_factory=SessionLocal):
                                 shippers[order_count % len(shippers)], admin, outcome, now, order_count, rng)
                     db.flush()
                     order_count += 1
+            event.remove(db, "before_flush", _date_new_events)
+            db.info.pop("demo_event_time", None)
+            seed_demo_features(db)
             db.commit()
             return {"accounts": len(buyers) + len(shippers) + len(new_shops), "shops": len(new_shops),
                     "products": product_count, "orders": order_count}

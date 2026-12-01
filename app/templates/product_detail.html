@@ -33,10 +33,11 @@
   </header>
 
   <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-3 space-y-3">
-    <nav class="flex items-center gap-1.5 text-xs text-slate-500 overflow-hidden" aria-label="Đường dẫn">
+    <nav class="flex flex-wrap items-center gap-1.5 text-xs text-slate-500" aria-label="Đường dẫn">
       <a href="/" class="text-brand-700 shrink-0">Trang chủ</a><span>›</span>
       <a id="breadcrumb-category" href="/" class="text-brand-700 shrink-0">Danh mục</a><span>›</span>
-      <span id="breadcrumb-product-name" class="truncate"></span>
+      <span id="breadcrumb-subcategory" class="text-slate-600 shrink-0" hidden></span><span id="breadcrumb-subcategory-separator" hidden>›</span>
+      <span id="breadcrumb-product-name" class="max-w-full break-words"></span>
     </nav>
 
     <div id="product-loading" class="py-24 text-center">
@@ -77,6 +78,10 @@
           </div>
 
           <dl class="text-xs sm:text-sm space-y-3">
+            <div id="variant-picker" hidden>
+              <label for="variant-select" class="text-slate-500 mr-3">Phân loại</label>
+              <select id="variant-select" class="border rounded p-2"></select>
+            </div>
             <div class="flex gap-3">
               <dt class="w-24 shrink-0 text-slate-500">Bảo vệ</dt>
               <dd class="text-slate-700 flex items-start gap-1.5"><i data-lucide="shield-check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Sau khi bạn nhận kiện, sàn giữ tiền để bạn kiểm tra hàng trong 3 ngày. Shop nhận tiền khi bạn bấm “Đã nhận đúng hàng” hoặc hết hạn mà không có khiếu nại.</dd>
@@ -132,6 +137,15 @@
         </div>
         <div id="reviews-list-container" class="divide-y divide-slate-100"></div>
       </section>
+      <section class="bg-white rounded-sm shadow-sm p-3 sm:p-5">
+        <h2 class="text-sm font-medium uppercase mb-3">Hỏi đáp về sản phẩm</h2>
+        <div id="product-questions" class="space-y-3 mb-4"></div>
+        <form id="question-form" class="space-y-2">
+          <label for="question-text" class="block text-sm">Câu hỏi của bạn</label>
+          <textarea id="question-text" required maxlength="2000" class="block w-full border rounded p-2"></textarea>
+          <button class="border border-brand-600 text-brand-600 px-3 py-1 rounded">Gửi câu hỏi</button>
+        </form>
+      </section>
 
       <section id="related-section" class="hidden space-y-2">
         <h2 class="text-sm font-medium uppercase text-slate-500 px-1">Có thể bạn cũng thích</h2>
@@ -147,9 +161,91 @@
   </div>
 
   <script src="/static/js/product_card.js"></script>
+  <script src="/static/js/account_security.js"></script>
   <script>
     let CURRENT_PRODUCT = null;
     let CURRENT_REVIEWS = [];
+
+    function selectedVariant() {
+      const id = Number(document.getElementById('variant-select').value);
+      return CURRENT_PRODUCT?.variants?.find(v => v.id === id);
+    }
+
+    function purchaseStock() {
+      return CURRENT_PRODUCT?.variants?.length ? selectedVariant()?.stock ?? 0 : CURRENT_PRODUCT?.stock_quantity ?? 0;
+    }
+
+    function renderPurchaseOption() {
+      const variant = selectedVariant();
+      const requiresChoice = CURRENT_PRODUCT.variants?.length && !variant;
+      const stock = purchaseStock();
+      const price = variant?.price ?? CURRENT_PRODUCT.price;
+      document.getElementById('product-price').textContent = formatVnd(price);
+      const listPrice = CURRENT_PRODUCT.original_price;
+      const discount = listPrice > price ? Math.round((1 - price / listPrice) * 100) : 0;
+      const discountLabel = document.getElementById('product-discount');
+      discountLabel.textContent = `-${discount}%`;
+      discountLabel.classList.toggle('hidden', !discount);
+      document.getElementById('product-original-price').classList.toggle('hidden', !discount);
+      const quantity = document.getElementById('purchase-quantity');
+      quantity.max = Math.max(1, stock);
+      quantity.value = Math.min(Number(quantity.value) || 1, Math.max(1, stock));
+      const hint = document.getElementById('stock-hint');
+      hint.textContent = requiresChoice ? 'Vui lòng chọn phân loại' : stock ? `${stock} sản phẩm có sẵn` : 'Sản phẩm đã hết hàng';
+      hint.classList.toggle('text-rose-600', !requiresChoice && stock <= 5);
+      document.querySelectorAll('#buy-actions button').forEach(button => {
+        button.disabled = !stock;
+        button.classList.toggle('opacity-50', !stock);
+      });
+    }
+
+    async function reportProductContent(type, id) {
+      const token = localStorage.getItem('escrow_token');
+      if (!token) {
+        location.href = `/auth/login?redirect=${encodeURIComponent(location.pathname)}`;
+        return;
+      }
+      const reason = prompt('Lý do báo cáo nội dung');
+      if (!reason?.trim()) return;
+      try {
+        await featureRequest(`/api/reports/${type}/${id}`, {token, method: 'POST', body: {reason}});
+        showToast('Đã gửi báo cáo.');
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    async function loadProductQuestions(productId) {
+      const list = document.getElementById('product-questions');
+      try {
+        const questions = await featureRequest(`/api/products/${productId}/questions`);
+        list.innerHTML = questions.map(q => `<article class="border-b pb-2 text-sm">
+          <p class="font-medium">${escapeAttr(q.question)}</p>
+          <p class="mt-1">Shop trả lời: ${escapeAttr(q.answer)}</p>
+          <button class="mt-1 underline text-xs" onclick="reportProductContent('question', ${Number(q.id)})">Báo cáo</button>
+        </article>`).join('') || '<p class="text-sm text-slate-500">Chưa có câu hỏi được trả lời.</p>';
+      } catch (err) {
+        list.textContent = err.message;
+      }
+      document.getElementById('question-form').onsubmit = async event => {
+        event.preventDefault();
+        const token = localStorage.getItem('escrow_token');
+        if (!token) {
+          location.href = `/auth/login?redirect=${encodeURIComponent(location.pathname)}`;
+          return;
+        }
+        const input = document.getElementById('question-text');
+        try {
+          const row = await featureRequest(`/api/products/${productId}/questions`, {
+            token, method: 'POST', body: {question: input.value}
+          });
+          input.value = '';
+          showToast(row.moderation_status === 'PENDING' ? 'Câu hỏi đang chờ duyệt.' : 'Đã gửi câu hỏi đến Shop.');
+        } catch (err) {
+          showToast(err.message);
+        }
+      };
+    }
 
     function showToast(msg) {
       const toast = document.getElementById('toast');
@@ -172,7 +268,7 @@
 
     function changeQuantity(delta) {
       const input = document.getElementById('purchase-quantity');
-      const max = CURRENT_PRODUCT ? CURRENT_PRODUCT.stock_quantity : 1;
+      const max = Math.max(1, purchaseStock());
       input.value = Math.min(max, Math.max(1, (parseInt(input.value, 10) || 1) + delta));
     }
 
@@ -192,6 +288,10 @@
       const categoryLink = document.getElementById('breadcrumb-category');
       categoryLink.innerText = p.category;
       categoryLink.href = `/?category=${encodeURIComponent(p.category)}`;
+      const subcategory = document.getElementById('breadcrumb-subcategory');
+      subcategory.textContent = p.subcategory || '';
+      subcategory.hidden = !p.subcategory;
+      document.getElementById('breadcrumb-subcategory-separator').hidden = !p.subcategory;
       document.getElementById('breadcrumb-product-name').innerText = p.name;
 
       const images = p.images_list && p.images_list.length ? p.images_list : [PRODUCT_IMAGE_FALLBACK];
@@ -216,32 +316,21 @@
       document.getElementById('product-rating-stars').innerText = starText(p.average_rating);
       document.getElementById('product-review-count').innerText = formatCompact(p.review_count);
       document.getElementById('product-sold').innerText = formatCompact(p.sold_count);
-      document.getElementById('product-price').innerText = formatVnd(p.price);
-
-      if (p.discount_percent > 0) {
-        const original = document.getElementById('product-original-price');
-        original.innerText = formatVnd(p.original_price);
-        original.classList.remove('hidden');
-        const discount = document.getElementById('product-discount');
-        discount.innerText = `-${p.discount_percent}%`;
-        discount.classList.remove('hidden');
-      }
+      document.getElementById('product-original-price').textContent = p.original_price ? formatVnd(p.original_price) : '';
 
       document.getElementById('shop-location').innerText = p.shop_location || '';
       document.getElementById('product-distance').innerText = p.distance_km !== null ? ` • Cách bạn ${p.distance_km} km` : '';
 
-      const hint = document.getElementById('stock-hint');
-      if (p.stock_quantity <= 0) {
-        hint.innerText = 'Sản phẩm đã hết hàng';
-        hint.classList.add('text-rose-600');
-        document.getElementById('buy-actions').querySelectorAll('button').forEach(b => {
-          b.disabled = true;
-          b.classList.add('opacity-50', 'cursor-not-allowed');
-        });
-      } else {
-        hint.innerText = `${p.stock_quantity} sản phẩm có sẵn`;
-        if (p.low_stock_warning) hint.classList.add('text-rose-600');
+      if (p.variants?.length) {
+        document.getElementById('variant-picker').hidden = false;
+        const select = document.getElementById('variant-select');
+        select.append(new Option('Chọn phân loại', ''));
+        for (const option of p.variants) {
+          select.append(new Option(option.name, option.id));
+        }
+        select.onchange = renderPurchaseOption;
       }
+      renderPurchaseOption();
 
       if (p.shop_info) {
         document.getElementById('shop-name').innerText = p.shop_info.shop_name;
@@ -284,7 +373,8 @@
             <div class="text-brand-500 mt-0.5">${starText(r.rating)}</div>
             <div class="text-slate-400 mt-0.5">${r.created_at ? new Date(r.created_at).toLocaleDateString('vi-VN') : ''}${r.is_verified_purchase ? ' • <span class="text-emerald-700">Đã mua hàng</span>' : ''}</div>
             <p class="text-slate-700 text-sm mt-2 leading-relaxed">${escapeAttr(r.comment || '')}</p>
-            ${r.media_urls ? `<img src="${escapeAttr(r.media_urls)}" alt="Ảnh đánh giá" class="w-20 h-20 object-cover mt-2 border border-slate-200">` : ''}
+            <div class="flex gap-1">${(r.photo_urls || []).map(url => `<img src="${escapeAttr(url)}" alt="Ảnh đánh giá" loading="lazy" class="w-20 h-20 object-cover mt-2 border border-slate-200">`).join('')}</div>
+            <button class="mt-1 underline" onclick="reportProductContent('review', ${Number(r.id)})">Báo cáo</button>
           </div>
         </article>
       `).join('');
@@ -302,26 +392,34 @@
     function handleAddToCartFromDetail() {
       const p = CURRENT_PRODUCT;
       if (!p) return false;
+      const variant = selectedVariant();
+      const stock = purchaseStock();
+      if (p.variants?.length && !variant) return false;
       const qty = Math.max(1, parseInt(document.getElementById('purchase-quantity').value, 10) || 1);
       const cart = readCart();
-      const existing = cart.find(it => it.product_id === p.id);
+      const existing = cart.find(it => it.product_id === p.id && (it.variant_id ?? null) === (variant?.id ?? null));
       const inCart = existing ? existing.quantity : 0;
-      if (inCart + qty > p.stock_quantity) {
-        showToast(`Chỉ còn ${p.stock_quantity} sản phẩm, giỏ của bạn đã có ${inCart}`);
+      if (inCart + qty > stock) {
+        showToast(`Chỉ còn ${stock} sản phẩm, giỏ của bạn đã có ${inCart}`);
         return false;
       }
       if (existing) {
         existing.quantity += qty;
         existing.selected = true;
+        existing.price = variant?.price ?? p.price;
+        existing.stock = stock;
+        existing.variant_name = variant?.name;
       } else {
         cart.push({
           product_id: p.id,
+          variant_id: variant?.id,
+          variant_name: variant?.name,
           name: p.name,
-          price: p.price,
+          price: variant?.price ?? p.price,
           shop_id: p.shop_id,
           shop_name: p.shop_info?.shop_name || 'Shop',
           image: productImage(p),
-          stock: p.stock_quantity,
+          stock,
           quantity: qty,
           selected: true
         });
@@ -350,6 +448,7 @@
         return;
       }
       renderProduct(CURRENT_PRODUCT);
+      loadProductQuestions(productId);
       loadRelatedProducts(CURRENT_PRODUCT);
     });
   </script>

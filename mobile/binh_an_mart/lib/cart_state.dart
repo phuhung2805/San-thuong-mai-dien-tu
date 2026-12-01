@@ -8,31 +8,47 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'market_models.dart';
 
 class CartLine {
-  const CartLine(this.product, this.quantity, {this.selected = true});
+  const CartLine(
+    this.product,
+    this.quantity, {
+    this.selected = true,
+    this.variant,
+  });
 
   factory CartLine.fromJson(Json json) => CartLine(
     Product.fromJson(json['product'] as Json),
     number(json, 'quantity').toInt(),
     selected: json['selected'] as bool? ?? true,
+    variant: json['variant'] is Json
+        ? ProductVariant(json['variant'] as Json)
+        : null,
   );
 
   final Product product;
   final int quantity;
   final bool selected;
-  num get total => product.price * quantity;
+  final ProductVariant? variant;
+  (int, int?) get key => (product.id, variant?.id);
+  int get stock => variant?.stock ?? product.stock;
+  num get total => (variant?.price ?? product.price) * quantity;
 
   Json toJson() => {
     'product': product.json,
     'quantity': quantity,
     'selected': selected,
+    if (variant != null) 'variant': variant!.json,
   };
-  Json toOrder() => {'product_id': product.id, 'quantity': quantity};
+  Json toOrder() => {
+    'product_id': product.id,
+    'quantity': quantity,
+    if (variant != null) 'variant_id': variant!.id,
+  };
 }
 
 class CartState extends ChangeNotifier {
   CartState({this.storageKey});
   final String? storageKey;
-  final _lines = <int, CartLine>{};
+  final _lines = <(int, int?), CartLine>{};
   Future<void> _writes = Future.value();
 
   List<CartLine> get lines => List.unmodifiable(_lines.values);
@@ -53,33 +69,41 @@ class CartState extends ChangeNotifier {
     if (saved == null) return;
     for (final json in objects(jsonDecode(saved))) {
       final line = CartLine.fromJson(json);
-      if (line.quantity > 0) _lines[line.product.id] = line;
+      if (line.quantity > 0) _lines[line.key] = line;
     }
     notifyListeners();
   }
 
-  void add(Product product, int quantity) {
-    final existing = _lines[product.id];
-    final count = min((existing?.quantity ?? 0) + quantity, product.stock);
+  void add(Product product, int quantity, {ProductVariant? variant}) {
+    if (product.variants.isNotEmpty && variant == null) return;
+    final key = (product.id, variant?.id);
+    final existing = _lines[key];
+    final count = min(
+      (existing?.quantity ?? 0) + quantity,
+      variant?.stock ?? product.stock,
+    );
     if (count <= 0 || quantity <= 0) return;
-    _lines[product.id] = CartLine(
+    _lines[key] = CartLine(
       product,
       count,
       selected: existing?.selected ?? true,
+      variant: variant,
     );
     _changed();
   }
 
-  void quantity(int id, int quantity) {
-    final line = _lines[id];
+  void quantity(int id, int quantity, {int? variantId}) {
+    final key = (id, variantId);
+    final line = _lines[key];
     if (line == null) return;
     if (quantity <= 0) {
-      _lines.remove(id);
+      _lines.remove(key);
     } else {
-      _lines[id] = CartLine(
+      _lines[key] = CartLine(
         line.product,
-        min(quantity, line.product.stock),
+        min(quantity, line.stock),
         selected: line.selected,
+        variant: line.variant,
       );
     }
     _changed();
@@ -87,12 +111,13 @@ class CartState extends ChangeNotifier {
 
   void select(Iterable<CartLine> lines, bool selected) {
     for (final line in lines) {
-      final current = _lines[line.product.id];
+      final current = _lines[line.key];
       if (current != null) {
-        _lines[line.product.id] = CartLine(
+        _lines[line.key] = CartLine(
           current.product,
           current.quantity,
           selected: selected,
+          variant: current.variant,
         );
       }
     }
@@ -101,20 +126,29 @@ class CartState extends ChangeNotifier {
 
   void purchased(List<CartLine> lines) {
     for (final line in lines) {
-      final current = _lines[line.product.id];
+      final current = _lines[line.key];
       if (current == null) continue;
       final remaining = current.quantity - line.quantity;
       if (remaining <= 0) {
-        _lines.remove(line.product.id);
+        _lines.remove(line.key);
       } else {
-        _lines[line.product.id] = CartLine(
+        _lines[line.key] = CartLine(
           current.product,
           remaining,
           selected: current.selected,
+          variant: current.variant,
         );
       }
     }
     _changed();
+  }
+
+  void removeUnavailable(Set<int> checked, Set<int> available) {
+    final before = _lines.length;
+    _lines.removeWhere(
+      (key, _) => checked.contains(key.$1) && !available.contains(key.$1),
+    );
+    if (_lines.length != before) _changed();
   }
 
   void _changed() {

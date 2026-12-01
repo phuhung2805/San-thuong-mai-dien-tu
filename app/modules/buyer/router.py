@@ -34,6 +34,8 @@ def get_buyer_orders(
             "shop_name": shop.shop_name if shop else "Đa gian hàng",
             "total_amount": ord.total_amount,
             "shipping_fee": ord.shipping_fee,
+            "shop_discount": ord.shop_discount,
+            "platform_discount": ord.platform_discount,
             "final_amount": ord.final_amount,
             "status": ord.status,
             "shipping_address": ord.shipping_address,
@@ -47,6 +49,8 @@ def get_buyer_orders(
                     "id": it.id,
                     "product_id": it.product_id,
                     "product_name": it.product.name if it.product else f"Sản phẩm #{it.product_id}",
+                    "variant_id": it.variant_id,
+                    "variant_name": it.variant_name,
                     "image": next(iter(parse_images_list(it.product.images)), None) if it.product else None,
                     "quantity": it.quantity,
                     "unit_price": it.unit_price

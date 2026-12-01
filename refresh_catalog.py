@@ -3,14 +3,16 @@
 from collections import Counter
 from itertools import chain
 
-from sqlalchemy import inspect, select, text, union
+from sqlalchemy import select, union
 
 from app.catalog import (
     ACCESSORIES, BEAUTY, BOOKS, ELECTRONICS, FASHION, FOOD, HOME, SPORTS,
     assign_products, listing_fields, load_catalog,
 )
-from app.database import SessionLocal
-from app.models import OrderItem, Product, Review, Shop
+from app.database import Base, SessionLocal, ensure_columns
+from app.demo_features import seed_demo_features
+from app.models import OrderItem, Product, ProductQuestion, Review, Shop
+from app.modules.discovery.categories import assign_category, seed_category_tree
 
 RELATED = {
     ELECTRONICS: (ACCESSORIES,), FASHION: (ACCESSORIES, SPORTS),
@@ -20,7 +22,7 @@ RELATED = {
 }
 
 
-def refresh_catalog(db_session_factory=SessionLocal):
+def refresh_catalog(db_session_factory=SessionLocal, *, include_demo_features=False):
     catalog = load_catalog()
     entries = {entry["name"]: entry for entry in catalog}
     summary = dict(updated=0, deleted=0, inserted=0)
@@ -28,13 +30,15 @@ def refresh_catalog(db_session_factory=SessionLocal):
         connection = db.connection()
         if connection.dialect.name == "sqlite" and not connection.connection.driver_connection.in_transaction:
             connection.exec_driver_sql("BEGIN IMMEDIATE")
-        if "original_price" not in {column["name"] for column in inspect(connection).get_columns("products")}:
-            db.execute(text("ALTER TABLE products ADD COLUMN original_price FLOAT"))
+        Base.metadata.create_all(bind=connection)
+        ensure_columns(connection)
+        categories = seed_category_tree(db)
 
         shops = db.scalars(select(Shop).order_by(Shop.id)).all()
         if not shops:
             raise ValueError("Catalog refresh requires at least one shop.")
-        protected_ids = set(db.scalars(union(select(OrderItem.product_id), select(Review.product_id))))
+        protected_ids = set(db.scalars(union(select(OrderItem.product_id), select(Review.product_id),
+                                            select(ProductQuestion.product_id))))
         if len(protected_ids) > len(entries):
             raise ValueError("The catalog has fewer entries than the database has products with orders or reviews.")
 
@@ -88,18 +92,25 @@ def refresh_catalog(db_session_factory=SessionLocal):
             changes = {key: value for key, value in listing_fields(entry).items() if getattr(product, key) != value}
             for key, value in changes.items():
                 setattr(product, key, value)
+            if product.category_id is None or changes.keys() & {"category", "name"}:
+                assign_category(db, product, categories)
             summary["updated"] += bool(changes)
 
         # Flush deletions before inserting, including on databases with a unique name index.
         db.flush()
         for fields in assign_products((entry for entry in catalog if entry["name"] in available), shops, counts):
-            db.add(Product(**fields))
+            product = Product(**fields)
+            assign_category(db, product, categories)
+            db.add(product)
             summary["inserted"] += 1
+        if include_demo_features:
+            db.flush()
+            seed_demo_features(db)
 
     return summary
 
 
 if __name__ == "__main__":
-    result = refresh_catalog()
+    result = refresh_catalog(include_demo_features=True)
     print("Catalog refresh: " + ", ".join(f"{count} {action}" for action, count in result.items()) + ".")
 

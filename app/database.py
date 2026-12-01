@@ -4,6 +4,7 @@ from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.engine import Connection, make_url
 from sqlalchemy.orm import declarative_base, sessionmaker
 from app.config import settings
+import app.textsearch  # noqa: F401  registers vn_fold() on every SQLite connection
 
 # For SQLite, check_same_thread=False allows multi-threaded requests in FastAPI
 database_url = make_url(settings.DATABASE_URL)
@@ -50,6 +51,21 @@ def ensure_product_columns(bind):
 LATER_COLUMNS = [
     ("users", "token_version", "INTEGER NOT NULL DEFAULT 0"),
     ("escrow_wallets", "release_at", "DATETIME"),
+    ("users", "totp_secret", "VARCHAR(64)"),
+    ("users", "totp_pending_secret", "VARCHAR(64)"),
+    ("products", "category_id", "INTEGER REFERENCES categories(id)"),
+    ("order_items", "variant_id", "INTEGER REFERENCES product_variants(id)"),
+    ("order_items", "variant_name", "VARCHAR(120)"),
+    ("orders", "shop_discount", "FLOAT NOT NULL DEFAULT 0"),
+    ("orders", "platform_discount", "FLOAT NOT NULL DEFAULT 0"),
+    ("reviews", "moderation_status", "VARCHAR(16) NOT NULL DEFAULT 'PUBLIC'"),
+    ("shops", "description", "TEXT"),
+    ("shops", "phone", "VARCHAR(50)"),
+    ("shops", "logo", "VARCHAR(2048)"),
+    ("shops", "status", "VARCHAR(16) NOT NULL DEFAULT 'ACTIVE'"),
+    ("shops", "reject_reason", "TEXT"),
+    ("products", "is_visible", "BOOLEAN NOT NULL DEFAULT TRUE"),
+    ("orders", "confirmed_at", "TIMESTAMP"),
 ]
 
 

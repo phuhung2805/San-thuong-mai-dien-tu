@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 
 import '../api_client.dart';
@@ -20,112 +22,135 @@ Future<void> startCheckout(
   await openPage<void>(context, CheckoutScreen(lines, fromCart: fromCart));
 }
 
-class CartScreen extends StatelessWidget {
+class CartScreen extends StatefulWidget {
   const CartScreen({super.key});
 
   @override
+  State<CartScreen> createState() => _CartScreenState();
+}
+
+class _CartScreenState extends State<CartScreen> {
+  Future<bool> _checkAvailability(MarketScope scope) async {
+    final ids = scope.cart.lines.map((line) => line.product.id).toSet();
+    if (ids.isEmpty) return true;
+    final available = await scope.api!.request(
+      'POST',
+      '/api/orders/cart-availability',
+      (data) => (data as List).cast<int>().toSet(),
+      body: {'product_ids': ids.toList()},
+      authenticated: false,
+    );
+    if (mounted) scope.cart.removeUnavailable(ids, available);
+    return true;
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final cart = MarketScope.of(context).cart;
+    final scope = MarketScope.of(context);
+    final cart = scope.cart;
     return Scaffold(
       appBar: AppBar(title: const Text('Giỏ hàng')),
-      body: ListenableBuilder(
-        listenable: cart,
-        builder: (_, _) {
-          if (cart.lines.isEmpty) {
-            return const EmptyPanel(
-              'Giỏ hàng đang trống.',
-              icon: Icons.shopping_cart_outlined,
-            );
-          }
-          final selected = cart.selected;
-          final api = MarketScope.of(context).api!;
-          return Column(
-            children: [
-              Expanded(
-                child: ListView(
-                  padding: const EdgeInsets.all(10),
-                  children: [
-                    for (final shop in cart.shops.values)
-                      Card(
-                        child: Column(
-                          children: [
-                            CheckboxListTile(
-                              title: Text(
-                                shop.first.product.shop,
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w800,
+      body: ResourcePage<bool>(
+        load: () => _checkAvailability(scope),
+        builder: (_, _) => ListenableBuilder(
+          listenable: cart,
+          builder: (_, _) {
+            if (cart.lines.isEmpty) {
+              return const EmptyPanel(
+                'Giỏ hàng đang trống.',
+                icon: Icons.shopping_cart_outlined,
+              );
+            }
+            final selected = cart.selected;
+            final api = MarketScope.of(context).api!;
+            return Column(
+              children: [
+                Expanded(
+                  child: ListView(
+                    padding: const EdgeInsets.all(10),
+                    children: [
+                      for (final shop in cart.shops.values)
+                        Card(
+                          child: Column(
+                            children: [
+                              CheckboxListTile(
+                                title: Text(
+                                  shop.first.product.shop,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                                secondary: const Icon(
+                                  Icons.storefront_outlined,
+                                  color: forest,
+                                ),
+                                value: shop.every((line) => line.selected)
+                                    ? true
+                                    : shop.any((line) => line.selected)
+                                    ? null
+                                    : false,
+                                tristate: true,
+                                onChanged: (_) => cart.select(
+                                  shop,
+                                  !shop.every((line) => line.selected),
                                 ),
                               ),
-                              secondary: const Icon(
-                                Icons.storefront_outlined,
-                                color: forest,
-                              ),
-                              value: shop.every((line) => line.selected)
-                                  ? true
-                                  : shop.any((line) => line.selected)
-                                  ? null
-                                  : false,
-                              tristate: true,
-                              onChanged: (_) => cart.select(
-                                shop,
-                                !shop.every((line) => line.selected),
-                              ),
-                            ),
-                            for (final line in shop) _CartItem(cart, line),
-                          ],
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-              SafeArea(
-                top: false,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      CheckboxListTile(
-                        contentPadding: EdgeInsets.zero,
-                        controlAffinity: ListTileControlAffinity.leading,
-                        title: const Text('Chọn tất cả'),
-                        value: selected.length == cart.lines.length,
-                        onChanged: (checked) =>
-                            cart.select(cart.lines, checked ?? false),
-                      ),
-                      if (selected.isEmpty)
-                        const Text('Chọn sản phẩm để tính phí giao hàng.')
-                      else
-                        ResourcePage<Map<int, num>>(
-                          key: ValueKey(
-                            selected.map((line) => line.product.id).join(','),
+                              for (final line in shop) _CartItem(cart, line),
+                            ],
                           ),
-                          load: () => api.quote(
-                            selected.map((line) => line.product.id),
-                          ),
-                          builder: (fees, _) =>
-                              Totals(items: selected, fees: fees),
                         ),
-                      const SizedBox(height: 8),
-                      FilledButton(
-                        onPressed: selected.isEmpty
-                            ? null
-                            : () => startCheckout(
-                                context,
-                                selected,
-                                fromCart: true,
-                              ),
-                        child: Text(
-                          'Mua hàng (${selected.fold<int>(0, (sum, line) => sum + line.quantity)})',
-                        ),
-                      ),
                     ],
                   ),
                 ),
-              ),
-            ],
-          );
-        },
+                SafeArea(
+                  top: false,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        CheckboxListTile(
+                          contentPadding: EdgeInsets.zero,
+                          controlAffinity: ListTileControlAffinity.leading,
+                          title: const Text('Chọn tất cả'),
+                          value: selected.length == cart.lines.length,
+                          onChanged: (checked) =>
+                              cart.select(cart.lines, checked ?? false),
+                        ),
+                        if (selected.isEmpty)
+                          const Text('Chọn sản phẩm để tính phí giao hàng.')
+                        else
+                          ResourcePage<Map<int, num>>(
+                            key: ValueKey(
+                              selected.map((line) => line.product.id).join(','),
+                            ),
+                            load: () => api.quote(
+                              selected.map((line) => line.product.id),
+                            ),
+                            builder: (fees, _) =>
+                                Totals(items: selected, fees: fees),
+                          ),
+                        const SizedBox(height: 8),
+                        FilledButton(
+                          onPressed: selected.isEmpty
+                              ? null
+                              : () => startCheckout(
+                                  context,
+                                  selected,
+                                  fromCart: true,
+                                ),
+                          child: Text(
+                            'Mua hàng (${selected.fold<int>(0, (sum, line) => sum + line.quantity)})',
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }
@@ -165,12 +190,16 @@ class _CartItem extends StatelessWidget {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
-              Price(line.product),
+              if (line.variant case final variant?) Text(variant.name),
+              Price(line.product.withVariant(line.variant)),
               QuantityPicker(
                 value: line.quantity,
-                max: line.product.stock,
-                onChanged: (quantity) =>
-                    cart.quantity(line.product.id, quantity),
+                max: line.stock,
+                onChanged: (quantity) => cart.quantity(
+                  line.product.id,
+                  quantity,
+                  variantId: line.variant?.id,
+                ),
               ),
             ],
           ),
@@ -178,7 +207,8 @@ class _CartItem extends StatelessWidget {
         IconButton(
           tooltip: 'Xóa sản phẩm',
           icon: const Icon(Icons.delete_outline),
-          onPressed: () => cart.quantity(line.product.id, 0),
+          onPressed: () =>
+              cart.quantity(line.product.id, 0, variantId: line.variant?.id),
         ),
       ],
     ),
@@ -186,9 +216,24 @@ class _CartItem extends StatelessWidget {
 }
 
 class Totals extends StatelessWidget {
-  const Totals({super.key, required this.items, required this.fees});
+  const Totals({
+    super.key,
+    required this.items,
+    required this.fees,
+    this.preview,
+  });
   final List<CartLine> items;
   final Map<int, num> fees;
+  final Json? preview;
+
+  static num merchandise(Iterable<CartLine> items, Json? preview) {
+    final value = preview?['subtotal'];
+    return switch (value) {
+      num amount => amount,
+      String amount => num.tryParse(amount) ?? subtotal(items),
+      _ => subtotal(items),
+    };
+  }
 
   static num shipping(Iterable<CartLine> items, Map<int, num> fees) => items
       .map((line) => line.product.shopId)
@@ -197,14 +242,18 @@ class Totals extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final sub = subtotal(items);
+    final sub = merchandise(items, preview);
     final fee = shipping(items, fees);
+    final shop = number(preview ?? {}, 'shop_discount');
+    final platform = number(preview ?? {}, 'platform_discount');
     return Column(
       children: [
         _row('Tiền hàng', sub),
         _row('Phí vận chuyển', fee),
+        if (shop > 0) _row('Mã gian hàng', -shop),
+        if (platform > 0) _row('Mã của sàn', -platform),
         const Divider(height: 12),
-        _row('Tổng thanh toán', sub + fee, emphasis: true),
+        _row('Tổng thanh toán', sub + fee - shop - platform, emphasis: true),
       ],
     );
   }
@@ -256,6 +305,77 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   String _method = 'COD';
   bool _busy = false;
   String? _error;
+  Json? _voucherPreview;
+  final _platformCode = TextEditingController();
+  final _shopCodes = <int, TextEditingController>{};
+  Json _appliedVouchers = {};
+  List<Json> _availableVouchers = [];
+  bool _voucherBusy = false;
+  String? _voucherMessage;
+
+  @override
+  void initState() {
+    super.initState();
+    for (final line in widget.lines) {
+      _shopCodes.putIfAbsent(line.product.shopId, TextEditingController.new);
+    }
+  }
+
+  List<Json> get _orderLines =>
+      widget.lines.map((line) => line.toOrder()).toList();
+
+  Future<void> _vouchers({required bool list}) async {
+    if (_busy || _voucherBusy) return;
+    final api = MarketScope.of(context).api!;
+    setState(() {
+      _voucherBusy = true;
+      _voucherMessage = null;
+    });
+    try {
+      if (list) {
+        final rows = await api.list(
+          '/api/vouchers',
+          query: {'items': jsonEncode(_orderLines)},
+        );
+        if (mounted) {
+          setState(() {
+            _availableVouchers = rows;
+            if (rows.isEmpty) {
+              _voucherMessage = 'Chưa có mã phù hợp với giỏ hàng.';
+            }
+          });
+        }
+      } else {
+        final platform = _platformCode.text.trim();
+        final shops = {
+          for (final entry in _shopCodes.entries)
+            if (entry.value.text.trim().isNotEmpty)
+              '${entry.key}': entry.value.text.trim(),
+        };
+        final codes = {
+          if (platform.isNotEmpty) 'platform_voucher': platform,
+          if (shops.isNotEmpty) 'shop_vouchers': shops,
+        };
+        final row = await api.post('/api/vouchers/preview', {
+          'items': _orderLines,
+          ...codes,
+        });
+        if (mounted) {
+          setState(() {
+            _appliedVouchers = codes;
+            _voucherPreview = row;
+            _voucherMessage = number(row, 'discount') > 0
+                ? 'Đã áp dụng mã giảm giá.'
+                : 'Đã bỏ mã giảm giá.';
+          });
+        }
+      }
+    } catch (error) {
+      if (mounted) setState(() => _voucherMessage = errorText(error));
+    } finally {
+      if (mounted) setState(() => _voucherBusy = false);
+    }
+  }
 
   @override
   void didChangeDependencies() {
@@ -312,17 +432,22 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   }
 
   static String _normalizePhone(String phone) => phone.replaceAll(' ', '');
-  static final _vietnamesePhone = RegExp(r'^0[0-9]{9}$');
+  // Same rule as the server: 10 digits, mobile prefixes 03/05/07/08/09.
+  static final _vietnamesePhone = RegExp(r'^0[35789][0-9]{8}$');
 
   @override
   void dispose() {
     _address.dispose();
     _phone.dispose();
+    _platformCode.dispose();
+    for (final field in _shopCodes.values) {
+      field.dispose();
+    }
     super.dispose();
   }
 
   Future<void> _place(Map<int, num> fees) async {
-    if (_busy) return;
+    if (_busy || _voucherBusy) return;
     FocusScope.of(context).unfocus();
     final invalid = _form.currentState!.validateGranularly();
     if (invalid.isNotEmpty) {
@@ -351,8 +476,17 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     var checkoutSucceeded = false;
     try {
       if (_method == 'VNPAY_ESCROW' || _method == 'MOMO_ESCROW') {
+        final preview = _appliedVouchers.isEmpty
+            ? _voucherPreview
+            : await api.post('/api/vouchers/preview', {
+                'items': _orderLines,
+                ..._appliedVouchers,
+              });
         final total =
-            subtotal(widget.lines) + Totals.shipping(widget.lines, fees);
+            Totals.merchandise(widget.lines, preview) +
+            Totals.shipping(widget.lines, fees) -
+            number(preview ?? {}, 'discount');
+        if (!mounted) return;
         final payment = await api.get(
           '/api/escrow/mock-qr-payment',
           auth: false,
@@ -408,7 +542,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       }
       checkoutSent = true;
       final result = await api.post('/api/orders/checkout', {
-        'items': widget.lines.map((line) => line.toOrder()).toList(),
+        'items': _orderLines,
+        ..._appliedVouchers,
         'shipping_address': address,
         'phone': phone,
         'payment_method': _method,
@@ -540,11 +675,17 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       contentPadding: EdgeInsets.zero,
                       title: Text(line.product.name),
                       subtitle: Text(
-                        '${line.product.shop} · ×${line.quantity}',
+                        '${line.product.shop} · ${line.variant == null ? '' : '${line.variant!.name} · '}×${line.quantity}',
                       ),
                       trailing: Text(money(line.total)),
                     ),
-                  Totals(items: widget.lines, fees: fees),
+                  _voucherFields(),
+                  const SizedBox(height: 12),
+                  Totals(
+                    items: widget.lines,
+                    fees: fees,
+                    preview: _voucherPreview,
+                  ),
                   const SizedBox(height: 16),
                   if (_error != null)
                     Padding(
@@ -557,7 +698,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       ),
                     ),
                   FilledButton(
-                    onPressed: _busy ? null : () => _place(fees),
+                    onPressed: _busy || _voucherBusy
+                        ? null
+                        : () => _place(fees),
                     child: Text(_busy ? 'Đang xử lý…' : 'Đặt hàng'),
                   ),
                 ],
@@ -568,6 +711,79 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       ),
     );
   }
+
+  Widget _voucherFields() {
+    final shops = {
+      for (final line in widget.lines) line.product.shopId: line.product.shop,
+    };
+    return ExpansionTile(
+      tilePadding: EdgeInsets.zero,
+      title: const Text(
+        'Mã giảm giá',
+        style: TextStyle(fontWeight: FontWeight.w800),
+      ),
+      subtitle: _appliedVouchers.isEmpty
+          ? null
+          : Text(
+              'Đã áp dụng · −${money(number(_voucherPreview ?? {}, 'discount'))}',
+            ),
+      expandedCrossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _voucherField(_platformCode, 'Mã của sàn'),
+        for (final entry in _shopCodes.entries)
+          _voucherField(entry.value, 'Mã gian hàng · ${shops[entry.key]}'),
+        Wrap(
+          spacing: 8,
+          children: [
+            OutlinedButton(
+              onPressed: _busy || _voucherBusy
+                  ? null
+                  : () => _vouchers(list: false),
+              child: const Text('Áp dụng'),
+            ),
+            TextButton(
+              onPressed: _busy || _voucherBusy
+                  ? null
+                  : () => _vouchers(list: true),
+              child: const Text('Xem mã có thể dùng'),
+            ),
+          ],
+        ),
+        if (_voucherMessage != null) Text(_voucherMessage!),
+        Wrap(
+          spacing: 6,
+          children: [
+            for (final voucher in _availableVouchers)
+              ActionChip(
+                label: Text(
+                  '${string(voucher, 'code')} · −${money(number(voucher, 'discount'))}',
+                ),
+                onPressed: _busy || _voucherBusy
+                    ? null
+                    : () {
+                        final field = voucher['scope'] == 'PLATFORM'
+                            ? _platformCode
+                            : _shopCodes[number(voucher, 'shop_id').toInt()];
+                        field?.text = string(voucher, 'code');
+                      },
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _voucherField(TextEditingController controller, String label) =>
+      Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: TextField(
+          controller: controller,
+          enabled: !_busy && !_voucherBusy,
+          maxLength: 40,
+          textCapitalization: TextCapitalization.characters,
+          decoration: InputDecoration(labelText: label, counterText: ''),
+        ),
+      );
 }
 
 class CheckoutSuccess extends StatelessWidget {

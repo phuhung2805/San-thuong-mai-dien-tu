@@ -1,7 +1,7 @@
 import datetime
-from sqlalchemy import event
+from sqlalchemy import event, true
 from sqlalchemy import (
-    Column, Integer, String, Float, Boolean, DateTime, ForeignKey, Text
+    Column, Integer, String, Float, Boolean, DateTime, ForeignKey, Text, UniqueConstraint
 )
 from sqlalchemy.orm import relationship
 from app.database import Base
@@ -12,6 +12,13 @@ class UserRole:
     SHIPPER = "Shipper"
     BUYER = "Buyer"
     ALL = [ADMIN, SHOP, SHIPPER, BUYER]
+
+class ShopStatus:
+    PENDING = "PENDING"
+    ACTIVE = "ACTIVE"
+    SUSPENDED = "SUSPENDED"
+    REJECTED = "REJECTED"
+
 
 class OrderStatus:
     PENDING = "PENDING"
@@ -64,6 +71,8 @@ class User(Base):
     role = Column(String(50), nullable=False, default=UserRole.BUYER)
     fraud_score = Column(Integer, default=0)  # Fraud warning score (Module 8)
     token_version = Column(Integer, nullable=False, default=0)  # Bumped on password change: old JWTs stop working
+    totp_secret = Column(String(64))
+    totp_pending_secret = Column(String(64))
     reset_token = Column(String(255), nullable=True) # Password reset token (Module 1)
     reset_token_expiry = Column(DateTime, nullable=True)
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
@@ -74,6 +83,20 @@ class User(Base):
     shipper_packages = relationship("Package", back_populates="shipper", foreign_keys="[Package.shipper_id]")
     disputes = relationship("Dispute", back_populates="reporter")
     reviews = relationship("Review", back_populates="buyer")
+
+    @property
+    def totp_enabled(self):
+        return bool(self.totp_secret)
+
+
+class OtpChallenge(Base):
+    __tablename__ = "otp_challenges"
+
+    id = Column(String(64), primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    expires_at = Column(DateTime, nullable=False, index=True)
+    attempts = Column(Integer, nullable=False, default=0)
+    consumed = Column(Boolean, nullable=False, default=False)
 
 
 class Shop(Base):
@@ -88,6 +111,11 @@ class Shop(Base):
     commission_rate = Column(Float, default=0.05)  # 5% default
     wallet_balance = Column(Float, default=0.0)
     shop_secret = Column(String(128), nullable=False)  # Secret key for HMAC tokenization
+    description = Column(Text)
+    phone = Column(String(50))
+    logo = Column(String(2048))
+    status = Column(String(16), nullable=False, default=ShopStatus.ACTIVE, server_default=ShopStatus.ACTIVE)
+    reject_reason = Column(Text)
 
     # Relationships
     owner = relationship("User", back_populates="shops")
@@ -96,6 +124,15 @@ class Shop(Base):
     order_items = relationship("OrderItem", back_populates="shop")
     escrow_wallets = relationship("EscrowWallet", back_populates="shop")
     wallet_transactions = relationship("WalletTransaction", back_populates="shop", cascade="all, delete-orphan")
+
+
+class Category(Base):
+    __tablename__ = "categories"
+    __table_args__ = (UniqueConstraint("parent_id", "name"),)
+
+    id = Column(Integer, primary_key=True)
+    name = Column(String(100), nullable=False)
+    parent_id = Column(Integer, ForeignKey("categories.id"), index=True)
 
 
 class Product(Base):
@@ -110,13 +147,40 @@ class Product(Base):
     stock_quantity = Column(Integer, nullable=False, default=0)
     sold_count = Column(Integer, default=0) # Number of items sold
     category = Column(String(100), nullable=False, index=True)
+    category_id = Column(Integer, ForeignKey("categories.id"), index=True)
     images = Column(Text, nullable=True)  # Comma-separated or JSON list of URLs
     rating = Column(Float, default=4.8)  # Base product rating (3.5 - 5.0)
+    is_visible = Column(Boolean, nullable=False, default=True, server_default=true())
 
     # Relationships
     shop = relationship("Shop", back_populates="products")
     order_items = relationship("OrderItem", back_populates="product")
     reviews = relationship("Review", back_populates="product")
+    variants = relationship("ProductVariant", cascade="all, delete-orphan", order_by="ProductVariant.id")
+
+
+class ProductVariant(Base):
+    __tablename__ = "product_variants"
+    __table_args__ = (UniqueConstraint("product_id", "sku"),)
+
+    id = Column(Integer, primary_key=True)
+    product_id = Column(Integer, ForeignKey("products.id"), nullable=False, index=True)
+    name = Column(String(120), nullable=False)
+    price = Column(Float, nullable=False)
+    stock = Column(Integer, nullable=False)
+    sku = Column(String(80), nullable=False)
+
+
+class StockChange(Base):
+    __tablename__ = "stock_changes"
+
+    id = Column(Integer, primary_key=True)
+    product_id = Column(Integer, ForeignKey("products.id"), nullable=False, index=True)
+    variant_id = Column(Integer, ForeignKey("product_variants.id"))
+    delta = Column(Integer, nullable=False)
+    reason = Column(Text)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    created_at = Column(DateTime, nullable=False, default=datetime.datetime.utcnow)
 
 
 class Order(Base):
@@ -126,9 +190,12 @@ class Order(Base):
     buyer_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     shop_id = Column(Integer, ForeignKey("shops.id"), nullable=True)  # Sub-order per shop
     total_amount = Column(Float, nullable=False)
+    shop_discount = Column(Float, nullable=False, default=0)
+    platform_discount = Column(Float, nullable=False, default=0)
     shipping_fee = Column(Float, default=0.0)
     final_amount = Column(Float, nullable=False)
     status = Column(String(50), default=OrderStatus.PENDING, index=True)
+    confirmed_at = Column(DateTime)
     shipping_address = Column(String(255), nullable=False)
     buyer_latitude = Column(Float, default=21.0300)
     buyer_longitude = Column(Float, default=105.8500)
@@ -153,6 +220,8 @@ class OrderItem(Base):
     id = Column(Integer, primary_key=True, index=True)
     order_id = Column(Integer, ForeignKey("orders.id"), nullable=False)
     product_id = Column(Integer, ForeignKey("products.id"), nullable=False)
+    variant_id = Column(Integer, ForeignKey("product_variants.id"))
+    variant_name = Column(String(120))
     shop_id = Column(Integer, ForeignKey("shops.id"), nullable=False)
     quantity = Column(Integer, nullable=False, default=1)
     unit_price = Column(Float, nullable=False)
@@ -278,6 +347,7 @@ class Review(Base):
     rating = Column(Integer, nullable=False)  # 1 to 5
     comment = Column(Text, nullable=True)
     media_urls = Column(Text, nullable=True)
+    moderation_status = Column(String(16), nullable=False, default="PUBLIC")
     is_verified_purchase = Column(Boolean, default=False)
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
 
@@ -285,6 +355,66 @@ class Review(Base):
     product = relationship("Product", back_populates="reviews")
     buyer = relationship("User", back_populates="reviews")
     order = relationship("Order", back_populates="reviews")
+
+
+class ProductQuestion(Base):
+    __tablename__ = "product_questions"
+
+    id = Column(Integer, primary_key=True)
+    product_id = Column(Integer, ForeignKey("products.id"), nullable=False, index=True)
+    buyer_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    question = Column(Text, nullable=False)
+    answer = Column(Text)
+    moderation_status = Column(String(16), nullable=False, default="PUBLIC")
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+    product = relationship("Product")
+
+
+class ContentReport(Base):
+    __tablename__ = "content_reports"
+    __table_args__ = (UniqueConstraint("target_type", "target_id", "reporter_id"),)
+
+    id = Column(Integer, primary_key=True)
+    target_type = Column(String(16), nullable=False)
+    target_id = Column(Integer, nullable=False)
+    reporter_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    reason = Column(Text, nullable=False)
+    resolved = Column(Boolean, nullable=False, default=False)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+
+class Voucher(Base):
+    __tablename__ = "vouchers"
+
+    id = Column(Integer, primary_key=True)
+    code = Column(String(40), unique=True, nullable=False)
+    scope = Column(String(16), nullable=False)
+    shop_id = Column(Integer, ForeignKey("shops.id"), index=True)
+    type = Column(String(16), nullable=False)
+    value = Column(Integer, nullable=False)
+    max_discount = Column(Integer)
+    min_order_value = Column(Integer, nullable=False, default=0)
+    starts_at = Column(DateTime, nullable=False)
+    ends_at = Column(DateTime, nullable=False)
+    usage_limit = Column(Integer)
+    per_user_limit = Column(Integer, nullable=False, default=1)
+    used_count = Column(Integer, nullable=False, default=0)
+    active = Column(Boolean, nullable=False, default=True)
+
+
+class VoucherUsage(Base):
+    __tablename__ = "voucher_usages"
+
+    id = Column(Integer, primary_key=True)
+    voucher_id = Column(Integer, ForeignKey("vouchers.id"), nullable=False, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+
+
+class VoucherUsageOrder(Base):
+    __tablename__ = "voucher_usage_orders"
+
+    usage_id = Column(Integer, ForeignKey("voucher_usages.id"), primary_key=True)
+    order_id = Column(Integer, ForeignKey("orders.id"), primary_key=True, index=True)
 
 
 class AuditLog(Base):

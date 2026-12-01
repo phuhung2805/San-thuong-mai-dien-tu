@@ -46,11 +46,11 @@ def get_current_user(
     if not user:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User account not found")
 
-    # Tokens issued before the last password change or reset are revoked.
+    # Password and two-step verification changes revoke previously issued tokens.
     if payload.get("tv", 0) != (user.token_version or 0):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Phiên đăng nhập đã hết hiệu lực do mật khẩu vừa thay đổi, vui lòng đăng nhập lại",
+            detail="Phiên đăng nhập đã hết hiệu lực. Vui lòng đăng nhập lại.",
             headers={"WWW-Authenticate": "Bearer"},
         )
         

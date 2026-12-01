@@ -6,6 +6,7 @@ import '../cart_state.dart';
 import '../market_models.dart';
 import '../market_scope.dart';
 import 'cart_checkout.dart';
+import 'product_community.dart';
 import 'market_widgets.dart';
 
 const categories = <(String, String, IconData, Color)>[
@@ -520,6 +521,7 @@ class _ProductFeedState extends State<ProductFeed> {
 
 const sorts = {
   'sold_desc': 'Bán chạy',
+  'newest': 'Mới nhất',
   'rating_desc': 'Đánh giá',
   'discount_desc': 'Giảm nhiều',
   'distance': 'Gần tôi',
@@ -547,14 +549,20 @@ class CatalogPage extends StatefulWidget {
 class _CatalogPageState extends State<CatalogPage> {
   late String _sort =
       widget.sort ?? (widget.onSale ? 'discount_desc' : 'sold_desc');
-  (String, String) _prices = ('', '');
+  _CatalogFilters _filters = _emptyFilters;
 
   Future<void> _filter() async {
-    final prices = await showDialog<(String, String)>(
+    final api = MarketScope.of(context).api!;
+    final filters = await showModalBottomSheet<_CatalogFilters>(
       context: context,
-      builder: (_) => _PriceFilter(_prices),
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (_) => ResourcePage<List<Json>>(
+        load: () => api.list('/api/discovery/category-tree', auth: false),
+        builder: (tree, _) => _FilterSheet(_filters, tree, widget.category),
+      ),
     );
-    if (mounted && prices != null) setState(() => _prices = prices);
+    if (mounted && filters != null) setState(() => _filters = filters);
   }
 
   @override
@@ -576,15 +584,37 @@ class _CatalogPageState extends State<CatalogPage> {
           if (shopId != null)
             ResourcePage<Json>(
               load: () => api.get('/api/discovery/shops/$shopId', auth: false),
-              builder: (shop, _) => ListTile(
-                leading: const CircleAvatar(
-                  child: Icon(Icons.storefront_outlined),
-                ),
-                title: Text(string(shop, 'shop_name')),
-                subtitle: Text(
-                  '${string(shop, 'location')} · ★ ${number(shop, 'avg_rating')} · ${number(shop, 'product_count')} sản phẩm',
-                ),
-              ),
+              builder: (shop, _) {
+                final logo = string(shop, 'logo');
+                final description = string(shop, 'description');
+                return ListTile(
+                  leading: logo.isEmpty
+                      ? const CircleAvatar(
+                          child: Icon(Icons.storefront_outlined),
+                        )
+                      : ClipOval(
+                          child: SizedBox.square(
+                            dimension: 40,
+                            child: MarketImage(logo),
+                          ),
+                        ),
+                  title: Text(string(shop, 'shop_name')),
+                  subtitle: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '${string(shop, 'location')} · ★ ${number(shop, 'avg_rating')} · ${number(shop, 'product_count')} sản phẩm',
+                      ),
+                      if (description.isNotEmpty)
+                        Text(
+                          description,
+                          maxLines: 4,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                    ],
+                  ),
+                );
+              },
             ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -610,9 +640,7 @@ class _CatalogPageState extends State<CatalogPage> {
                 TextButton.icon(
                   onPressed: _filter,
                   icon: const Icon(Icons.tune),
-                  label: Text(
-                    _prices == ('', '') ? 'Khoảng giá' : 'Đã lọc giá',
-                  ),
+                  label: Text(_filters == _emptyFilters ? 'Bộ lọc' : 'Đã lọc'),
                 ),
               ],
             ),
@@ -624,16 +652,22 @@ class _CatalogPageState extends State<CatalogPage> {
             ),
           Expanded(
             child: ProductFeed(
-              key: ValueKey((api.server, _sort, _prices)),
+              key: ValueKey((api.server, _sort, _filters)),
               load: (page) => api.products(
                 {
                   'sort_by': _sort,
                   'q': ?widget.query,
-                  'category': ?widget.category,
+                  if (_filters.categoryId == null)
+                    'category': ?widget.category
+                  else
+                    'category_id': '${_filters.categoryId}',
                   if (shopId != null) 'shop_id': '$shopId',
                   if (widget.onSale) 'on_sale': 'true',
-                  if (_prices.$1.isNotEmpty) 'min_price': _prices.$1,
-                  if (_prices.$2.isNotEmpty) 'max_price': _prices.$2,
+                  if (_filters.min.isNotEmpty) 'min_price': _filters.min,
+                  if (_filters.max.isNotEmpty) 'max_price': _filters.max,
+                  if (_filters.rating != null)
+                    'min_rating': '${_filters.rating}',
+                  if (_filters.inStock) 'in_stock': 'true',
                 },
                 page,
                 20,
@@ -646,16 +680,36 @@ class _CatalogPageState extends State<CatalogPage> {
   }
 }
 
-class _PriceFilter extends StatefulWidget {
-  const _PriceFilter(this.values);
-  final (String, String) values;
+typedef _CatalogFilters = ({
+  String min,
+  String max,
+  num? rating,
+  int? categoryId,
+  bool inStock,
+});
+const _emptyFilters = (
+  min: '',
+  max: '',
+  rating: null,
+  categoryId: null,
+  inStock: false,
+);
+
+class _FilterSheet extends StatefulWidget {
+  const _FilterSheet(this.values, this.tree, this.initialCategory);
+  final _CatalogFilters values;
+  final List<Json> tree;
+  final String? initialCategory;
   @override
-  State<_PriceFilter> createState() => _PriceFilterState();
+  State<_FilterSheet> createState() => _FilterSheetState();
 }
 
-class _PriceFilterState extends State<_PriceFilter> {
-  late final _min = TextEditingController(text: widget.values.$1);
-  late final _max = TextEditingController(text: widget.values.$2);
+class _FilterSheetState extends State<_FilterSheet> {
+  late final _min = TextEditingController(text: widget.values.min);
+  late final _max = TextEditingController(text: widget.values.max);
+  late num? _rating = widget.values.rating;
+  late int? _categoryId = widget.values.categoryId;
+  late bool _inStock = widget.values.inStock;
   String? _error;
 
   @override
@@ -676,15 +730,58 @@ class _PriceFilterState extends State<_PriceFilter> {
       setState(() => _error = 'Vui lòng nhập khoảng giá hợp lệ.');
       return;
     }
-    Navigator.pop(context, (min, max));
+    Navigator.pop<_CatalogFilters>(context, (
+      min: min,
+      max: max,
+      rating: _rating,
+      categoryId: _categoryId,
+      inStock: _inStock,
+    ));
   }
 
   @override
-  Widget build(BuildContext context) => AlertDialog(
-    title: const Text('Khoảng giá (₫)'),
-    content: Column(
+  Widget build(BuildContext context) => SingleChildScrollView(
+    padding: EdgeInsets.fromLTRB(
+      20,
+      20,
+      20,
+      20 + MediaQuery.viewInsetsOf(context).bottom,
+    ),
+    child: Column(
       mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        Text('Lọc sản phẩm', style: Theme.of(context).textTheme.titleLarge),
+        const SizedBox(height: 12),
+        DropdownButtonFormField<int>(
+          initialValue: _categoryId,
+          isExpanded: true,
+          decoration: const InputDecoration(labelText: 'Danh mục'),
+          items: [
+            DropdownMenuItem<int>(
+              child: Text(widget.initialCategory ?? 'Tất cả danh mục'),
+            ),
+            for (final root in widget.tree) ...[
+              DropdownMenuItem(
+                value: number(root, 'id').toInt(),
+                child: Text(
+                  string(root, 'name'),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              for (final child in objects(root['children']))
+                DropdownMenuItem(
+                  value: number(child, 'id').toInt(),
+                  child: Text(
+                    '　↳ ${string(child, 'name')}',
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+            ],
+          ],
+          onChanged: (value) => setState(() => _categoryId = value),
+        ),
+        const SizedBox(height: 8),
         TextField(
           controller: _min,
           keyboardType: TextInputType.number,
@@ -699,15 +796,39 @@ class _PriceFilterState extends State<_PriceFilter> {
             errorText: _error,
           ),
         ),
+        const SizedBox(height: 8),
+        DropdownButtonFormField<num>(
+          initialValue: _rating,
+          decoration: const InputDecoration(
+            labelText: 'Điểm đánh giá tối thiểu',
+          ),
+          items: const [
+            DropdownMenuItem(child: Text('Bất kỳ')),
+            DropdownMenuItem(value: 3, child: Text('3 sao')),
+            DropdownMenuItem(value: 4, child: Text('4 sao')),
+            DropdownMenuItem(value: 4.5, child: Text('4,5 sao')),
+          ],
+          onChanged: (value) => setState(() => _rating = value),
+        ),
+        CheckboxListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text('Chỉ còn hàng'),
+          value: _inStock,
+          onChanged: (value) => setState(() => _inStock = value ?? false),
+        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            TextButton(
+              onPressed: () =>
+                  Navigator.pop<_CatalogFilters>(context, _emptyFilters),
+              child: const Text('Xóa lọc'),
+            ),
+            FilledButton(onPressed: _apply, child: const Text('Áp dụng')),
+          ],
+        ),
       ],
     ),
-    actions: [
-      TextButton(
-        onPressed: () => Navigator.pop(context, ('', '')),
-        child: const Text('Xóa lọc'),
-      ),
-      FilledButton(onPressed: _apply, child: const Text('Áp dụng')),
-    ],
   );
 }
 
@@ -866,13 +987,25 @@ class _ProductDetail extends StatefulWidget {
 class _ProductDetailState extends State<_ProductDetail> {
   int _quantity = 1;
   int _image = 0;
+  int? _variantId;
 
   @override
   Widget build(BuildContext context) {
     final p = widget.product;
+    final breadcrumb = [
+      string(p.json, 'category'),
+      string(p.json, 'subcategory'),
+      p.name,
+    ].where((part) => part.isNotEmpty).join(' › ');
     final cart = MarketScope.of(context).cart;
     final images = p.images.isEmpty ? <String?>[null] : p.images;
     final reviews = objects(p.json['reviews']);
+    final variants = p.variants;
+    final variant = variants.where((row) => row.id == _variantId).firstOrNull;
+    final priced = p.withVariant(variant);
+    final needsVariant = variants.isNotEmpty && variant == null;
+    final stock = needsVariant ? 0 : priced.stock;
+    final quantity = _quantity.clamp(1, stock == 0 ? 1 : stock);
     return Column(
       children: [
         Expanded(
@@ -881,6 +1014,13 @@ class _ProductDetailState extends State<_ProductDetail> {
             child: ListView(
               physics: const AlwaysScrollableScrollPhysics(),
               children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+                  child: Text(
+                    breadcrumb,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ),
                 AspectRatio(
                   aspectRatio: 1.16,
                   child: Stack(
@@ -911,10 +1051,10 @@ class _ProductDetailState extends State<_ProductDetail> {
                         spacing: 8,
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
-                          Price(p, large: true),
-                          if (p.discount > 0)
+                          Price(priced, large: true),
+                          if (priced.discount > 0)
                             Chip(
-                              label: Text('Giảm ${p.discount}%'),
+                              label: Text('Giảm ${priced.discount}%'),
                               backgroundColor: amber,
                             ),
                         ],
@@ -958,18 +1098,40 @@ class _ProductDetailState extends State<_ProductDetail> {
                         onTap: () => showShop(context, p.shopId),
                       ),
                       const Divider(height: 20),
+                      if (variants.isNotEmpty) ...[
+                        const Text(
+                          'Phân loại',
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                        Wrap(
+                          spacing: 8,
+                          children: [
+                            for (final option in variants)
+                              ChoiceChip(
+                                label: Text(option.name),
+                                selected: option.id == _variantId,
+                                onSelected: (selected) => setState(() {
+                                  _variantId = selected ? option.id : null;
+                                  _quantity = 1;
+                                }),
+                              ),
+                          ],
+                        ),
+                      ],
                       Row(
                         children: [
                           Expanded(
                             child: Text(
-                              p.stock > 0
-                                  ? 'Còn ${p.stock} sản phẩm'
+                              needsVariant
+                                  ? 'Vui lòng chọn phân loại'
+                                  : stock > 0
+                                  ? 'Còn $stock sản phẩm'
                                   : 'Hết hàng',
                             ),
                           ),
                           QuantityPicker(
-                            value: _quantity,
-                            max: p.stock,
+                            value: quantity,
+                            max: stock,
                             onChanged: (value) =>
                                 setState(() => _quantity = value),
                           ),
@@ -998,15 +1160,8 @@ class _ProductDetailState extends State<_ProductDetail> {
                           padding: EdgeInsets.only(top: 8),
                           child: Text('Chưa có nhận xét.'),
                         ),
-                      for (final review in reviews)
-                        ListTile(
-                          contentPadding: EdgeInsets.zero,
-                          leading: const Icon(Icons.star, color: ochre),
-                          title: Text(
-                            '${number(review, 'rating')}/5 · ${string(review, 'buyer_name', 'Người mua')}',
-                          ),
-                          subtitle: Text(string(review, 'comment')),
-                        ),
+                      for (final review in reviews) ProductReview(review),
+                      ProductQuestions(p.id),
                     ],
                   ),
                 ),
@@ -1022,10 +1177,10 @@ class _ProductDetailState extends State<_ProductDetail> {
               children: [
                 Expanded(
                   child: OutlinedButton(
-                    onPressed: p.stock <= 0
+                    onPressed: stock <= 0
                         ? null
                         : () {
-                            cart.add(p, _quantity);
+                            cart.add(p, quantity, variant: variant);
                             message(context, 'Đã cập nhật giỏ hàng.');
                           },
                     child: const Text('Thêm vào giỏ'),
@@ -1034,10 +1189,11 @@ class _ProductDetailState extends State<_ProductDetail> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: FilledButton(
-                    onPressed: p.stock <= 0
+                    onPressed: stock <= 0
                         ? null
-                        : () =>
-                              startCheckout(context, [CartLine(p, _quantity)]),
+                        : () => startCheckout(context, [
+                            CartLine(p, quantity, variant: variant),
+                          ]),
                     child: const Text('Mua ngay'),
                   ),
                 ),

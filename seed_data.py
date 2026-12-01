@@ -5,6 +5,7 @@ import sys
 from app.catalog import CATEGORIES, ESSENTIAL_URLS, assign_products, extra_shop_catalog, load_catalog, product_fields
 from app.config import settings
 from app.database import engine, SessionLocal, Base
+from app.demo_features import seed_product_categories
 from app.models import (
     User, Shop, Product, Order, OrderItem, Package, EscrowWallet,
     OrderStatus, PackageStatus, EscrowStatus, UserRole, PaymentMethod,
@@ -395,6 +396,7 @@ def _seed(db):
 
     db.flush()
 
+    seed_product_categories(db)
     return len(catalog_models) + 5
 
 if __name__ == "__main__":

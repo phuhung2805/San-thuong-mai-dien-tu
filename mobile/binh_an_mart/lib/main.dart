@@ -214,6 +214,15 @@ class _MartAppState extends State<MartApp> {
             await _saveSession(session);
             if (context.mounted) Navigator.pop(context, true);
           },
+          onOtp: (token, code) async {
+            final session = await MarketApi(
+              server,
+              _http,
+              onSlowRequest: _updateSlowRequests,
+            ).loginOtp(token, code);
+            await _saveSession(session);
+            if (context.mounted) Navigator.pop(context, true);
+          },
         ),
       ),
     );

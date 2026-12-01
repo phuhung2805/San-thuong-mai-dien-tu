@@ -337,8 +337,11 @@ class _ResourcePageState<T> extends State<ResourcePage<T>> {
   }
 
   Future<void> _refresh() async {
-    setState(() => _data = widget.load());
-    await _data.then<void>((_) {}, onError: (Object _) {});
+    final data = widget.load();
+    setState(() {
+      _data = data;
+    });
+    await data.then<void>((_) {}, onError: (Object _) {});
   }
 
   @override

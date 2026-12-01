@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../api_client.dart';
 import 'common.dart';
@@ -11,9 +12,11 @@ class LoginScreen extends StatefulWidget {
     required this.server,
     this.notice,
     this.onRegister,
+    this.onOtp,
   });
 
   final Future<void> Function(String email, String password) onLogin;
+  final Future<void> Function(String token, String code)? onOtp;
   final VoidCallback onSettings;
   final Uri server;
   final VoidCallback? onRegister;
@@ -27,6 +30,8 @@ class _LoginScreenState extends State<LoginScreen> {
   final _form = GlobalKey<FormState>();
   final _email = TextEditingController();
   final _password = TextEditingController();
+  final _code = TextEditingController();
+  String? _otpToken;
   bool _hidden = true;
   bool _busy = false;
   String? _error;
@@ -35,6 +40,7 @@ class _LoginScreenState extends State<LoginScreen> {
   void dispose() {
     _email.dispose();
     _password.dispose();
+    _code.dispose();
     super.dispose();
   }
 
@@ -46,7 +52,22 @@ class _LoginScreenState extends State<LoginScreen> {
       _error = null;
     });
     try {
-      await widget.onLogin(_email.text.trim(), _password.text);
+      final token = _otpToken;
+      if (token == null) {
+        await widget.onLogin(_email.text.trim(), _password.text);
+      } else {
+        await widget.onOtp!(token, _code.text);
+      }
+    } on OtpRequired catch (challenge) {
+      if (mounted) {
+        _password.clear();
+        setState(() {
+          _otpToken = widget.onOtp == null ? null : challenge.token;
+          _error = widget.onOtp == null
+              ? 'Tài khoản yêu cầu mã xác thực.'
+              : null;
+        });
+      }
     } on ApiException catch (error) {
       if (mounted) setState(() => _error = error.message);
     } finally {
@@ -117,59 +138,96 @@ class _LoginScreenState extends State<LoginScreen> {
                           MessagePanel(message, error: _error != null),
                           const SizedBox(height: 16),
                         ],
-                        TextFormField(
-                          controller: _email,
-                          enabled: !_busy,
-                          decoration: const InputDecoration(
-                            labelText: 'Email',
-                            prefixIcon: Icon(Icons.mail_outline),
+                        if (_otpToken == null) ...[
+                          TextFormField(
+                            controller: _email,
+                            enabled: !_busy,
+                            decoration: const InputDecoration(
+                              labelText: 'Email',
+                              prefixIcon: Icon(Icons.mail_outline),
+                            ),
+                            keyboardType: TextInputType.emailAddress,
+                            textInputAction: TextInputAction.next,
+                            autofillHints: const [AutofillHints.username],
+                            autocorrect: false,
+                            validator: (value) =>
+                                RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$')
+                                    .hasMatch(value?.trim() ?? '')
+                                ? null
+                                : 'Vui lòng nhập email hợp lệ.',
                           ),
-                          keyboardType: TextInputType.emailAddress,
-                          textInputAction: TextInputAction.next,
-                          autofillHints: const [AutofillHints.username],
-                          autocorrect: false,
-                          validator: (value) =>
-                              RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$')
-                                  .hasMatch(value?.trim() ?? '')
-                              ? null
-                              : 'Vui lòng nhập email hợp lệ.',
-                        ),
-                        const SizedBox(height: 14),
-                        TextFormField(
-                          controller: _password,
-                          enabled: !_busy,
-                          obscureText: _hidden,
-                          decoration: InputDecoration(
-                            labelText: 'Mật khẩu',
-                            prefixIcon: const Icon(Icons.lock_outline),
-                            suffixIcon: IconButton(
-                              tooltip: _hidden
-                                  ? 'Hiện mật khẩu'
-                                  : 'Ẩn mật khẩu',
-                              onPressed: () =>
-                                  setState(() => _hidden = !_hidden),
-                              icon: Icon(
-                                _hidden
-                                    ? Icons.visibility_outlined
-                                    : Icons.visibility_off_outlined,
+                          const SizedBox(height: 14),
+                          TextFormField(
+                            controller: _password,
+                            enabled: !_busy,
+                            obscureText: _hidden,
+                            decoration: InputDecoration(
+                              labelText: 'Mật khẩu',
+                              prefixIcon: const Icon(Icons.lock_outline),
+                              suffixIcon: IconButton(
+                                tooltip: _hidden
+                                    ? 'Hiện mật khẩu'
+                                    : 'Ẩn mật khẩu',
+                                onPressed: () =>
+                                    setState(() => _hidden = !_hidden),
+                                icon: Icon(
+                                  _hidden
+                                      ? Icons.visibility_outlined
+                                      : Icons.visibility_off_outlined,
+                                ),
                               ),
                             ),
+                            textInputAction: TextInputAction.done,
+                            autofillHints: const [AutofillHints.password],
+                            enableSuggestions: false,
+                            autocorrect: false,
+                            onFieldSubmitted: (_) => _submit(),
+                            validator: (value) => (value?.isEmpty ?? true)
+                                ? 'Vui lòng nhập mật khẩu.'
+                                : null,
                           ),
-                          textInputAction: TextInputAction.done,
-                          autofillHints: const [AutofillHints.password],
-                          enableSuggestions: false,
-                          autocorrect: false,
-                          onFieldSubmitted: (_) => _submit(),
-                          validator: (value) => (value?.isEmpty ?? true)
-                              ? 'Vui lòng nhập mật khẩu.'
-                              : null,
-                        ),
+                        ] else
+                          TextFormField(
+                            controller: _code,
+                            enabled: !_busy,
+                            autofocus: true,
+                            autofillHints: const [AutofillHints.oneTimeCode],
+                            inputFormatters: [
+                              FilteringTextInputFormatter.digitsOnly,
+                            ],
+                            keyboardType: TextInputType.number,
+                            maxLength: 6,
+                            decoration: const InputDecoration(
+                              labelText: 'Mã xác thực 6 chữ số',
+                            ),
+                            validator: (value) => value?.length == 6
+                                ? null
+                                : 'Vui lòng nhập đủ 6 chữ số.',
+                            onFieldSubmitted: (_) => _submit(),
+                          ),
                         const SizedBox(height: 22),
                         FilledButton(
                           onPressed: _busy ? null : _submit,
-                          child: Text(_busy ? 'Đang đăng nhập…' : 'Đăng nhập'),
+                          child: Text(
+                            _busy
+                                ? 'Đang đăng nhập…'
+                                : _otpToken == null
+                                ? 'Đăng nhập'
+                                : 'Xác thực mã OTP',
+                          ),
                         ),
-                        if (widget.onRegister != null)
+                        if (_otpToken != null)
+                          TextButton(
+                            onPressed: _busy
+                                ? null
+                                : () => setState(() {
+                                    _otpToken = null;
+                                    _error = null;
+                                    _code.clear();
+                                  }),
+                            child: const Text('Quay lại đăng nhập'),
+                          )
+                        else if (widget.onRegister != null)
                           TextButton(
                             onPressed: _busy ? null : widget.onRegister,
                             child: const Text('Đăng ký tài khoản người mua'),

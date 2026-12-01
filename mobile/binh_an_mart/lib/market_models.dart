@@ -6,6 +6,23 @@ String string(Json json, String key, [String fallback = '']) =>
     json[key] as String? ?? fallback;
 num number(Json json, String key) => json[key] as num? ?? 0;
 
+String orderItemName(Json item) {
+  final name = string(item, 'product_name', 'Sản phẩm');
+  final variant = string(item, 'variant_name');
+  return variant.isEmpty ? name : '$name · $variant';
+}
+
+class ProductVariant {
+  ProductVariant(this.json);
+
+  final Json json;
+
+  int get id => number(json, 'id').toInt();
+  String get name => string(json, 'name');
+  num get price => number(json, 'price');
+  int get stock => number(json, 'stock').toInt();
+}
+
 class Product {
   Product.fromJson(this.json)
     : id = number(json, 'id').toInt(),
@@ -30,6 +47,19 @@ class Product {
   final num price, original, rating;
   final List<String> images;
   String? get image => images.firstOrNull;
+  List<ProductVariant> get variants =>
+      objects(json['variants']).map(ProductVariant.new).toList();
+
+  Product withVariant(ProductVariant? variant) => variant == null
+      ? this
+      : Product.fromJson({
+          ...json,
+          'price': variant.price,
+          'stock_quantity': variant.stock,
+          'discount_percent': original > variant.price
+              ? ((1 - variant.price / original) * 100).round()
+              : 0,
+        });
 
   static List<String> _images(Json json) {
     final list = json['images_list'];

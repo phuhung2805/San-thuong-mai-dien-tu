@@ -57,7 +57,7 @@ def test_public_shop_data_hides_wallet_and_secret(url):
     assert res.status_code == 200
     body = res.json()
     shop = body.get("shop_info") or body
-    assert shop.get("wallet_balance") is None
+    assert "wallet_balance" not in shop
     assert "shop_secret" not in res.text
 
 

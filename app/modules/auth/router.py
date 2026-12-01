@@ -2,17 +2,22 @@ import time
 import logging
 import secrets
 import datetime
+import base64
+import io
+import pyotp
+import qrcode
 from collections import defaultdict
 from fastapi import APIRouter, Depends, HTTPException, status, Request, Response
 from sqlalchemy.orm import Session
 from app.config import settings
 from app.database import get_db
-from app.models import User, Shop, UserRole, AuditLog
+from app.models import User, Shop, ShopStatus, UserRole, AuditLog, OtpChallenge
 from app.schemas import (
     UserRegister, UserLogin, TokenResponse, UserResponse,
-    ChangePasswordRequest, ForgotPasswordRequest, ResetPasswordRequest
+    ChangePasswordRequest, ForgotPasswordRequest, ResetPasswordRequest,
+    OtpRequired, OtpCode, OtpLogin, OtpDisable,
 )
-from app.security import hash_password, verify_password, create_access_token
+from app.security import hash_password, verify_password, create_access_token, decode_access_token
 from app.modules.auth.dependencies import get_current_user, require_role
 
 router = APIRouter(prefix="/api/auth", tags=["Module 1: Identity & RBAC"])
@@ -30,7 +35,7 @@ FAILED_LOGIN_ATTEMPTS = defaultdict(list)
 MAX_FAILED_ATTEMPTS = 5
 RATE_LIMIT_WINDOW_SECONDS = 60  # 1 minute window
 
-def check_login_rate_limit(key: str):
+def check_login_rate_limit(key: str, credential: str = "mật khẩu"):
     now = time.time()
     # Filter attempts within the sliding window
     FAILED_LOGIN_ATTEMPTS[key] = [t for t in FAILED_LOGIN_ATTEMPTS[key] if now - t < RATE_LIMIT_WINDOW_SECONDS]
@@ -38,15 +43,14 @@ def check_login_rate_limit(key: str):
         remaining_seconds = int(RATE_LIMIT_WINDOW_SECONDS - (now - FAILED_LOGIN_ATTEMPTS[key][0]))
         raise HTTPException(
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-            detail=f"CẢNH BÁO BẢO MẬT: Nhập sai mật khẩu quá 5 lần. Tạm khóa đăng nhập trong {max(1, remaining_seconds)} giây để phòng chống Brute-Force."
+            detail=f"CẢNH BÁO BẢO MẬT: Đã nhập sai {credential} 5 lần. Vui lòng thử lại sau {max(1, remaining_seconds)} giây."
         )
 
 def record_failed_attempt(key: str):
     FAILED_LOGIN_ATTEMPTS[key].append(time.time())
 
 def clear_failed_attempts(key: str):
-    if key in FAILED_LOGIN_ATTEMPTS:
-        del FAILED_LOGIN_ATTEMPTS[key]
+    FAILED_LOGIN_ATTEMPTS.pop(key, None)
 
 
 def secure_cookie(request: Request) -> bool:
@@ -92,8 +96,7 @@ def register_user(req: UserRegister, request: Request, response: Response, db: S
         role=req.role
     )
     db.add(new_user)
-    db.commit()
-    db.refresh(new_user)
+    db.flush()
     
     # If registering as a Shop, create an initial Shop entity with a unique HMAC secret
     if req.role == UserRole.SHOP:
@@ -105,10 +108,12 @@ def register_user(req: UserRegister, request: Request, response: Response, db: S
             longitude=105.8542,
             commission_rate=0.05,
             wallet_balance=0.0,
+            status=ShopStatus.PENDING,
+            phone=req.phone,
             shop_secret=secrets.token_hex(32)
         )
         db.add(shop)
-        db.commit()
+    db.commit()
 
     token = issue_session(new_user, request, response)
     return TokenResponse(
@@ -119,7 +124,7 @@ def register_user(req: UserRegister, request: Request, response: Response, db: S
         full_name=new_user.full_name
     )
 
-@router.post("/login", response_model=TokenResponse)
+@router.post("/login", response_model=TokenResponse | OtpRequired)
 def login_user(req: UserLogin, request: Request, response: Response, db: Session = Depends(get_db)):
     client_ip = request.client.host if request.client else "unknown"
     rate_limit_key = f"{client_ip}:{req.email.lower()}"
@@ -145,14 +150,118 @@ def login_user(req: UserLogin, request: Request, response: Response, db: Session
     # Login successful -> reset failed counter
     clear_failed_attempts(rate_limit_key)
 
-    token = issue_session(user, request, response)
+    if user.totp_enabled:
+        now = datetime.datetime.utcnow()
+        lifetime = datetime.timedelta(minutes=5)
+        nonce = secrets.token_hex(24)
+        payload = {"purpose": "login_otp", "jti": nonce, "sub": str(user.id), "tv": user.token_version}
+        db.query(OtpChallenge).filter(OtpChallenge.expires_at <= now).delete()
+        db.add(OtpChallenge(id=nonce, user_id=user.id, expires_at=now + lifetime))
+        db.commit()
+        return OtpRequired(otp_token=create_access_token(payload, lifetime))
+    return session_response(user, request, response)
+
+
+def session_response(user, request, response):
     return TokenResponse(
-        access_token=token,
+        access_token=issue_session(user, request, response),
         user_id=user.id,
         role=user.role,
         email=user.email,
         full_name=user.full_name
     )
+
+
+@router.post("/login/otp", response_model=TokenResponse)
+def login_otp(req: OtpLogin, request: Request, response: Response, db: Session = Depends(get_db)):
+    payload = decode_access_token(req.otp_token, purpose="login_otp")
+    if not payload:
+        raise HTTPException(401, "Phiên xác thực đã hết hạn. Vui lòng đăng nhập lại.")
+    user = db.get(User, int(payload["sub"]))
+    if not user or not user.totp_enabled or user.token_version != payload["tv"]:
+        raise HTTPException(401, "Phiên xác thực đã hết hiệu lực.")
+    key = f"otp:{request.client.host if request.client else 'unknown'}:{user.id}"
+    check_login_rate_limit(key, "mã xác thực")
+    valid = pyotp.TOTP(user.totp_secret).verify(req.code, valid_window=1)
+    challenge = db.query(OtpChallenge).filter(
+        OtpChallenge.id == payload["jti"], OtpChallenge.user_id == user.id,
+        OtpChallenge.expires_at > datetime.datetime.utcnow(),
+        OtpChallenge.consumed.is_(False), OtpChallenge.attempts < 5,
+        db.query(User.id).filter(
+            User.id == OtpChallenge.user_id, User.token_version == payload["tv"],
+            User.totp_secret == user.totp_secret,
+        ).exists(),
+    )
+    claimed = challenge.update(
+        {OtpChallenge.consumed: True} if valid else {OtpChallenge.attempts: OtpChallenge.attempts + 1},
+        synchronize_session=False,
+    )
+    db.commit()
+    if not claimed:
+        raise HTTPException(429, "Phiên xác thực đã dùng hoặc hết lượt thử. Vui lòng đăng nhập lại.")
+    if not valid:
+        record_failed_attempt(key)
+        raise HTTPException(401, "Mã xác thực không chính xác.")
+    clear_failed_attempts(key)
+    if user.token_version != payload["tv"]:
+        raise HTTPException(401, "Phiên xác thực đã hết hiệu lực.")
+    return session_response(user, request, response)
+
+
+@router.post("/2fa/setup")
+def setup_totp(response: Response, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    if user.totp_enabled:
+        raise HTTPException(409, "Xác thực hai bước đã được bật.")
+    secret = pyotp.random_base32()
+    updated = db.query(User).filter(
+        User.id == user.id, User.totp_secret.is_(None), User.token_version == user.token_version,
+    ).update({User.totp_pending_secret: secret}, synchronize_session=False)
+    if not updated:
+        raise HTTPException(409, "Thiết lập đã thay đổi. Vui lòng thử lại.")
+    db.commit()
+    uri = pyotp.TOTP(secret).provisioning_uri(name=user.email, issuer_name="Bình An Mart")
+    png = io.BytesIO()
+    qrcode.make(uri).save(png, format="PNG")
+    response.headers["Cache-Control"] = "no-store"
+    return {"secret": secret, "otpauth_uri": uri,
+            "qr_image": "data:image/png;base64," + base64.b64encode(png.getvalue()).decode("ascii")}
+
+
+@router.post("/2fa/confirm", response_model=TokenResponse)
+def confirm_totp(req: OtpCode, request: Request, response: Response,
+                 user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    secret = user.totp_pending_secret
+    if user.totp_enabled or not secret or not pyotp.TOTP(secret).verify(req.code, valid_window=1):
+        raise HTTPException(400, "Mã xác thực không chính xác hoặc chưa bắt đầu thiết lập.")
+    changed = db.query(User).filter(
+        User.id == user.id, User.totp_secret.is_(None), User.totp_pending_secret == secret,
+        User.token_version == user.token_version,
+    ).update({User.totp_secret: secret, User.totp_pending_secret: None,
+              User.token_version: User.token_version + 1}, synchronize_session=False)
+    if not changed:
+        raise HTTPException(409, "Thiết lập đã thay đổi. Vui lòng thử lại.")
+    db.commit()
+    return session_response(user, request, response)
+
+
+@router.post("/2fa/disable", response_model=TokenResponse)
+def disable_totp(req: OtpDisable, request: Request, response: Response,
+                 user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    key = f"disable-otp:{user.id}"
+    check_login_rate_limit(key, "thông tin xác thực")
+    if (not user.totp_enabled or not verify_password(req.password, user.password_hash)
+            or not pyotp.TOTP(user.totp_secret).verify(req.code, valid_window=1)):
+        record_failed_attempt(key)
+        raise HTTPException(400, "Mật khẩu hoặc mã xác thực không chính xác.")
+    changed = db.query(User).filter(
+        User.id == user.id, User.token_version == user.token_version,
+    ).update({User.totp_secret: None, User.totp_pending_secret: None,
+              User.token_version: User.token_version + 1}, synchronize_session=False)
+    if not changed:
+        raise HTTPException(409, "Phiên đăng nhập đã thay đổi.")
+    db.commit()
+    clear_failed_attempts(key)
+    return session_response(user, request, response)
 
 @router.post("/logout")
 def logout_user(request: Request, response: Response):

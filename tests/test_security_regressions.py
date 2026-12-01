@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 
 from app.database import SessionLocal
 from app.main import app
-from app.models import Product, User, WalletTransaction
+from app.models import Product, Shop, User, WalletTransaction
 from seed_data import seed
 
 PASSWORD = "Password123!"
@@ -68,6 +68,7 @@ def new_order(auth):
 
 def packed_order(auth):
     order_id = new_order(auth)
+    assert client.post(f"/api/shop/orders/{order_id}/confirm", headers=auth["shop"]).status_code == 200
     res = client.post(f"/api/shop/orders/{order_id}/pack", headers=auth["shop"])
     assert res.status_code == 200, res.text
     return order_id, res.json()["qr_code_data"]
@@ -114,7 +115,9 @@ def resolve(auth, dispute_id, action, status="RESOLVED"):
 
 
 def wallet(auth):
-    return client.get("/api/shop/profile", headers=auth["shop"]).json()["wallet_balance"]
+    shop_id = client.get("/api/shop/profile", headers=auth["shop"]).json()["id"]
+    with SessionLocal() as db:
+        return db.get(Shop, shop_id).wallet_balance
 
 
 def escrow(auth, order_id):

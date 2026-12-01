@@ -105,7 +105,7 @@ class _BuyerOrdersScreenState extends State<BuyerOrdersScreen> {
               for (final item in objects(check['items']))
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: Text(string(item, 'product_name')),
+                  title: Text(orderItemName(item)),
                   trailing: Text('×${number(item, 'quantity')}'),
                 ),
               const Divider(),
@@ -242,7 +242,7 @@ class _BuyerOrdersScreenState extends State<BuyerOrdersScreen> {
                   child: MarketImage(string(item, 'image')),
                 ),
                 title: Text(
-                  string(item, 'product_name', 'Sản phẩm'),
+                  orderItemName(item),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -319,8 +319,7 @@ class _BuyerOrdersScreenState extends State<BuyerOrdersScreen> {
                           }),
                     child: const Text('Khiếu nại'),
                   ),
-                if (['DELIVERED_VERIFIED', 'COMPLETED'].contains(status) &&
-                    order.items.isNotEmpty)
+                if (status == 'COMPLETED' && order.items.isNotEmpty)
                   OutlinedButton(
                     onPressed: _busy
                         ? null
@@ -482,6 +481,8 @@ class _ReviewPageState extends State<_ReviewPage> {
   late int _product = number(widget.order.items.first, 'product_id').toInt();
   int _stars = 5;
   bool _busy = false;
+  final _photos = <XFile>[];
+  final _uploaded = <String, String>{};
 
   @override
   void dispose() {
@@ -493,20 +494,47 @@ class _ReviewPageState extends State<_ReviewPage> {
     if (_busy) return;
     setState(() => _busy = true);
     try {
-      await MarketScope.of(context).api!.post('/api/reviews', {
+      final api = MarketScope.of(context).api!;
+      final photos = <String>[];
+      for (final photo in _photos) {
+        photos.add(
+          _uploaded[photo.path] ??= await api.upload(
+            '/api/reviews/upload-image',
+            photo.path,
+          ),
+        );
+      }
+      final review = await api.post('/api/reviews', {
         'order_id': widget.order.id,
         'product_id': _product,
         'rating': _stars,
         'comment': _comment.text.trim(),
+        if (photos.isNotEmpty) 'photo_urls': photos,
       });
       if (mounted) {
-        message(context, 'Đã gửi đánh giá.');
+        message(
+          context,
+          review['moderation_status'] == 'PENDING'
+              ? 'Đánh giá đang chờ duyệt.'
+              : 'Đã gửi đánh giá.',
+        );
         Navigator.pop(context, true);
       }
     } catch (error) {
       if (mounted) message(context, errorText(error));
     } finally {
       if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _pickPhoto() async {
+    try {
+      final photo = await choosePhoto(context);
+      if (mounted && photo != null && !_busy && _photos.length < 3) {
+        setState(() => _photos.add(photo));
+      }
+    } catch (error) {
+      if (mounted) message(context, errorText(error));
     }
   }
 
@@ -523,7 +551,9 @@ class _ReviewPageState extends State<_ReviewPage> {
             isExpanded: true,
             decoration: const InputDecoration(labelText: 'Sản phẩm'),
             items: [
-              for (final item in widget.order.items)
+              for (final item in {
+                for (final row in widget.order.items) row['product_id']: row,
+              }.values)
                 DropdownMenuItem(
                   value: number(item, 'product_id').toInt(),
                   child: Text(
@@ -554,7 +584,25 @@ class _ReviewPageState extends State<_ReviewPage> {
             enabled: !_busy,
             minLines: 3,
             maxLines: 6,
+            maxLength: 3000,
             decoration: const InputDecoration(labelText: 'Nhận xét'),
+          ),
+          Wrap(
+            spacing: 6,
+            children: [
+              for (final (index, photo) in _photos.indexed)
+                InputChip(
+                  label: Text('Ảnh ${index + 1}'),
+                  onDeleted: _busy
+                      ? null
+                      : () => setState(() => _photos.remove(photo)),
+                ),
+            ],
+          ),
+          OutlinedButton.icon(
+            onPressed: _busy || _photos.length == 3 ? null : _pickPhoto,
+            icon: const Icon(Icons.add_a_photo_outlined),
+            label: Text('Thêm ảnh (${_photos.length}/3)'),
           ),
           const SizedBox(height: 14),
           FilledButton(

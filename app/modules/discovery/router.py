@@ -2,14 +2,17 @@ import json
 import re
 from typing import List, Optional
 from fastapi import APIRouter, Depends, Query, HTTPException, Response
-from sqlalchemy.orm import Session, joinedload
+from sqlalchemy.orm import Session, joinedload, selectinload
 from sqlalchemy import or_, func
 from app.database import get_db
-from app.models import Product, Shop, Order, Package, Review, User, UserRole
+from app.models import Category, Product, Shop, ShopStatus, Order, Package, Review, User, UserRole
+from app.modules.discovery.availability import public_products
 from app.modules.auth.dependencies import get_current_user
-from app.schemas import ProductResponse, ProductDetailResponse, ShopDetail, ReviewResponse
+from app.schemas import ProductResponse, ProductDetailResponse, ShopDetail
 from app.modules.order.service import calculate_haversine_distance
 from app.modules.discovery.privacy import mask_phone_number, mask_street_address
+from app.modules.review.router import review_response
+from app.textsearch import contains
 
 router = APIRouter(prefix="/api/discovery", tags=["Module 7: Discovery & Privacy Masking"])
 
@@ -19,15 +22,15 @@ def parse_images_list(raw_images: Optional[str]) -> List[str]:
     raw = raw_images.strip()
     if raw.startswith("[") and raw.endswith("]"):
         try:
-            return json.loads(raw)
-        except Exception:
+            return [url.strip() for url in json.loads(raw) if isinstance(url, str) and url.strip()]
+        except json.JSONDecodeError:
             pass
     return [url.strip() for url in raw.split(",") if url.strip()]
 
-def discount_percent(product: Product) -> int:
-    if not product.original_price or product.original_price <= product.price:
+def discount_percent(product: Product, price: float) -> int:
+    if not product.original_price or product.original_price <= price:
         return 0
-    return round((1 - product.price / product.original_price) * 100)
+    return round((1 - price / product.original_price) * 100)
 
 def shop_location(address: Optional[str]) -> Optional[str]:
     """The province or city: the last part of the address, without its administrative prefix."""
@@ -38,8 +41,24 @@ def shop_location(address: Optional[str]) -> Optional[str]:
 @router.get("/categories")
 def get_all_categories(db: Session = Depends(get_db)):
     """Get list of distinct categories for filtering"""
-    rows = db.query(Product.category).distinct().all()
+    rows = public_products(db).with_entities(Product.category).distinct().all()
     return [r[0] for r in rows if r[0]]
+
+@router.get("/category-tree")
+def get_category_tree(db: Session = Depends(get_db)):
+    rows = db.query(Category).order_by(Category.name).all()
+    return [{"id": root.id, "name": root.name, "children": [
+        {"id": child.id, "name": child.name} for child in rows if child.parent_id == root.id
+    ]} for root in rows if root.parent_id is None]
+
+@router.get("/shops")
+def list_shops(db: Session = Depends(get_db)):
+    return [{"id": row.id, "shop_name": row.shop_name}
+            for row in db.query(Shop.id, Shop.shop_name).filter(Shop.status == ShopStatus.ACTIVE).order_by(Shop.shop_name)]
+
+
+def available_stock(product):
+    return sum(variant.stock for variant in product.variants) if product.variants else product.stock_quantity
 
 @router.get("/suggestions")
 def get_search_suggestions(
@@ -49,14 +68,14 @@ def get_search_suggestions(
     """
     Module 7: Autocomplete keyword search suggestions with debouncing.
     """
-    keyword = f"%{q.strip()}%"
-    
     # 1. Product name suggestions
-    products = db.query(Product.name, Product.id).filter(Product.name.ilike(keyword)).limit(8).all()
+    products = public_products(db).with_entities(Product.name, Product.id).filter(contains(Product.name, q)).limit(8).all()
     # 2. Categories
-    categories = db.query(Product.category).filter(Product.category.ilike(keyword)).distinct().limit(4).all()
+    categories = public_products(db).with_entities(Product.category).filter(contains(Product.category, q)).distinct().limit(4).all()
     # 3. Shops
-    shops = db.query(Shop.shop_name, Shop.id).filter(Shop.shop_name.ilike(keyword)).limit(4).all()
+    shops = db.query(Shop.shop_name, Shop.id).filter(
+        Shop.status == ShopStatus.ACTIVE, contains(Shop.shop_name, q)
+    ).limit(4).all()
 
     suggestions = []
     for p in products:
@@ -73,10 +92,13 @@ def search_and_discover_products(
     response: Response,
     q: Optional[str] = Query(None, description="Search keyword"),
     category: Optional[str] = Query(None, description="Category filter"),
+    category_id: Optional[int] = Query(None, ge=1),
     shop_id: Optional[int] = Query(None, description="Only products from this shop"),
     on_sale: bool = Query(False, description="Only discounted products that are in stock"),
     min_price: Optional[float] = Query(None, description="Min price"),
     max_price: Optional[float] = Query(None, description="Max price"),
+    min_rating: Optional[float] = Query(None, ge=0, le=5),
+    in_stock: bool = False,
     buyer_lat: Optional[float] = Query(None, description="Buyer latitude for geo-sorting"),
     buyer_lon: Optional[float] = Query(None, description="Buyer longitude for geo-sorting"),
     sort_by: Optional[str] = Query("distance", description="distance, price_asc, price_desc, sold_desc, rating_desc, discount_desc"),
@@ -84,37 +106,40 @@ def search_and_discover_products(
     limit: Optional[int] = Query(None, ge=1, le=500, description="Items per page"),
     db: Session = Depends(get_db)
 ):
-    query = db.query(Product).join(Shop, Product.shop_id == Shop.id).options(joinedload(Product.shop))
+    query = public_products(db).options(
+        joinedload(Product.shop), selectinload(Product.variants)
+    )
 
-    if q:
+    if q and q.strip():
         query = query.filter(
             or_(
-                Product.name.ilike(f"%{q}%"),
-                Product.description.ilike(f"%{q}%"),
-                Shop.shop_name.ilike(f"%{q}%")
+                contains(Product.name, q),
+                contains(Product.description, q),
+                contains(Shop.shop_name, q),
             )
         )
     if category and category != "ALL":
         query = query.filter(
             or_(
                 Product.category == category,
-                Product.category.ilike(f"%{category}%")
+                Product.category.ilike(f"%{category}%"),
+                Product.category_id.in_(db.query(Category.id).filter(Category.name == category)),
             )
         )
     if shop_id is not None:
         query = query.filter(Product.shop_id == shop_id)
-    if min_price is not None:
-        query = query.filter(Product.price >= min_price)
-    if max_price is not None:
-        query = query.filter(Product.price <= max_price)
+    if category_id is not None:
+        query = query.filter(or_(Product.category_id == category_id, Product.category_id.in_(
+            db.query(Category.id).filter(Category.parent_id == category_id)
+        )))
 
-    products = query.all()
+    products = query.order_by(Product.id.desc() if sort_by == "newest" else Product.id.asc()).all()
 
     # Pre-aggregate review stats in 1 single query instead of N queries
     review_stats = db.query(
         Review.product_id,
-        func.avg(Review.rating),
-        func.count(Review.id)
+        func.avg(Review.rating).filter(Review.moderation_status == "PUBLIC"),
+        func.count(Review.id).filter(Review.moderation_status == "PUBLIC")
     ).group_by(Review.product_id).all()
     review_map = {r[0]: (float(r[1]) if r[1] else 0.0, int(r[2]) if r[2] else 0) for r in review_stats}
 
@@ -126,7 +151,7 @@ def search_and_discover_products(
             dist = calculate_haversine_distance(buyer_lat, buyer_lon, shop.latitude, shop.longitude)
 
         rev_data = review_map.get(p.id)
-        if rev_data:
+        if rev_data is not None:
             avg_rating = round(rev_data[0], 1)
             review_count = rev_data[1]
         else:
@@ -135,18 +160,34 @@ def search_and_discover_products(
             review_count = max(1, (p.sold_count or 0) // 8)
 
         images_list = parse_images_list(p.images)
+        if min_rating is not None and avg_rating < min_rating:
+            continue
+        stock = available_stock(p)
+        if in_stock and stock == 0:
+            continue
+        options = [(v.price, v.stock) for v in p.variants] or [(p.price, stock)]
+        matching_prices = [
+            price for price, option_stock in options
+            if (min_price is None or price >= min_price) and (max_price is None or price <= max_price)
+            and (not in_stock or option_stock > 0)
+        ]
+        if not matching_prices:
+            continue
+        price = min(matching_prices)
 
         results.append(ProductResponse(
             id=p.id,
             shop_id=p.shop_id,
             name=p.name,
             description=p.description,
-            price=p.price,
+            price=price,
             original_price=p.original_price,
-            discount_percent=discount_percent(p),
-            stock_quantity=p.stock_quantity,
+            discount_percent=discount_percent(p, price),
+            stock_quantity=stock,
             sold_count=p.sold_count or 0,
             category=p.category,
+            category_id=p.category_id,
+            variants=p.variants,
             images=p.images,
             images_list=images_list,
             shop_name=shop.shop_name if shop else None,
@@ -154,7 +195,7 @@ def search_and_discover_products(
             distance_km=dist,
             avg_rating=avg_rating,
             review_count=review_count,
-            low_stock_warning=(p.stock_quantity <= 5)
+            low_stock_warning=(stock <= 5)
         ))
 
     if on_sale:
@@ -230,6 +271,8 @@ def generate_privacy_waybill(
         "items": [
             {
                 "product_name": it.product.name if it.product else f"Sản phẩm #{it.product_id}",
+                "variant_id": it.variant_id,
+                "variant_name": it.variant_name,
                 "quantity": it.quantity,
                 "unit_price": it.unit_price
             } for it in order.items
@@ -248,18 +291,19 @@ def generate_privacy_waybill(
 @router.get("/shops/{shop_id}")
 def get_public_shop_profile(shop_id: int, db: Session = Depends(get_db)):
     """Public shop page header. Must never include wallet balance or the HMAC secret."""
-    shop = db.query(Shop).filter(Shop.id == shop_id).first()
+    shop = db.query(Shop).filter(Shop.id == shop_id, Shop.status == ShopStatus.ACTIVE).first()
     if not shop:
         raise HTTPException(status_code=404, detail="Gian hàng không tồn tại")
 
-    product_count, total_sold = db.query(
-        func.count(Product.id), func.coalesce(func.sum(Product.sold_count), 0)
-    ).filter(Product.shop_id == shop_id).one()
-    avg_rating = db.query(func.avg(Product.rating)).filter(Product.shop_id == shop_id).scalar()
+    product_count, total_sold, avg_rating = public_products(db).filter(Product.shop_id == shop_id).with_entities(
+        func.count(Product.id), func.coalesce(func.sum(Product.sold_count), 0), func.avg(Product.rating)
+    ).one()
 
     return {
         "id": shop.id,
         "shop_name": shop.shop_name,
+        "description": shop.description,
+        "logo": shop.logo,
         "location": shop_location(shop.address),
         "product_count": product_count,
         "total_sold": int(total_sold),
@@ -276,7 +320,7 @@ def get_product_detail(
     """
     Get full product details including shop information, images, ratings, and customer reviews.
     """
-    product = db.query(Product).options(joinedload(Product.shop)).filter(Product.id == product_id).first()
+    product = public_products(db).options(joinedload(Product.shop)).filter(Product.id == product_id).first()
     if not product:
         raise HTTPException(status_code=404, detail="Sản phẩm không tồn tại")
 
@@ -286,27 +330,21 @@ def get_product_detail(
         dist = calculate_haversine_distance(buyer_lat, buyer_lon, shop.latitude, shop.longitude)
 
     # Fetch reviews
-    reviews_data = db.query(Review).options(joinedload(Review.buyer)).filter(Review.product_id == product.id).order_by(Review.created_at.desc()).all()
+    reviews_query = db.query(Review).filter(Review.product_id == product.id)
+    reviews_data = reviews_query.options(joinedload(Review.buyer)).filter(
+        Review.moderation_status == "PUBLIC"
+    ).order_by(Review.created_at.desc()).all()
     review_responses = []
     total_rating = 0.0
     for r in reviews_data:
         total_rating += r.rating
-        review_responses.append(ReviewResponse(
-            id=r.id,
-            product_id=r.product_id,
-            buyer_id=r.buyer_id,
-            buyer_name=r.buyer.full_name if r.buyer else f"Khách hàng #{r.buyer_id}",
-            order_id=r.order_id,
-            rating=r.rating,
-            comment=r.comment,
-            media_urls=r.media_urls,
-            is_verified_purchase=r.is_verified_purchase,
-            created_at=r.created_at
-        ))
+        review_responses.append(review_response(r))
 
     review_count = len(review_responses)
     if review_count > 0:
         average_rating = round(total_rating / review_count, 1)
+    elif reviews_query.first():
+        average_rating = 0.0
     else:
         base_r = getattr(product, 'rating', 4.8)
         average_rating = round(float(base_r if base_r else 4.8), 1)
@@ -326,25 +364,30 @@ def get_product_detail(
     images_list = parse_images_list(product.images)
     if not images_list and product.images:
         images_list = [product.images]
+    price = min((variant.price for variant in product.variants), default=product.price)
+    category = db.get(Category, product.category_id) if product.category_id else None
 
     return ProductDetailResponse(
         id=product.id,
         shop_id=product.shop_id,
         name=product.name,
         description=product.description,
-        price=product.price,
+        price=price,
         original_price=product.original_price,
-        discount_percent=discount_percent(product),
+        discount_percent=discount_percent(product, price),
         shop_location=shop_location(shop.address) if shop else None,
-        stock_quantity=product.stock_quantity,
+        stock_quantity=available_stock(product),
         sold_count=product.sold_count or 0,
         category=product.category,
+        category_id=product.category_id,
+        subcategory=category.name if category and category.parent_id is not None else None,
+        variants=product.variants,
         images=product.images,
         images_list=images_list,
         shop_info=shop_info,
         distance_km=dist,
         average_rating=average_rating,
         review_count=review_count,
-        low_stock_warning=(product.stock_quantity <= 5),
+        low_stock_warning=(available_stock(product) <= 5),
         reviews=review_responses
     )

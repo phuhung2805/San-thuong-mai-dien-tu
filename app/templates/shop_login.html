@@ -71,6 +71,11 @@
           </div>
         </div>
 
+        <div id="login-otp-step" hidden>
+          <label for="login-otp" class="block text-sm font-semibold">Mã xác thực 6 chữ số</label>
+          <input id="login-otp" required disabled inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" class="border rounded w-full p-2">
+          <button type="button" onclick="resetOtpLogin()" class="text-sm underline mt-2">Quay lại đăng nhập</button>
+        </div>
         <button type="submit" id="submit-btn" class="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-lg shadow-indigo-600/30 transition flex items-center justify-center gap-2">
           <i data-lucide="log-in" class="w-4 h-4"></i> Đăng Nhập Kênh Người Bán
         </button>
@@ -83,6 +88,7 @@
     © 2026 Escrow Anti-Tamper E-Commerce • Hệ thống bảo mật 4 bên chống tráo ruột kiện hàng
   </footer>
 
+  <script src="/static/js/auth_otp.js"></script>
   <script>
     if (window.lucide) lucide.createIcons();
 
@@ -103,18 +109,8 @@
       const password = document.getElementById('password').value;
 
       try {
-        const res = await fetch('/api/auth/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, password })
-        });
-
-        if (!res.ok) {
-          const err = await res.json();
-          throw new Error(err.detail || 'Email hoặc mật khẩu không đúng');
-        }
-
-        const data = await res.json();
+        const data = await passwordOrOtpLogin(email, password, btn);
+        if (!data) return;
         if (data.role !== 'Shop' && data.role !== 'Admin') {
           throw new Error(`Tài khoản này mang vai trò "${data.role}", không có quyền truy cập Kênh Người Bán (Shop)!`);
         }
@@ -129,6 +125,7 @@
         errBox.classList.remove('hidden');
         btn.disabled = false;
         btn.innerHTML = `<i data-lucide="log-in" class="w-4 h-4"></i> Đăng Nhập Kênh Người Bán`;
+        if (otpChallenge) btn.textContent = 'Xác thực mã OTP';
         if (window.lucide) lucide.createIcons();
       }
     }

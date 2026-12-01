@@ -59,6 +59,7 @@ def order_in_transit(auth):
     }, headers=auth["buyer"])
     assert res.status_code == 200, res.text
     order_id = res.json()["orders"][0]["order_id"]
+    assert client.post(f"/api/shop/orders/{order_id}/confirm", headers=auth["shop"]).status_code == 200
     token = client.post(f"/api/shop/orders/{order_id}/pack", headers=auth["shop"]).json()["qr_code_data"]
     res = client.post("/api/shipper/handshake-pickup", json={"qr_token": token}, headers=auth["shipper"])
     assert res.status_code == 200, res.text
@@ -70,7 +71,9 @@ def scan(auth, token):
 
 
 def wallet(auth):
-    return client.get("/api/shop/profile", headers=auth["shop"]).json()["wallet_balance"]
+    shop_id = client.get("/api/shop/profile", headers=auth["shop"]).json()["id"]
+    with SessionLocal() as db:
+        return db.get(Shop, shop_id).wallet_balance
 
 
 def sign_token(order_id, shop_id, secret, timestamp=None):
@@ -164,6 +167,7 @@ def test_cod_order_holds_no_money_until_the_parcel_is_received(auth):
     with SessionLocal() as db:
         assert db.query(EscrowWallet).filter_by(order_id=order_id).one().status == "AWAITING_COD"
 
+    assert client.post(f"/api/shop/orders/{order_id}/confirm", headers=auth["shop"]).status_code == 200
     token = client.post(f"/api/shop/orders/{order_id}/pack", headers=auth["shop"]).json()["qr_code_data"]
     client.post("/api/shipper/handshake-pickup", json={"qr_token": token}, headers=auth["shipper"])
     assert scan(auth, token).status_code == 200

@@ -12,8 +12,10 @@ def credit_shop_payout(db: Session, escrow: EscrowWallet, shop: Shop, descriptio
     if escrow.status == EscrowStatus.AWAITING_COD:
         raise HTTPException(status_code=409, detail="Đơn COD chưa thu được tiền mặt, chưa thể giải ngân cho Shop")
 
-    commission = round(escrow.amount * (shop.commission_rate or 0.05), 2)
-    payout = round(escrow.amount - commission, 2)
+    payout_base = escrow.amount + (escrow.order.platform_discount or 0)
+    commission_rate = shop.commission_rate if shop.commission_rate is not None else 0.05
+    commission = round(payout_base * commission_rate, 2)
+    payout = round(payout_base - commission, 2)
 
     claimed = db.query(EscrowWallet).filter(
         EscrowWallet.id == escrow.id,

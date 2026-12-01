@@ -71,26 +71,83 @@ class _SellerScreenState extends State<SellerScreen> {
   }
 }
 
-class _Summary extends StatelessWidget {
+class _Summary extends StatefulWidget {
   const _Summary(this.api);
   final MarketApi api;
 
-  Future<(Json, List<Json>)> _load() => (
-    api.get('/api/shop/profile'),
-    api.list('/api/shop/products', query: {'low_stock_only': 'true'}),
+  @override
+  State<_Summary> createState() => _SummaryState();
+}
+
+class _SummaryState extends State<_Summary> {
+  bool _resubmitting = false;
+
+  Future<(Json, List<Json>, Json)> _load() => (
+    widget.api.get('/api/shop/profile'),
+    widget.api.list('/api/shop/products', query: {'low_stock_only': 'true'}),
+    widget.api.get('/api/shop/stats'),
   ).wait;
 
+  Future<void> _resubmit(Future<void> Function() refresh) async {
+    setState(() => _resubmitting = true);
+    try {
+      await widget.api.post('/api/shop/profile/resubmit');
+      if (mounted) {
+        message(context, 'Đã gửi lại hồ sơ gian hàng.');
+        await refresh();
+      }
+    } catch (error) {
+      if (mounted) message(context, errorText(error));
+    } finally {
+      if (mounted) setState(() => _resubmitting = false);
+    }
+  }
+
   @override
-  Widget build(BuildContext context) => ResourcePage<(Json, List<Json>)>(
+  Widget build(BuildContext context) => ResourcePage<(Json, List<Json>, Json)>(
     load: _load,
     builder: (data, refresh) {
-      final (shop, lowStock) = data;
+      final (shop, lowStock, stats) = data;
+      final status = string(shop, 'status');
+      final reason = string(shop, 'reject_reason');
+      final statusTitle = switch (status) {
+        'PENDING' => 'Gian hàng đang chờ duyệt',
+        'REJECTED' => 'Hồ sơ gian hàng đã bị từ chối',
+        'SUSPENDED' => 'Gian hàng đã bị tạm ngưng',
+        _ => null,
+      };
+      final orderCounts = stats['order_groups'] as Json? ?? {};
       return RefreshIndicator(
         onRefresh: refresh,
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.all(13),
           children: [
+            if (statusTitle != null)
+              Card(
+                color: Colors.amber.shade50,
+                child: ListTile(
+                  leading: const Icon(Icons.info_outline),
+                  title: Text(statusTitle),
+                  subtitle: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        reason.isEmpty
+                            ? 'Gian hàng hiện chưa nhận đơn mới.'
+                            : reason,
+                      ),
+                      if (status == 'REJECTED')
+                        OutlinedButton(
+                          onPressed: _resubmitting
+                              ? null
+                              : () => _resubmit(refresh),
+                          child: const Text('Gửi lại hồ sơ'),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
             Container(
               padding: const EdgeInsets.all(19),
               decoration: BoxDecoration(
@@ -115,19 +172,33 @@ class _Summary extends StatelessWidget {
                     style: const TextStyle(color: mint),
                   ),
                   const SizedBox(height: 18),
-                  const Text('Số dư ví', style: TextStyle(color: mint)),
-                  Text(
-                    money(number(shop, 'wallet_balance')),
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 28,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
                   Text(
                     'Phí hoa hồng: ${(number(shop, 'commission_rate') * 100).toStringAsFixed(1)}%',
                     style: const TextStyle(color: mint),
                   ),
+                ],
+              ),
+            ),
+            Card(
+              child: ListTile(
+                title: const Text('Doanh thu đã giải ngân'),
+                trailing: Text(money(number(stats, 'released_revenue'))),
+              ),
+            ),
+            Card(
+              child: ListTile(
+                title: const Text('Tiền đang giữ trong ký quỹ'),
+                trailing: Text(money(number(stats, 'held_escrow'))),
+              ),
+            ),
+            Card(
+              child: Column(
+                children: [
+                  for (final (key, label) in sellerOrderGroups.skip(1))
+                    ListTile(
+                      title: Text(label),
+                      trailing: Text('${number(orderCounts, key)}'),
+                    ),
                 ],
               ),
             ),
@@ -146,6 +217,56 @@ class _Summary extends StatelessWidget {
   );
 }
 
+const sellerOrderGroups = [
+  ('', 'Tất cả'),
+  ('awaiting_confirmation', 'Chờ xác nhận'),
+  ('awaiting_packing', 'Chờ đóng gói'),
+  ('shipping', 'Đang giao'),
+  ('completed', 'Hoàn thành'),
+  ('cancelled', 'Đã hủy/Trả hàng'),
+];
+
+Future<String?> _askText(
+  BuildContext context,
+  String title,
+  String label, {
+  TextInputType? keyboardType,
+  bool Function(String)? valid,
+}) => showDialog<String>(
+  context: context,
+  builder: (context) {
+    final form = GlobalKey<FormState>();
+    var result = '';
+    return AlertDialog(
+      title: Text(title),
+      content: Form(
+        key: form,
+        child: TextFormField(
+          autofocus: true,
+          keyboardType: keyboardType,
+          decoration: InputDecoration(labelText: label),
+          onChanged: (value) => result = value.trim(),
+          validator: (_) => result.isEmpty || valid?.call(result) == false
+              ? 'Vui lòng nhập giá trị hợp lệ.'
+              : null,
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Hủy'),
+        ),
+        FilledButton(
+          onPressed: () {
+            if (form.currentState!.validate()) Navigator.pop(context, result);
+          },
+          child: const Text('Lưu'),
+        ),
+      ],
+    );
+  },
+);
+
 class _SellerOrders extends StatefulWidget {
   const _SellerOrders(this.api);
   final MarketApi api;
@@ -154,87 +275,147 @@ class _SellerOrders extends StatefulWidget {
 }
 
 class _SellerOrdersState extends State<_SellerOrders> {
-  int? _packing;
+  int? _busyOrder;
+  String _group = '';
 
-  Future<void> _pack(int id, Future<void> Function() refresh) async {
-    if (_packing != null) return;
-    setState(() => _packing = id);
+  Future<void> _act(
+    int id,
+    String action,
+    Future<void> Function() refresh,
+  ) async {
+    if (_busyOrder != null) return;
+    setState(() => _busyOrder = id);
     try {
-      await widget.api.post('/api/shop/orders/$id/pack');
+      final reason = action == 'reject'
+          ? await _askText(
+              context,
+              'Từ chối đơn #$id',
+              'Lý do từ chối',
+              valid: (value) => value.length <= 1000,
+            )
+          : null;
+      if (!mounted || (action == 'reject' && reason == null)) return;
+      await widget.api.post(
+        '/api/shop/orders/$id/$action',
+        reason == null ? null : {'reason': reason},
+      );
       if (!mounted) return;
-      message(context, 'Đã đóng gói và tạo tem QR.');
+      message(context, switch (action) {
+        'confirm' => 'Đã xác nhận đơn hàng.',
+        'reject' => 'Đã từ chối đơn hàng.',
+        _ => 'Đã đóng gói và tạo tem QR.',
+      });
       await refresh();
-      if (mounted) await openPage<void>(context, _Waybill(id));
+      if (mounted && action == 'pack') {
+        await openPage<void>(context, _Waybill(id));
+      }
     } catch (error) {
       if (mounted) message(context, errorText(error));
     } finally {
-      if (mounted) setState(() => _packing = null);
+      if (mounted) setState(() => _busyOrder = null);
     }
   }
 
   @override
-  Widget build(BuildContext context) => ResourcePage<List<Purchase>>(
-    load: () => widget.api.orders('/api/shop/orders'),
-    builder: (orders, refresh) => RefreshIndicator(
-      onRefresh: refresh,
-      child: ListView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.all(10),
-        children: [
-          if (orders.isEmpty) const EmptyPanel('Chưa có đơn hàng.'),
-          for (final order in orders)
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(11),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      'Đơn #${order.id} · ${statusLabel(order.status)}',
-                      style: const TextStyle(
-                        color: forest,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    Text(dateLabel(string(order.json, 'created_at'))),
-                    const Divider(),
-                    for (final item in order.items)
-                      Text(
-                        '${string(item, 'product_name', 'Sản phẩm')} ×${number(item, 'quantity')}',
-                      ),
-                    const SizedBox(height: 5),
-                    Text(
-                      'Thành tiền: ${money(order.total)}',
-                      style: const TextStyle(fontWeight: FontWeight.w800),
-                    ),
-                    const SizedBox(height: 8),
-                    if (['PENDING', 'PAID_ESCROW'].contains(order.status))
-                      FilledButton.icon(
-                        onPressed: _packing == null
-                            ? () => _pack(order.id, refresh)
-                            : null,
-                        icon: const Icon(Icons.qr_code),
-                        label: Text(
-                          _packing == order.id
-                              ? 'Đang đóng gói…'
-                              : 'Đóng gói & xuất QR',
-                        ),
-                      )
-                    else if (order.json['package'] is Json)
-                      OutlinedButton.icon(
-                        onPressed: () =>
-                            openPage<void>(context, _Waybill(order.id)),
-                        icon: const Icon(Icons.receipt_long),
-                        label: const Text('Xem vận đơn'),
-                      ),
-                  ],
-                ),
-              ),
-            ),
-        ],
+  Widget build(BuildContext context) => Column(
+    children: [
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: DropdownButton<String>(
+          value: _group,
+          isExpanded: true,
+          items: [
+            for (final (key, label) in sellerOrderGroups)
+              DropdownMenuItem(value: key, child: Text(label)),
+          ],
+          onChanged: _busyOrder == null
+              ? (value) => setState(() => _group = value!)
+              : null,
+        ),
       ),
-    ),
+      Expanded(
+        child: ResourcePage<List<Purchase>>(
+          key: ValueKey(_group),
+          load: () async => (await widget.api.list(
+            '/api/shop/orders',
+            query: _group.isEmpty ? null : {'status': _group},
+          )).map(Purchase.fromJson).toList(),
+          builder: (orders, refresh) => RefreshIndicator(
+            onRefresh: refresh,
+            child: ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.all(10),
+              children: [
+                if (orders.isEmpty) const EmptyPanel('Chưa có đơn hàng.'),
+                for (final order in orders)
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(11),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(
+                            'Đơn #${order.id} · ${['PENDING', 'PAID_ESCROW'].contains(order.status) ? (order.json['confirmed_at'] == null ? 'Chờ xác nhận' : 'Chờ đóng gói') : statusLabel(order.status)}',
+                            style: const TextStyle(
+                              color: forest,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          Text(dateLabel(string(order.json, 'created_at'))),
+                          const Divider(),
+                          for (final item in order.items)
+                            Text(
+                              '${orderItemName(item)} ×${number(item, 'quantity')}',
+                            ),
+                          const SizedBox(height: 5),
+                          Text(
+                            'Thành tiền: ${money(order.total)}',
+                            style: const TextStyle(fontWeight: FontWeight.w800),
+                          ),
+                          const SizedBox(height: 8),
+                          if ([
+                            'PENDING',
+                            'PAID_ESCROW',
+                          ].contains(order.status)) ...[
+                            if (order.json['confirmed_at'] == null)
+                              FilledButton(
+                                onPressed: _busyOrder == null
+                                    ? () => _act(order.id, 'confirm', refresh)
+                                    : null,
+                                child: const Text('Xác nhận đơn'),
+                              )
+                            else
+                              FilledButton.icon(
+                                onPressed: _busyOrder == null
+                                    ? () => _act(order.id, 'pack', refresh)
+                                    : null,
+                                icon: const Icon(Icons.qr_code),
+                                label: const Text('Đóng gói & xuất QR'),
+                              ),
+                            OutlinedButton(
+                              onPressed: _busyOrder == null
+                                  ? () => _act(order.id, 'reject', refresh)
+                                  : null,
+                              child: const Text('Từ chối đơn'),
+                            ),
+                          ] else if (order.json['package'] is Json)
+                            OutlinedButton.icon(
+                              onPressed: () =>
+                                  openPage<void>(context, _Waybill(order.id)),
+                              icon: const Icon(Icons.receipt_long),
+                              label: const Text('Xem vận đơn'),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ],
   );
 }
 
@@ -284,7 +465,7 @@ class _Waybill extends StatelessWidget {
                 for (final item in objects(bill['items']))
                   ListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: Text(string(item, 'product_name')),
+                    title: Text(orderItemName(item)),
                     trailing: Text('×${number(item, 'quantity')}'),
                   ),
                 Text(
@@ -329,6 +510,64 @@ class _SellerProducts extends StatelessWidget {
   const _SellerProducts(this.api);
   final MarketApi api;
 
+  Future<void> _edit(
+    BuildContext context,
+    Product product,
+    String action,
+    Json body,
+    Future<void> Function() refresh,
+  ) async {
+    try {
+      await api.request<void>(
+        'PATCH',
+        '/api/shop/products/${product.id}/$action',
+        (_) {},
+        body: body,
+      );
+      if (context.mounted) await refresh();
+    } catch (error) {
+      if (context.mounted) message(context, errorText(error));
+    }
+  }
+
+  Future<void> _stock(
+    BuildContext context,
+    Product product,
+    Future<void> Function() refresh,
+  ) async {
+    final ProductVariant? variant;
+    if (product.variants.isEmpty) {
+      variant = null;
+    } else {
+      variant = await showDialog<ProductVariant>(
+        context: context,
+        builder: (context) => SimpleDialog(
+          title: const Text('Chọn phân loại'),
+          children: [
+            for (final variant in product.variants)
+              SimpleDialogOption(
+                onPressed: () => Navigator.pop(context, variant),
+                child: Text('${variant.name} · Tồn kho ${variant.stock}'),
+              ),
+          ],
+        ),
+      );
+      if (!context.mounted || variant == null) return;
+    }
+    final value = await _askText(
+      context,
+      'Điều chỉnh tồn kho',
+      'Mức tăng/giảm (ví dụ -2)',
+      keyboardType: const TextInputType.numberWithOptions(signed: true),
+      valid: (value) => int.tryParse(value) != null,
+    );
+    if (value == null || !context.mounted) return;
+    await _edit(context, product, 'stock', {
+      'delta': int.parse(value),
+      if (variant != null) 'variant_id': variant.id,
+    }, refresh);
+  }
+
   @override
   Widget build(BuildContext context) => ResourcePage<List<Json>>(
     load: () => api.list('/api/shop/products'),
@@ -362,12 +601,35 @@ class _SellerProducts extends StatelessWidget {
                 ),
                 title: Text(product.name),
                 subtitle: Text(
-                  '${money(product.price)} · Tồn kho: ${product.stock}',
+                  '${money(product.price)} · Tồn kho: ${product.stock} · ${product.json['is_visible'] == false ? 'Đang ẩn' : 'Đang hiển thị'}',
                   style: TextStyle(color: product.stock <= 5 ? ochre : forest),
                 ),
-                trailing: product.stock <= 5
-                    ? const Icon(Icons.warning_amber, color: ochre)
-                    : null,
+                trailing: PopupMenuButton<String>(
+                  tooltip: 'Quản lý ${product.name}',
+                  onSelected: (action) {
+                    if (action == 'stock') {
+                      _stock(context, product, refresh);
+                    } else {
+                      _edit(context, product, 'visibility', {
+                        'is_visible': product.json['is_visible'] == false,
+                      }, refresh);
+                    }
+                  },
+                  itemBuilder: (_) => [
+                    const PopupMenuItem(
+                      value: 'stock',
+                      child: Text('Điều chỉnh tồn kho'),
+                    ),
+                    PopupMenuItem(
+                      value: 'visibility',
+                      child: Text(
+                        product.json['is_visible'] == false
+                            ? 'Hiện sản phẩm'
+                            : 'Ẩn sản phẩm',
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
         ],
@@ -392,6 +654,7 @@ class _AddProductState extends State<_AddProduct> {
   XFile? _photo;
   String? _uploaded;
   bool _busy = false;
+  bool _visible = true;
 
   @override
   void dispose() {
@@ -430,6 +693,7 @@ class _AddProductState extends State<_AddProduct> {
         'price': int.parse(_price.text.trim()),
         'stock_quantity': int.parse(_stock.text.trim()),
         'category': _category,
+        'is_visible': _visible,
         if (_uploaded != null) 'images': jsonEncode([_uploaded]),
       });
       if (mounted) {
@@ -508,6 +772,13 @@ class _AddProductState extends State<_AddProduct> {
                   : (value) => setState(() => _category = value!),
             ),
             const SizedBox(height: 10),
+            SwitchListTile(
+              title: const Text('Hiển thị khi gian hàng hoạt động'),
+              value: _visible,
+              onChanged: _busy
+                  ? null
+                  : (value) => setState(() => _visible = value),
+            ),
             OutlinedButton.icon(
               onPressed: _busy ? null : _pick,
               icon: const Icon(Icons.add_a_photo_outlined),

@@ -71,6 +71,7 @@ def test_full_e2e_security_and_escrow_flow():
     order_shop1_id = created_orders[0]["order_id"]
 
     print("\n--- [Step 4: Module 2 - Shop Pack Order & Generate HMAC-SHA256 Anti-Tamper QR] ---")
+    assert client.post(f"/api/shop/orders/{order_shop1_id}/confirm", headers=shop_headers).status_code == 200
     res = client.post(f"/api/shop/orders/{order_shop1_id}/pack", headers=shop_headers)
     assert res.status_code == 200, res.text
     pack_res = res.json()
@@ -96,8 +97,7 @@ def test_full_e2e_security_and_escrow_flow():
     print(">>> Handshake 1 successful! Package is PICKED_UP and Order is IN_TRANSIT.")
 
     print("\n--- [Step 7: Module 4 & 6 - Check label, Handshake 2, inspection window, Escrow Release] ---")
-    res = client.get("/api/shop/profile", headers=shop_headers)
-    balance_before = res.json()["wallet_balance"]
+    balance_before = client.get("/api/shop/stats", headers=shop_headers).json()["released_revenue"]
 
     # At the door the buyer first checks the label: nothing moves.
     res = client.post("/api/buyer/check-package", json={"qr_token": qr_token}, headers=buyer_headers)
@@ -111,14 +111,14 @@ def test_full_e2e_security_and_escrow_flow():
     verify_res = res.json()
     assert verify_res["order_status"] == "DELIVERED_VERIFIED"
     assert verify_res["escrow_released"] is False
-    assert client.get("/api/shop/profile", headers=shop_headers).json()["wallet_balance"] == balance_before
+    assert client.get("/api/shop/stats", headers=shop_headers).json()["released_revenue"] == balance_before
     print(">>> Handshake 2 verified! Order is DELIVERED_VERIFIED, money still held for inspection.")
 
     # The goods are fine: the buyer confirms and the shop is paid.
     res = client.post(f"/api/buyer/orders/{order_shop1_id}/confirm-receipt", headers=buyer_headers)
     assert res.status_code == 200, res.text
     assert res.json()["order_status"] == "COMPLETED"
-    balance_after = client.get("/api/shop/profile", headers=shop_headers).json()["wallet_balance"]
+    balance_after = client.get("/api/shop/stats", headers=shop_headers).json()["released_revenue"]
     assert balance_after > balance_before
     print(f">>> Escrow released after buyer confirmation: Shop balance {balance_before} -> {balance_after} VND!")
 
@@ -260,6 +260,7 @@ def test_full_e2e_security_and_escrow_flow():
     res = client.post("/api/orders/checkout", json=checkout_payload, headers=buyer_headers)
     assert res.status_code == 200, res.text
     fail_order_id = res.json()["orders"][0]["order_id"]
+    assert client.post(f"/api/shop/orders/{fail_order_id}/confirm", headers=shop_headers).status_code == 200
     fail_pack = client.post(f"/api/shop/orders/{fail_order_id}/pack", headers=shop_headers).json()
     res = client.post("/api/shipper/handshake-pickup", json={"qr_token": fail_pack["qr_code_data"]}, headers=shipper_headers)
     assert res.status_code == 200, res.text
