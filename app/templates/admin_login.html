@@ -37,16 +37,17 @@
         <p class="text-xs text-slate-500">Giám sát bảo mật, đóng băng ký quỹ khiếu nại & tính toán điểm gian lận</p>
       </div>
 
-      <!-- Quick Fill Test Account Helper -->
+      <!-- The admin password is never shown: it comes from ADMIN_DEMO_PASSWORD on the server. -->
       <div class="bg-rose-50/70 border border-rose-100 rounded-2xl p-3 text-xs space-y-2">
         <div class="font-bold text-rose-900 flex items-center justify-between">
-          <span>💡 Tài khoản Admin kiểm thử:</span>
+          <span>💡 Tài khoản Admin:</span>
           <button type="button" onclick="fillTestAccount()" class="px-2 py-0.5 bg-rose-600 hover:bg-rose-700 text-white rounded text-[10px] font-bold shadow">
-            Điền nhanh
+            Điền email
           </button>
         </div>
-        <div class="text-[11px] text-rose-800 font-mono">
-          Email: <b>admin@ecommerce.vn</b> | Mật khẩu: <b>Password123!</b>
+        <div class="text-[11px] text-rose-800">
+          Email: <b class="font-mono">admin@ecommerce.vn</b>. Mật khẩu là giá trị <b class="font-mono">ADMIN_DEMO_PASSWORD</b>
+          đặt khi cấu hình máy chủ (không phải mật khẩu của tài khoản mẫu).
         </div>
       </div>
 
@@ -94,7 +95,7 @@
 
     function fillTestAccount() {
       document.getElementById('email').value = 'admin@ecommerce.vn';
-      document.getElementById('password').value = 'Password123!';
+      document.getElementById('password').focus();
     }
 
     async function handleLoginSubmit(e) {
